@@ -35,6 +35,25 @@
   scenes.forEach((s, i) => dots.append(h('li', { onclick: () => go(i), text: `${i + 1} ${s.dataset.title}` })));
   function paintDots() {
     [...dots.children].forEach((d, i) => { d.classList.toggle('on', i === cur); d.classList.toggle('off', !available.has(names[i])); });
+    paintNext();
+  }
+  // a "next" button at the bottom of scenes 2-6; on scene 2 it appears only once the whole run has finished
+  let runDone = false;
+  const nextIndex = (i) => { for (let j = i + 1; j < scenes.length; j++) if (available.has(names[j])) return j; return -1; };
+  scenes.forEach((s, i) => {
+    if (i === 0) return;
+    const btn = h('button', { type: 'button', class: 'next-btn' });
+    btn.addEventListener('click', () => { const j = nextIndex(i); if (j >= 0) go(j); else { go(0); $('situation').focus(); } });
+    s.append(h('div', { class: 'next-row' }, btn));
+  });
+  function paintNext() {
+    scenes.forEach((s, i) => {
+      const btn = s.querySelector('.next-btn'); if (!btn) return;
+      const j = nextIndex(i);
+      btn.hidden = names[i] === 'run' ? !runDone : false;
+      btn.classList.toggle('home', j < 0);
+      btn.textContent = j >= 0 ? `다음: ${scenes[j].dataset.title}  →` : '새 질문하기  ↺';
+    });
   }
   function go(i) {
     if (i < 0 || i >= scenes.length || !available.has(names[i])) return;
@@ -193,7 +212,7 @@
     if (busy) return;
     const situation = $('situation').value.trim(); if (!situation) return;
     const useMyData = $('useMyData').checked;
-    busy = true; running = true; lastResult = null; $('runBtn').disabled = true;
+    busy = true; running = true; runDone = false; lastResult = null; $('runBtn').disabled = true;
     buddy('think', '좋아요, 찾아볼게요', { busy: true });
     for (const n of names) if (n !== 'ask') available.delete(n);
     available.add('run'); resetCalls(); resetSteps(useMyData && mode !== 'mock');
@@ -210,7 +229,7 @@
           if (d.text) $('agentText').textContent = d.text.slice(-420);
         },
         partial: (r) => { render(r); shownCalc = true; },
-        result: (r) => { lastResult = r; running = false; render(r); buddyDone(r); },
+        result: (r) => { lastResult = r; running = false; runDone = true; render(r); buddyDone(r); },
         error: (e) => { throw new Error(e && e.message ? e.message : '서버 오류'); },
       });
     } catch (e) {

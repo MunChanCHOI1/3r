@@ -295,3 +295,9 @@ body.rec .keys { visibility: hidden; }
 .ev-src { font-size: 14px; color: var(--violet); background: var(--violet-bg); padding: 2px 10px; border-radius: 999px; white-space: nowrap; max-width: 230px; overflow: hidden; text-overflow: ellipsis; }
 .ev-conf2 { background: var(--warn-bg); color: var(--warn); border-radius: 14px; padding: 14px 20px; font-size: 19px; }
 .msg { max-height: none; overflow: visible; } /* long real-mode messages scroll with the scene instead of being cut */
+
+/* next-scene button at the bottom of scenes 2-6 */
+.next-row { margin-top: auto; padding-top: 18px; display: flex; justify-content: flex-end; }
+.next-btn { background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 14px 30px; font-size: 22px; font-weight: 750; cursor: pointer; white-space: pre; box-shadow: 0 12px 26px -16px rgba(0,0,0,.55); animation: bubble .4s ease; transition: transform .15s; }
+.next-btn:hover { transform: translateX(4px); }
+.next-btn.home { background: var(--surface); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: none; }
