@@ -71,10 +71,10 @@ export function toReportDetails(result) {
     mapping.push({
       number,
       source,
-      method: 'refund-shield-source-check',
+      method: '3r-source-check',
       content: text,
       // required at runtime although typed optional
-      evidenceRefs: [{ method: 'refund-shield-source-check', source, excerpt: text, content: text, lineNumber: row.line, lineEnd: row.line }],
+      evidenceRefs: [{ method: '3r-source-check', source, excerpt: text, content: text, lineNumber: row.line, lineEnd: row.line }],
     });
   };
   for (const r of result.rows || []) {
@@ -95,7 +95,7 @@ export async function saveReport(result) {
   try {
     if (!result || typeof result !== 'object') throw new Error('saveReport: no result');
     const details = toReportDetails(result);
-    const query = String(result.situation || result.id || 'refund-shield case').slice(0, 2000);
+    const query = String(result.situation || result.id || '3r case').slice(0, 2000);
     const resp = getReportLite().recordReport(query, details);
     const where = `${path.relative(ROOT, reportMemoryPath()).split(path.sep).join('/')}#${resp.sessionId}`;
     logCall({

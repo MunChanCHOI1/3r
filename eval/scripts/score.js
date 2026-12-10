@@ -593,7 +593,7 @@ function verCell(t) {
   const n = ROW === '4' ? (t.numbers && t.numbers.total ? `${t.numbers.ok}/${t.numbers.total}${pct(t.numbers.ok, t.numbers.total)}` : '0/0') : '–';
   return `${c} / ${n}`;
 }
-const NAME = { '0a': '0a. Qwen 단독', A: 'A. AutoRAG 그대로', 4: '4. 환불방패' }[ROW];
+const NAME = { '0a': '0a. Qwen 단독', A: 'A. AutoRAG 그대로', 4: '4. 3R' }[ROW];
 const groups = [];
 const sets = [...new Set(items.map((i) => i.set))];
 for (const s of sets) groups.push({ key: s, label: s, list: items.filter((i) => i.set === s) });

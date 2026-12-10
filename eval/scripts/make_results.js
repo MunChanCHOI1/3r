@@ -19,7 +19,7 @@ if (!spec.length) {
   process.exit(2);
 }
 const ROWS = ['0a', 'A', '4'];
-const NAME = { '0a': '0a. Qwen 단독 ("챗봇에 묻기")', A: 'A. AutoRAG 그대로 (`autorag search`, 우리 코드 없음)', 4: '4. 환불방패' };
+const NAME = { '0a': '0a. Qwen 단독 ("챗봇에 묻기")', A: 'A. AutoRAG 그대로 (`autorag search`, 우리 코드 없음)', 4: '4. 3R' };
 const SECTION_NAME = { dev: '개발 문항', holdout: '홀드아웃 (마지막에 1회 실행)' };
 const GROUP_NAME = { questions_dev: '개발 28문항', questions_dev_edition: '판 걸침 묶음 14문항', all: '합계', 'subtype-b': '걸침·결과 다름', 'subtype-c': '걸침·결과 같음', 'subtype-a': '개정 후 계약' };
 const readJson = (f) => {

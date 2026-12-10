@@ -1,4 +1,4 @@
-// Row 4: 환불방패. Calls runCase(situation) from src/pipeline.js with the situation text only
+// Row 4: 3R. Calls runCase(situation) from src/pipeline.js with the situation text only
 // (the fixed request sentence of rows 0a/A is not appended: the pipeline has its own structured output).
 //
 // Usage:
