@@ -236,8 +236,17 @@ export function computeCalc(calc, row, ctx) {
   if (calc.type === 'full') {
     // D: 전액 환급 must be what the line says; a line that sets a penalty/deduction ratio is not a full refund
     // full only when the 해결기준 cell says 전액 and states no ratio and no 위약금
-    if (!/전액/.test(solution)) return withhold(frame, '인용한 줄의 해결기준에 전액 환급 문구가 없어 금액을 내지 않음', st.vendorOffer);
-    if (/위약금/.test(solution) || ratiosInText(solution).length) return withhold(frame, '인용한 줄의 해결기준에 위약금이나 비율이 적혀 있어 전액 환급으로 계산하지 않음', st.vendorOffer);
+    // The cell is read clause by clause: "ㅇ 계약금 환급", "평일 전액 환급. 주말과 공휴일은 10% 공제 후 환급".
+    // A clause counts as a full refund when it says 환급/반환/환불 (or 전액) and carries no ratio, 위약금, 공제 or negation.
+    const clauses = String(solution).split(/[.。]|다만|단,/).map((c) => c.trim()).filter(Boolean);
+    const isFullClause = (c) => /전액|환급|반환|환불/.test(c) && !ratiosInText(c).length && !/위약금|공제|배상|불가|없|아니|못|않/.test(c);
+    const fullClauses = clauses.filter(isFullClause);
+    if (!fullClauses.length) {
+      return /위약금/.test(solution) || ratiosInText(solution).length
+        ? withhold(frame, '인용한 줄의 해결기준에 위약금이나 비율이 적혀 있어 전액 환급으로 계산하지 않음', st.vendorOffer)
+        : withhold(frame, '인용한 줄의 해결기준에 전액 환급 문구가 없어 금액을 내지 않음', st.vendorOffer);
+    }
+    const mixedCell = clauses.some((c) => ratiosInText(c).length || /위약금/.test(c));
     const base = moneyOf(calc.base);
     if (!base) return need([BASE_LABEL[calc.base] || calc.baseName], st.vendorOffer);
     const deductions = [];
@@ -251,7 +260,10 @@ export function computeCalc(calc, row, ctx) {
       deductions.push({ name: d.name, value: d.value, source: U });
     }
     const s = settleFull({ frame, base: base.value, baseName: calc.baseName, deductions, vendorOffer: st.vendorOffer, sources: { base: srcOf(base.key) } });
-    if (!s.withheld) s.inputs.push({ name: '전액 환급(원문 행)', value: '전액', source: { type: 'line', relPath: row.relPath, line: row.line } });
+    if (!s.withheld) {
+      s.inputs.push({ name: '전액 환급(원문 행)', value: '전액', source: { type: 'line', relPath: row.relPath, line: row.line } });
+      if (mixedCell) s.altNote = [s.altNote, '같은 줄에 조건에 따라 공제 비율이 적용되는 경우가 함께 적혀 있음. 원문 줄의 조건을 확인할 것'].filter(Boolean).join(' / ');
+    }
     return s;
   }
 

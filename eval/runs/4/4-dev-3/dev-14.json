@@ -1,0 +1,197 @@
+{
+  "id": "dev-14",
+  "set": "questions_dev",
+  "row": "4",
+  "runId": "4-dev-3",
+  "at": "2026-12-10T06:01:14.256Z",
+  "questionSha256": "07f1de5571e05c2350134d1e5beead730c26077b33f3df2a74e63a1ecebde09e",
+  "attempt": 1,
+  "ms": 81723,
+  "usage": {
+    "calls": 27,
+    "qwenCalls": 12,
+    "prompt_tokens": 68024,
+    "completion_tokens": 21185,
+    "total_tokens": 89209,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh5drkl-o2ij",
+    "startedAt": "2026-12-10T05:59:52.533Z",
+    "ms": 81723,
+    "situation": "여행사 홈페이지에서 2026년 1월 19일에 오사카 3박 에어텔(왕복 항공+호텔 묶음) 2인 1,140,000원 온라인 결제했어요. 출발은 2026년 3월 25일인데 회사 출장 잡혀서 3월 2일에 취소했어요. 여행사는 수수료 80,000원 빼고 1,060,000원 환불해준대요. 이거 기준보다 적게 주는 거예요 많이 주는 거예요?",
+    "structured": {
+      "industryCandidates": [
+        "여행업",
+        "국외여행업",
+        "숙박업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 1140000,
+      "totalCost": 1140000,
+      "deposit": null,
+      "vendorOffer": 1060000,
+      "vendorPenaltyClaim": 80000,
+      "contractDate": "2026-01-19",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-03-02",
+      "eventDate": "2026-03-25",
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": 23,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": null,
+      "installmentMonths": null,
+      "usage": "2인 오사카 3박 에어텔(왕복 항공+호텔) 결제 후 출발 전 취소, 이용 없음",
+      "vendorClaim": "수수료 80,000원 공제 후 1,060,000원 환불 제시",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [],
+      "queries": {
+        "casual": "여행사 에어텔 출발 전에 취소했는데 수수료 8만원 떼고 환불해준다는데 이거 맞는 거예요?",
+        "formal": "국외여행업 항공·숙박 결합상품(에어텔) 계약의 소비자의 책임있는 사유로 인한 계약해제 시 위약금 및 환급 기준"
+      },
+      "daySources": {
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-03-02~예정일 2026-03-25"
+        }
+      },
+      "droppedValues": []
+    },
+    "status": "정보·근거 부족",
+    "statusReason": "오사카 에어텔은 국외여행 소비자 취소 건으로 출발 23일전 통보이나, 블록의 국외여행 구간표는 19~10일전(15%)부터만 있어 23일전에 맞는 줄이 없습니다.",
+    "toConfirm": [
+      "29~20일전 구간 배상비율이 적힌 원문 줄",
+      "에어텔이 국외여행 표준약관 적용 대상인지",
+      "계약금 액수와 별도 취소수수료 특약 유무"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": null,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-032-여행업.txt",
+        "line": 57,
+        "text": "[주] 【참고】 여행업 관련 법령 ▸근거 법령：「관광진흥법」 제14조, 시행규칙 제22조의4 [문화체육관광부] ▸기타 법령：국내여행(제 10020호, ‘19.08.30. 개정), 국외여행(제 10021호, ’19.08.30. 개정) 표준약관 [공정거래위원회]",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "국외여행 취소의 근거 법령·표준약관 안내",
+        "role": "definition"
+      }
+    ],
+    "settlement": null,
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "온라인 결제이나 계약일부터 42일이 지나 7일 기간 밖(표시·광고와 다른 경우의 기간은 따로 확인)",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": null,
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      86,
+      112
+    ],
+    "timings": {
+      "structure": 8807,
+      "retrieve": 4438,
+      "edition": 0,
+      "lawcheck": 0,
+      "judge": 68426,
+      "verify": 0,
+      "settle": 0,
+      "message": 0,
+      "report": 52
+    },
+    "evidence": null,
+    "judgeMode": "after-structure"
+  }
+}

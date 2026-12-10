@@ -1,0 +1,243 @@
+{
+  "id": "dev-20",
+  "set": "questions_dev",
+  "row": "4",
+  "runId": "4-dev-3",
+  "at": "2026-12-10T06:02:41.453Z",
+  "questionSha256": "0cda1dbbd3236f3f723cdf771fc935089fa38527794f4b0169140244ef7d8e29",
+  "attempt": 1,
+  "ms": 66091,
+  "usage": {
+    "calls": 18,
+    "qwenCalls": 9,
+    "prompt_tokens": 45422,
+    "completion_tokens": 17029,
+    "total_tokens": 62451,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh5fywz-yq5t",
+    "startedAt": "2026-12-10T06:01:35.362Z",
+    "ms": 66090,
+    "situation": "호텔 때문에 여행 기분 다 망쳤어요. 2026년 10월 30일에 부산 호텔 공식 홈페이지에서 '오션뷰 객실'을 2026년 11월 21일 1박 210,000원에 온라인 결제했어요. 근데 도착해서 보니까 창문 밖이 옆 건물 벽이라 바다가 아예 안 보이는 거예요. 호텔은 같은 가격대에 바다 보이는 다른 방은 없다고 해서 체크인 안 하고 그냥 나왔어요. 그랬더니 호텔은 당일 취소라 환불 불가래요. 오션뷰라고 해서 돈 낸 건데 너무하지 않나요? 이런 경우엔 어떤 기준이 적용되는지 알고 싶어요.",
+    "structured": {
+      "industryCandidates": [
+        "숙박업",
+        "관광숙박업",
+        "호텔업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 210000,
+      "totalCost": 210000,
+      "deposit": null,
+      "vendorOffer": 0,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2026-10-30",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-11-21",
+      "eventDate": "2026-11-21",
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": 0,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": false,
+      "installmentMonths": null,
+      "usage": "2026-11-21 1박 오션뷰 객실 예약, 도착 후 객실 확인하고 체크인하지 않고 나옴(실제 이용 없음)",
+      "vendorClaim": "같은 가격대에 바다 보이는 다른 객실이 없고, 당일 취소이므로 환불 불가",
+      "faultSide": "사업자",
+      "counterpartyType": "사업자",
+      "missing": [],
+      "queries": {
+        "casual": "오션뷰라고 해서 호텔 홈페이지에서 21만원 결제했는데 방에서 바다가 안 보여서 체크인 안 하고 나왔어요, 당일 취소라며 환불 불가라는 호텔은 어떤 기준이 적용되나요?",
+        "formal": "관광숙박업 숙박계약에서 표시·광고와 다른 객실 제공에 따른 소비자의 계약해제 및 숙박요금 환급, 당일 취소 위약금 적용 기준"
+      },
+      "daySources": {
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-11-21~예정일 2026-11-21"
+        }
+      },
+      "droppedValues": []
+    },
+    "status": "적용 가능",
+    "statusReason": "오션뷰로 표시·광고한 객실과 실제 제공 객실이 달라 거짓·과장 표시광고 줄이 적용되고, 객실 미이행은 사업자 귀책이므로 호텔의 당일 취소 환불 불가 주장은 근거가 없습니다.",
+    "toConfirm": [
+      "오션뷰 광고 문구와 객실 배정 증빙 확보",
+      "계약금인지 숙박요금 전액 선납인지 확인",
+      "약관상 취소·환불 특약 유무"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": false,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+        "line": 37,
+        "text": "①숙박업(1개 업종) | 숙박업 | 6) 거짓, 과장 또는 기만적인 표시·광고를 한 경우 | o 계약금 환급 | * 기후변화 또는 천재지변은 ①기상청이 강풍ㆍ풍랑ㆍ호우ㆍ대설ㆍ폭풍해일ㆍ지진해일ㆍ태풍ㆍ화산주의보 또는 경보(지진포함)를 발령한 경우, ②중앙행정기관 또는 지방자치단체에 의해 주의보나 경보가 발령되었고, 그에 따라 차량 이동 등이 통제되어 해당 숙박지역으로 이동하거나 숙박업소를 이용하는 것이 사실상 불가능한 경우로 한정됨 * ‘숙박지역 이동 또는 숙박업소 이용이 불가한 경우’는 숙박지역은 물론 소비자가 출발지로부터 숙박지역까지 이동하는 경로에 기후변화 또는 천재지변이 발생한 경우를 포함함",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "오션뷰 광고와 실제 객실이 다른 표시광고 불일치",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+        "line": 34,
+        "text": "①숙박업(1개 업종) | 숙박업 | 4) 비수기 주말 > - 사업자의 책임 있는 사유로 인한 계약해제 > ㆍ사용예정일 당일 취소 | o 계약금 환급 및 총요금의 30% 배상 | * 기후변화 또는 천재지변은 ①기상청이 강풍ㆍ풍랑ㆍ호우ㆍ대설ㆍ폭풍해일ㆍ지진해일ㆍ태풍ㆍ화산주의보 또는 경보(지진포함)를 발령한 경우, ②중앙행정기관 또는 지방자치단체에 의해 주의보나 경보가 발령되었고, 그에 따라 차량 이동 등이 통제되어 해당 숙박지역으로 이동하거나 숙박업소를 이용하는 것이 사실상 불가능한 경우로 한정됨 * ‘숙박지역 이동 또는 숙박업소 이용이 불가한 경우’는 숙박지역은 물론 소비자가 출발지로부터 숙박지역까지 이동하는 경로에 기후변화 또는 천재지변이 발생한 경우를 포함함",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "약속 객실 미제공은 사업자 귀책, 비수기 주말 당일",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+        "line": 42,
+        "text": "[주] 【참고】 숙박업 관련 법령 ▸근거 법령：「관광진흥법」 제20조, 시행령 제24조 [문화체육관광부]",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "숙박업 분쟁의 근거 법령 참고 줄",
+        "role": "definition"
+      }
+    ],
+    "settlement": {
+      "frame": "청약철회 전액 환급",
+      "formulaText": null,
+      "inputs": [],
+      "amount": null,
+      "amountAlt": null,
+      "altNote": null,
+      "amountLabel": null,
+      "vendorOffer": 0,
+      "difference": null,
+      "withheld": true,
+      "withheldReason": "인용한 줄의 해결기준에 전액 환급 문구가 없어 금액을 내지 않음",
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "온라인 결제이나 계약일부터 22일이 지나 7일 기간 밖(표시·광고와 다른 경우의 기간은 따로 확인)",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "계약일은 2026년 10월 30일이고, 사용 예정일과 취소 통보일이 모두 2026년 11월 21일로 같습니다. 같은 가격대에 바다가 보이는 다른 객실이 없다는 점과 당일 취소라는 점을 이유로 환불이 어렵다는 안내를 받았습니다. 이와 관련해 소비자분쟁해결기준 별표 2 품목별 해결기준 공정거래위원회고시 제2025-14호(시행 2025년 12월 18일) 숙박업 항목의 두 줄을 함께 확인하고 싶습니다. 34번째 줄은 \"①숙박업(1개 업종) | 숙박업 | 4) 비수기 주말 > - 사업자의 책임 있는 사유로 인한 계약해제 > ㆍ사용예정일 당일 취소 | o 계약금 환급 및 총요금의 30% 배상\"으로 적혀 있습니다. 37번째 줄은 \"①숙박업(1개 업종) | 숙박업 | 6) 거짓, 과장 또는 기만적인 표시·광고를 한 경우 | o 계약금 환급\"으로 적혀 있습니다. 저희 건에 대해 귀사가 어느 기준을 적용하셨는지와 그 근거를 알려주시면 감사하겠습니다. 금액은 따로 계산하지 않고 위 근거 줄만 그대로 제시드립니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      123,
+      140
+    ],
+    "timings": {
+      "structure": 14148,
+      "retrieve": 9048,
+      "edition": 0,
+      "lawcheck": 0,
+      "judge": 27655,
+      "verify": 0,
+      "settle": 0,
+      "message": 15194,
+      "report": 46
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+      "line": 37,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "id": "dev-e11",
+  "set": "questions_dev_edition",
+  "row": "4",
+  "runId": "4-dev-3",
+  "at": "2026-12-10T06:08:13.408Z",
+  "questionSha256": "f2f5a9ce0612dc09892db2466fde4b0b451a9dd3e04f1d1eae9da6161e0687b3",
+  "attempt": 1,
+  "ms": 28277,
+  "usage": {
+    "calls": 14,
+    "qwenCalls": 7,
+    "prompt_tokens": 25616,
+    "completion_tokens": 11113,
+    "total_tokens": 36729,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh5nw8c-vbrg",
+    "startedAt": "2026-12-10T06:07:45.131Z",
+    "ms": 28277,
+    "situation": "급해요 오마카세 예약금 문제인데요ㅠ 2026년 5월 4일에 스시 오마카세집에 2026년 5월 16일 토요일 저녁 7시 2명 예약했어요. 예약 손님만 받고 예약 인원 맞춰서 그날 쓸 생선을 들여오는 데예요. 코스 1인 150,000원이라 2명 300,000원이고 예약금 100,000원 온라인 결제했어요. 확정 문자에 '취소 시점에 따라 예약금이 위약금으로 처리됩니다'라고 써 있었고요. 근데 2026년 5월 16일 오전 10시에 급한 일이 터져서 전화로 취소했어요, 예약 9시간 전에요. 식당은 절반인 50,000원만 돌려줬는데 인터넷에서 예약 시간 1시간 전까지만 취소하면 예약금 전부 돌려받는다는 글을 본 적 있거든요. 나머지 50,000원도 받을 수 있어요?",
+    "structured": {
+      "industryCandidates": [
+        "일반음식점업",
+        "음식점업",
+        "외식업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 100000,
+      "totalCost": 300000,
+      "deposit": 100000,
+      "vendorOffer": 50000,
+      "vendorPenaltyClaim": 50000,
+      "contractDate": "2026-05-04",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-05-16",
+      "eventDate": "2026-05-16",
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": 0,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": null,
+      "installmentMonths": null,
+      "usage": "2026-05-16 저녁 7시 2명 코스(1인 150,000원, 총 300,000원) 예약, 예약 9시간 전 전화 취소로 미이용",
+      "vendorClaim": "확정 문자에 '취소 시점에 따라 예약금이 위약금으로 처리' 안내, 예약 인원 맞춰 식재료 들여온다며 예약금 절반 50,000원만 환급",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [],
+      "queries": {
+        "casual": "오마카세 예약 9시간 전에 취소했는데 예약금 10만원 중 5만원만 돌려줬어요 나머지 5만원도 받을 수 있나요?",
+        "formal": "일반음식점업 예약금의 위약금 공제 및 환급 기준, 소비자의 책임있는 사유로 인한 계약해제 시 예약금 반환 범위"
+      },
+      "daySources": {
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-05-16~예정일 2026-05-16"
+        }
+      },
+      "droppedValues": []
+    },
+    "status": "적용 가능",
+    "statusReason": "예약 손님만 받고 맞춤 식재료를 들여오는 예약기반 음식점에서 소비자가 이용 9시간 전 취소했으므로 24시간전 이후~1시간전 이전 구간 줄이 정해집니다.",
+    "toConfirm": [
+      "예약기반 음식점 요건(당일 식재료 폐기 등) 충족",
+      "확정 문자의 위약금 성질 고지 문구 충분성",
+      "총 이용금액 300,000원 및 예약금 성격 확정"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": true,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-053-외식서비스업.txt",
+        "line": 25,
+        "text": "외식서비스업(2개 업종) | ⑩연회시설 운영업 외 외식업 | 3) 사업자의 예약보증금의 계약금 등 성질 고지 > - 소비자의 사정으로 인한 계약해제(예약부도 등) > (예약기반 음식점) > - 약정이용시점부터 24시간전 이후~1시간전 이전 계약해제 | ㅇ 예약보증금의 50% 환급 | * 외식서비스 이용전에 사업자가 수수하는 예약보증금은 외식서비스 이용계약 체결을 예정하는 증거금이며, 외식서비스 이용 후 이용대금에 포함하는 것으로 해석함 * 예약보증금의 명시적인 고지방법은 문자메시지 등 소비자가 손쉽게 확인할 수 있는 방법을 말함 * 예약보증금은 일반음식점의 경우 총 이용금액의 20%, 예약기반음식점의 경우 총 이용금액의 40%를 넘지 않도록 해야함. 이를 초과한 경우에는 이 기준으로 산정된 금액을 예약보증금으로 봄 * 예약기반 음식점이란 사전 예약을 받아 고객별로 개별 맞춤된 음식을 판매하는 식당으로서, 예약이 취소될 경우 사용 예정이었던 주요 식재료를 예약 당일 폐기해야하는 등 예약 취소로 인한 피해가 큰 식당을 의미함. 예약기반 음식점에 해당되지 않으면 일반음식점임",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "예약기반 음식점, 이용 9시간 전 소비자 취소",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-053-외식서비스업.txt",
+        "line": 17,
+        "text": "외식서비스업(2개 업종) | ⑩연회시설 운영업 외 외식업 | 1) 사업자의 예약보증금 요구 시 정보제공의무 | ㅇ 외식서비스 이용전에 사업자가 예약보증금 등을 수수하는 경우, 예약보증금은 소비자에 대한 명시적인 고지 없이 위약금 및 해약금 등으로 간주되지 않음 | * 외식서비스 이용전에 사업자가 수수하는 예약보증금은 외식서비스 이용계약 체결을 예정하는 증거금이며, 외식서비스 이용 후 이용대금에 포함하는 것으로 해석함 * 예약보증금의 명시적인 고지방법은 문자메시지 등 소비자가 손쉽게 확인할 수 있는 방법을 말함 * 예약보증금은 일반음식점의 경우 총 이용금액의 20%, 예약기반음식점의 경우 총 이용금액의 40%를 넘지 않도록 해야함. 이를 초과한 경우에는 이 기준으로 산정된 금액을 예약보증금으로 봄 * 예약기반 음식점이란 사전 예약을 받아 고객별로 개별 맞춤된 음식을 판매하는 식당으로서, 예약이 취소될 경우 사용 예정이었던 주요 식재료를 예약 당일 폐기해야하는 등 예약 취소로 인한 피해가 큰 식당을 의미함. 예약기반 음식점에 해당되지 않으면 일반음식점임",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "확정 문자로 위약금 성질을 고지한 경우",
+        "role": "definition"
+      }
+    ],
+    "settlement": {
+      "frame": "남은 날 구간표",
+      "formulaText": "100,000 × 50%",
+      "inputs": [
+        {
+          "name": "예약보증금",
+          "value": 100000,
+          "source": {
+            "type": "user"
+          }
+        },
+        {
+          "name": "환급 비율",
+          "value": "50%",
+          "source": {
+            "type": "line",
+            "relPath": "gosi-2025-14/b2-053-외식서비스업.txt",
+            "line": 25
+          }
+        }
+      ],
+      "amount": 50000,
+      "amountAlt": null,
+      "altNote": null,
+      "amountLabel": "기준 환급액",
+      "rounding": {
+        "floor": 50000,
+        "round": 50000
+      },
+      "vendorOffer": 50000,
+      "difference": 0,
+      "differenceAlt": null,
+      "withheld": false,
+      "withheldReason": null,
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "온라인 결제이나 계약일부터 12일이 지나 7일 기간 밖(표시·광고와 다른 경우의 기간은 따로 확인)",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": null,
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      266,
+      279
+    ],
+    "timings": {
+      "structure": 14990,
+      "retrieve": 3323,
+      "edition": 0,
+      "lawcheck": 0,
+      "judge": 9930,
+      "verify": 0,
+      "settle": 0,
+      "message": 0,
+      "report": 33
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-053-외식서비스업.txt",
+      "line": 25,
+      "type": "gosi"
+    },
+    "messageNote": "업체 제시액이 기준 환급액(공정위 고시 기준)보다 적지 않아 보낼 메시지를 만들지 않았습니다."
+  }
+}

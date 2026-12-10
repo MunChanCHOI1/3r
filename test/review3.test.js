@@ -177,3 +177,18 @@ test('R5: Korean-numeral, KRW and role-swapped amounts are rejected; the honest 
   const out = await writeMessageChecked(result, { chat });
   assert.equal(out.mode, 'template');
 });
+
+// Found by the dev rerun 4-dev-3: rows that say "계약금 환급" (no 전액) were withheld.
+test('R7: a full-refund clause without the word 전액 is accepted; a ratio-only cell is not', async () => {
+  const { getLine: gl } = await import('../src/corpus.js');
+  const WED9 = { relPath: 'gosi-2025-14/b2-028-예식업.txt', line: 9 };
+  const wed = computeCalc({ type: 'full', base: 'deposit', baseName: '계약금', deductions: [] }, { ...WED9, text: gl(WED9.relPath, 9) }, mkCtx({ deposit: 1500000, amountPaid: 1500000 }));
+  assert.equal(wed.amount, 1500000);
+  const RAIL = { relPath: 'gosi-2025-14/b2-033-운수업.txt', line: 27 };
+  const rail = computeCalc({ type: 'full', base: 'amountPaid', baseName: '영수액', deductions: [] }, { ...RAIL, text: gl(RAIL.relPath, 27) }, mkCtx({ amountPaid: 59800 }));
+  assert.equal(rail.amount, 59800);
+  assert.match(rail.altNote || '', /공제 비율/);
+  const W12 = { relPath: 'gosi-2025-14/b2-028-예식업.txt', line: 12 };
+  const pen = computeCalc({ type: 'full', base: 'totalCost', baseName: '총비용', deductions: [] }, { ...W12, text: gl(W12.relPath, 12) }, mkCtx({ totalCost: 10000000 }));
+  assert.equal(pen.withheld, true);
+});
