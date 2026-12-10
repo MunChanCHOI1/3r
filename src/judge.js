@@ -64,9 +64,11 @@ calc (정산 지시. 숫자 값은 사건 변수의 이름으로 가리킵니다
 - {"type":"prorata","unit":"일"|"회","penaltyRatio":"1/10","penaltyLine":줄번호,"penaltySign":"-"|"+"|"0"}
   이용 비례 공제: 반환금액 = 이용료 − 이용료×경과/계약 ∓ 위약금. 소비자 사정이면 "-", 사업자 귀책으로 위약금을 더해 주는 줄이면 "+", 위약금 항이 없으면 "0".
 - {"type":"ratio","mode":"refund"|"deduct"|"penalty","ratio":"40%","ratioLine":줄번호,"base":"amountPaid"|"totalCost"|"deposit","baseName":"원문이 부르는 기준 금액 이름"}
-  refund: 기준 금액의 ○% 환급 / deduct: 기준 금액의 ○% 공제 후 환급 / penalty: 소비자가 부담하는 위약금·배상이 기준 금액의 ○%. ratio는 원문 표기 그대로("40%", "1/10", "2/3", "100분의 90").
+  refund: 기준 금액의 ○% 환급 / deduct: 기준 금액의 ○% 공제 후 환급 / penalty: 위약금·배상이 기준 금액의 ○%(소비자가 부담하는 위약금, 또는 사업자 귀책 줄의 "○% 배상"). ratio는 원문 표기 그대로("40%", "1/10", "2/3", "100분의 90").
 - {"type":"full","base":"amountPaid"|"totalCost"|"deposit","baseName":"...","deductions":[{"name":"...","value":정수}]}
   전액 환급(계약금 환급 포함). deductions는 원문이 공제를 허용하고 상황문에 금액이 적힌 것만.
+- {"type":"dailyDeduct","dailyRate":정수,"usedDays":정수}
+  원문 줄이 "이미 낸 금액 − (고지된 1일 요금 × 사용 일수)" 꼴일 때(독서실). dailyRate와 usedDays는 상황문에 적힌 값만 씁니다(없으면 type "none").
 - {"type":"zero"}  원문 줄이 환급 없음(환급 불가, 위약금으로 봄)인 경우.
 - {"type":"none","why":"..."}  금액을 정할 수 없는 줄(교환·수리·손해배상 등, 또는 필요한 변수 없음).
 
@@ -212,7 +214,7 @@ const s = (v) => (typeof v === 'string' ? v.trim() : '');
 
 function normCalc(c) {
   if (!c || typeof c !== 'object') return { type: 'none', why: '' };
-  const type = ['prorata', 'ratio', 'full', 'zero', 'none'].includes(c.type) ? c.type : 'none';
+  const type = ['prorata', 'ratio', 'full', 'zero', 'dailyDeduct', 'none'].includes(c.type) ? c.type : 'none';
   if (type === 'prorata')
     return { type, unit: c.unit === '회' ? '회' : '일', penaltyRatio: c.penaltyRatio == null ? null : String(c.penaltyRatio), penaltyLine: toInt(c.penaltyLine), penaltySign: ['-', '+', '0'].includes(c.penaltySign) ? c.penaltySign : '-' };
   if (type === 'ratio')
@@ -220,6 +222,7 @@ function normCalc(c) {
   if (type === 'full')
     return { type, base: s(c.base), baseName: s(c.baseName) || '낸 금액', deductions: (Array.isArray(c.deductions) ? c.deductions : []).map((d) => ({ name: s(d?.name) || '공제액', value: toInt(d?.value) })) };
   if (type === 'zero') return { type };
+  if (type === 'dailyDeduct') return { type, dailyRate: toInt(c.dailyRate), usedDays: toInt(c.usedDays) };
   return { type: 'none', why: s(c.why) };
 }
 

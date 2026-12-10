@@ -250,18 +250,24 @@ export function settleProrata({ base, used, total, usedAlt = null, altNote = nul
  * mode 'deduct'  : amount = base × (1 − ratio)      (공제 후 환급액)
  * mode 'penalty' : amount = base × ratio            (위약금·배상 기준액; label '기준 위약금')
  */
-export function settleRatio({ frame = '남은 날 구간표', base, baseName = '기준 금액', ratio, mode = 'refund', vendorOffer = null, vendorOfferIsPenalty = null, sources = {} }) {
+export function settleRatio({ frame = '남은 날 구간표', base, baseName = '기준 금액', ratio, mode = 'refund', plus = null, vendorOffer = null, vendorOfferIsPenalty = null, sources = {} }) {
   const r = parseRatio(ratio);
   const inputs = [
     { name: baseName, value: base, source: sources.base },
-    { name: mode === 'deduct' ? '공제 비율' : mode === 'penalty' ? '위약금 비율' : '환급 비율', value: r ? r.display : null, source: sources.ratio },
+    { name: mode === 'deduct' ? '공제 비율' : mode === 'penalty' ? '위약금 비율' : mode === 'compensation' ? '배상 비율' : '환급 비율', value: r ? r.display : null, source: sources.ratio },
   ];
+  // mode 'compensation' (vendor at fault): amount = plus.value + base × ratio, label '기준 받을 금액'
+  if (mode === 'compensation') {
+    if (!plus || !isInt(plus.value)) return withheld(frame, '계약금이 정수가 아님', inputs, vendorOffer);
+    inputs.unshift({ name: plus.name, value: plus.value, source: plus.source });
+  }
   const bad = checkInputs(frame, inputs, vendorOffer);
   if (bad) return bad;
   if (!isInt(base) || base < 0) return withheld(frame, '기준 금액이 정수가 아님', inputs, vendorOffer);
   const B = BigInt(base);
-  const num = mode === 'deduct' ? B * (r.den - r.num) : B * r.num;
-  const formulaText = mode === 'deduct' ? `${won(base)} − ${won(base)} × ${r.display}` : `${won(base)} × ${r.display}`;
+  const isComp = mode === 'compensation';
+  const num = mode === 'deduct' ? B * (r.den - r.num) : isComp ? BigInt(plus.value) * r.den + B * r.num : B * r.num;
+  const formulaText = mode === 'deduct' ? `${won(base)} − ${won(base)} × ${r.display}` : isComp ? `${won(plus.value)} + ${won(base)} × ${r.display}` : `${won(base)} × ${r.display}`;
   const isPenalty = mode === 'penalty';
   return finish({
     frame,
@@ -270,7 +276,7 @@ export function settleRatio({ frame = '남은 날 구간표', base, baseName = '
     num,
     den: r.den,
     vendorOffer,
-    amountLabel: isPenalty ? '기준 위약금' : '기준 환급액',
+    amountLabel: isPenalty ? '기준 위약금' : isComp ? '기준 받을 금액' : '기준 환급액',
     // refund: 기준 환급액 − 업체 제시액. penalty: 업체 청구액 − 기준 위약금.
     differenceSign: isPenalty ? -1 : 1,
   });
@@ -348,4 +354,21 @@ export function nextBracket(brackets, days) {
     if (far < near && (!best || far > best.far)) best = { bracket: b, far };
   }
   return best ? { bracket: best.bracket, startsAtDay: best.far, daysFromNow: days - best.far } : null;
+}
+
+/**
+ * "이미 납부한 교습비 등 − (고지된 1일 교습비 등 × 사용 일수)" rows (독서실).
+ * dailyRate and usedDays are user-given values; the formula shape comes from the cited line.
+ */
+export function settleDailyDeduct({ frame = '이용 비례 공제', base, baseName = '낸 금액', dailyRate, usedDays, vendorOffer = null, sources = {} }) {
+  const inputs = [
+    { name: baseName, value: base, source: sources.base },
+    { name: '고지된 1일 요금', value: dailyRate, source: sources.dailyRate },
+    { name: '사용 일수', value: usedDays, source: sources.usedDays },
+    { name: '산식(원문 행)', value: '낸 금액 − 1일 요금 × 사용 일수', source: sources.formula },
+  ];
+  const bad = checkInputs(frame, inputs, vendorOffer);
+  if (bad) return bad;
+  if (![base, dailyRate, usedDays].every((n) => isInt(n) && n >= 0)) return withheld(frame, '금액 또는 일수가 정수가 아님', inputs, vendorOffer);
+  return finish({ frame, formulaText: `${won(base)} − ${won(dailyRate)} × ${usedDays}`, inputs, num: BigInt(base) - BigInt(dailyRate) * BigInt(usedDays), den: 1n, vendorOffer });
 }

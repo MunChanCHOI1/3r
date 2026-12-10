@@ -192,3 +192,31 @@ test('R7: a full-refund clause without the word 전액 is accepted; a ratio-only
   const pen = computeCalc({ type: 'full', base: 'totalCost', baseName: '총비용', deductions: [] }, { ...W12, text: gl(W12.relPath, 12) }, mkCtx({ totalCost: 10000000 }));
   assert.equal(pen.withheld, true);
 });
+
+// Owner feedback 15:20: vendor-fault rows and the per-day deduction row.
+test('R8: vendor at fault gets deposit + compensation, labelled 기준 받을 금액', async () => {
+  const { getLine: gl } = await import('../src/corpus.js');
+  const R = { relPath: 'gosi-2025-14/b2-028-예식업.txt', line: 6 };
+  const calc = { type: 'ratio', mode: 'penalty', ratio: '70%', ratioLine: 6, base: 'totalCost', baseName: '총비용' };
+  const r = computeCalc(calc, { ...R, text: gl(R.relPath, 6) }, mkCtx({ faultSide: '사업자', totalCost: 18700000, deposit: 1500000, amountPaid: 1500000, vendorOffer: 3000000 }));
+  assert.equal(r.amount, 14590000);
+  assert.equal(r.amountLabel, '기준 받을 금액');
+  assert.equal(r.difference, 11590000);
+  const noDep = computeCalc(calc, { ...R, text: gl(R.relPath, 6) }, mkCtx({ faultSide: '사업자', totalCost: 18700000, deposit: null, amountPaid: 1500000 }));
+  assert.equal(noDep.withheld, true);
+  // consumer-fault row keeps the penalty reading
+  const c12 = computeCalc({ ...calc, ratio: '40%', ratioLine: 12 }, { relPath: R.relPath, line: 12, text: gl(R.relPath, 12) }, mkCtx({ faultSide: '소비자', totalCost: 10000000, deposit: 1000000, amountPaid: 1000000 }));
+  assert.equal(c12.amountLabel, '기준 위약금');
+  assert.equal(c12.amount, 4000000);
+});
+
+test('R8: daily-rate deduction needs the formula in the line and both numbers in the request', async () => {
+  const { getLine: gl, loadCorpus: lc } = await import('../src/corpus.js');
+  const f = [...lc().files.keys()].find((k) => k.startsWith('gosi-2025-14/b2-041'));
+  const row = { relPath: f, line: 12, text: gl(f, 12) };
+  const sit = '한 달 이용권 150,000원 끊었어요. 9일 쓰고 그만뒀어요. 입구에 1일권 12,000원이라고 적혀 있어요';
+  const ok = computeCalc({ type: 'dailyDeduct', dailyRate: 12000, usedDays: 9 }, row, mkCtx({ amountPaid: 150000 }, sit));
+  assert.equal(ok.amount, 42000);
+  assert.equal(computeCalc({ type: 'dailyDeduct', dailyRate: 10000, usedDays: 9 }, row, mkCtx({ amountPaid: 150000 }, sit)).withheld, true);
+  assert.equal(computeCalc({ type: 'dailyDeduct', dailyRate: 12000, usedDays: 9 }, { relPath: f, line: 11, text: gl(f, 11) }, mkCtx({ amountPaid: 150000 }, sit)).withheld, true);
+});

@@ -7,7 +7,7 @@ import { structureCase, fallbackStructured } from './structure.js';
 import { judgeCase } from './judge.js';
 import { makeVerifier, isUserNumber } from './verify.js';
 import { userUnits } from './structure.js';
-import { settleProrata, settleRatio, settleFull, settleZero, withhold, parseRatio, ratioInText, ratiosInText, conditionOf, parseDayCondition, deriveBrackets, bracketsContaining } from './settle.js';
+import { settleProrata, settleDailyDeduct, settleRatio, settleFull, settleZero, withhold, parseRatio, ratioInText, ratiosInText, conditionOf, parseDayCondition, deriveBrackets, bracketsContaining } from './settle.js';
 import { REVISION_DATE, editionFromDates, finalizeNotice, rowsDiffer, buildSideBySide, mainColumns } from './edition.js';
 import { runLawChecks } from './lawcheck.js';
 import { writeMessageChecked, fallbackMessage, DISCLAIMER } from './message.js';
@@ -223,6 +223,12 @@ export function computeCalc(calc, row, ctx) {
     if (!base) return need([BASE_LABEL[calc.base] || calc.baseName], offer);
     const src = ratioSource(calc.ratio, calc.ratioLine, '비율');
     if (!src) return withhold(frame, `비율 ${calc.ratio ?? ''} 이(가) 인용한 줄에 없어 금액을 내지 않음`, offer);
+    // Vendor at fault and the cell itself says "… 환급 및 … 배상": the consumer receives the deposit back plus the
+    // compensation. Both parts are read from the cell; the deposit is never replaced by another amount.
+    if (st.faultSide === '사업자' && /환급\s*(및|과|하고)[^|]*배상/.test(solution)) {
+      if (st.deposit == null) return need([BASE_LABEL.deposit], st.vendorOffer);
+      return settleRatio({ frame, base: base.value, baseName: calc.baseName, ratio: calc.ratio, mode: 'compensation', plus: { name: '계약금 환급', value: st.deposit, source: srcOf('deposit') }, vendorOffer: st.vendorOffer, sources: { base: srcOf(base.key), ratio: src } });
+    }
     // a penalty row when the consumer has already paid the whole base amount: 기준 환급액 = 낸 돈 − 위약금.
     // (when only a deposit was paid, e.g. a wedding hall, the penalty itself is shown as '기준 위약금')
     if (calc.mode === 'penalty' && st.amountPaid != null && st.amountPaid === base.value && (st.deposit == null || st.deposit === st.amountPaid)) {
@@ -265,6 +271,19 @@ export function computeCalc(calc, row, ctx) {
       if (mixedCell) s.altNote = [s.altNote, '같은 줄에 조건에 따라 공제 비율이 적용되는 경우가 함께 적혀 있음. 원문 줄의 조건을 확인할 것'].filter(Boolean).join(' / ');
     }
     return s;
+  }
+
+  if (calc.type === 'dailyDeduct') {
+    // the cited line must itself state the shape: a posted per-day fee multiplied by a number of days
+    if (!/1일[^|]{0,12}(교습비|요금|이용료)[^|]{0,8}×[^|]*일수/.test(lineText)) return withhold(frame, '인용한 줄에 1일 요금 × 일수 산식이 없어 금액을 내지 않음', st.vendorOffer);
+    const base = moneyOf('amountPaid');
+    if (!base) return need([BASE_LABEL.amountPaid], st.vendorOffer);
+    const units = userUnits(situation);
+    if (!Number.isInteger(calc.dailyRate) || !units.amounts.has(calc.dailyRate) || calc.dailyRate === base.value) return need(['고지된 1일 요금'], st.vendorOffer);
+    // a day count written as a duration ("9일 쓰고", "9일간 이용"), not the day of a date
+    const usedInText = Number.isInteger(calc.usedDays) && new RegExp(`(?<![\\d월/-]\\s?)(?<!\\d\\.)${calc.usedDays}\\s*일\\s*(간|동안|쓰|썼|이용|사용|다니|다녔)`).test(String(situation).normalize('NFKC'));
+    if (!usedInText && !(Number.isInteger(calc.usedDays) && units.days.has(calc.usedDays))) return need(['사용 일수'], st.vendorOffer);
+    return settleDailyDeduct({ frame, base: base.value, baseName: '이미 낸 금액', dailyRate: calc.dailyRate, usedDays: calc.usedDays, vendorOffer: st.vendorOffer, sources: { base: srcOf('amountPaid'), dailyRate: U, usedDays: U, formula: { type: 'line', relPath: row.relPath, line: row.line } } });
   }
 
   if (calc.type === 'zero') {
