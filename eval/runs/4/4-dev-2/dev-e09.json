@@ -1,0 +1,280 @@
+{
+  "id": "dev-e09",
+  "set": "questions_dev_edition",
+  "row": "4",
+  "runId": "4-dev-2",
+  "at": "2026-12-10T05:37:35.544Z",
+  "questionSha256": "91ad6269bc0bd1580529258ac44b3a83f1fcfd0c60f2d8d046b41fbb238810c4",
+  "attempt": 1,
+  "ms": 56905,
+  "usage": {
+    "calls": 14,
+    "qwenCalls": 7,
+    "prompt_tokens": 16080,
+    "completion_tokens": 10289,
+    "total_tokens": 26369,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh4jw1b-cvx0",
+    "startedAt": "2026-12-10T05:36:38.639Z",
+    "ms": 56905,
+    "situation": "이사하면서 생긴 일인데 너무 속상해서 글 남겨요. 2025년 11월 22일에 이사하면서 쓰던 벽걸이 에어컨을 새 집으로 옮겨 다는 걸 에어컨 설치 업체에 맡겼고, 설치비 220,000원은 그날 현장에서 카드 일시불로 냈어요. 겨울이라 안 쓰다가 2026년 6월 15일에 처음 냉방을 틀었는데 실내기 쪽 배관 이음새에서 물이 계속 떨어지더라고요. 제조사 서비스 기사님이 와서 보시더니 에어컨 자체는 멀쩡하고 배수관 기울기를 잘못 잡은 설치 문제라고 하셨어요. 대야로 받쳐 놔서 벽지나 바닥이 상하지는 않았고 에어컨도 고장 나진 않았어요. 그런데 설치 업체는 제품이 고장 난 게 아니면 해 줄 게 없고, 다시 가려면 출장비 50,000원을 내라고 하네요. 설치를 잘못한 건 그쪽인데 왜 제가 돈을 더 내야 하는지 모르겠어요. 설치 업체에 뭘 요구할 수 있는지, 설치비를 돌려받을 수도 있는지 알고 싶어요.",
+    "structured": {
+      "industryCandidates": [
+        "가전제품 설치·수리업",
+        "냉방설비 설치업",
+        "가전제품 수리업"
+      ],
+      "paymentMethod": "현장",
+      "amountPaid": 220000,
+      "totalCost": 220000,
+      "deposit": null,
+      "vendorOffer": null,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2025-11-22",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": null,
+      "eventDate": null,
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": null,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": true,
+      "installmentMonths": null,
+      "usage": "이전 설치 후 겨울 동안 미사용, 2026-06-15 처음 냉방 가동 시 실내기 배관 이음새에서 물이 계속 떨어짐(대야로 받아 벽지·바닥 손상 및 기기 고장은 없음)",
+      "vendorClaim": "제품이 고장난 것이 아니면 해 줄 것이 없고, 다시 방문하려면 출장비 50,000원을 내야 한다고 함",
+      "faultSide": "사업자",
+      "counterpartyType": "사업자",
+      "missing": [
+        "해지·취소 통보일",
+        "업체 제시액"
+      ],
+      "queries": {
+        "casual": "에어컨 이전 설치 잘못해서 물 새는데 설치비 환불받을 수 있나요? 재설치 출장비까지 내야 하나요?",
+        "formal": "가전제품 설치·수리업 용역의 설치 하자(배수관 기울기 불량)에 따른 계약해제 및 설치비 환급, 하자보수·재이행 청구와 추가 출장비 부담 주체"
+      },
+      "daySources": {},
+      "droppedValues": [
+        "업체 제시액"
+      ]
+    },
+    "status": "적용 가능",
+    "statusReason": "계약일(2025-11-22)이 2025-12-18 개정 전인데 해지·취소 통보일과 예정일이 상황문에 없습니다. 두 판의 해당 행이 달라 한 금액을 내지 않고, 날짜 확인을 요청합니다.",
+    "toConfirm": [
+      "재설치와 유상 설치비 환급 중 선택 방향",
+      "계약일이 개정(2025-12-18) 전입니다. 해지·취소 통보일 또는 예정일을 확인해 주세요. 그 날짜에 따라 적용 판이 달라질 수 있습니다."
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": true,
+      "straddle": false,
+      "rowsDiffer": true,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": true,
+      "confirmDates": "계약일이 개정(2025-12-18) 전입니다. 해지·취소 통보일 또는 예정일을 확인해 주세요. 그 날짜에 따라 적용 판이 달라질 수 있습니다."
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-057-가전제품설치업.txt",
+        "line": 3,
+        "text": "⑭가전제품설치업(1개 업종) |  | 1) 신규 또는 이전 설치시 설치 하자가 발생한 경우 | ㅇ 무상 설치한 경우 재설치 ㅇ 유상 설치한 경우 재설치 또는 발생한 유상 설치비 환급 | * 신규 및 이전 설치에 대한 품질보증기간은 1년으로 함",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "이전 설치 하자이고 설치비 22만원을 유상 지급함",
+        "role": "basis"
+      }
+    ],
+    "settlement": null,
+    "editionSettlements": [
+      {
+        "edition": "current",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "row": {
+          "relPath": "gosi-2025-14/b2-057-가전제품설치업.txt",
+          "line": 3,
+          "text": "⑭가전제품설치업(1개 업종) |  | 1) 신규 또는 이전 설치시 설치 하자가 발생한 경우 | ㅇ 무상 설치한 경우 재설치 ㅇ 유상 설치한 경우 재설치 또는 발생한 유상 설치비 환급 | * 신규 및 이전 설치에 대한 품질보증기간은 1년으로 함"
+        },
+        "settlement": {
+          "frame": "청약철회 전액 환급",
+          "formulaText": "220,000 (전액)",
+          "inputs": [
+            {
+              "name": "유상 설치비",
+              "value": 220000,
+              "source": {
+                "type": "user"
+              }
+            },
+            {
+              "name": "전액 환급(원문 행)",
+              "value": "전액",
+              "source": {
+                "type": "line",
+                "relPath": "gosi-2025-14/b2-057-가전제품설치업.txt",
+                "line": 3
+              }
+            }
+          ],
+          "amount": 220000,
+          "amountAlt": null,
+          "altNote": null,
+          "amountLabel": "기준 환급액",
+          "rounding": {
+            "floor": 220000,
+            "round": 220000
+          },
+          "vendorOffer": null,
+          "difference": null,
+          "differenceAlt": null,
+          "withheld": false,
+          "withheldReason": null
+        }
+      },
+      {
+        "edition": "previous",
+        "noticeNo": "공정거래위원회고시 제2024-32호",
+        "effectiveDate": "2024-12-27",
+        "row": null,
+        "settlement": {
+          "frame": "청약철회 전액 환급",
+          "formulaText": null,
+          "inputs": [],
+          "amount": null,
+          "amountAlt": null,
+          "altNote": null,
+          "amountLabel": null,
+          "vendorOffer": null,
+          "difference": null,
+          "withheld": true,
+          "withheldReason": "이 판에는 이 사건에 맞는 줄이 없음: 직전판은 제품 하자 또는 재산·신체 피해 줄만 있어 단순 설치 하자 사안에 맞는 줄이 없음"
+        }
+      }
+    ],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "정보 부족",
+        "reason": "계약 기간이 상황문에 없음",
+        "rows": [
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 10,
+            "text": "제31조(계약의 해지) 계속거래업자등과 계속거래등의 계약을 체결한 소비자는 계약기간 중 언제든지 계약을 해지할 수 있다. 다만, 다른 법률에 별도의 규정이 있거나 거래의 안전 등을 위하여 대통령령으로 정하는 경우에는 그러하지 아니하다.",
+            "title": "방문판매 등에 관한 법률"
+          },
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 11,
+            "text": "제32조(계약 해지 또는 해제의 효과와 위약금 등) ① 계속거래업자등은 자신의 책임이 없는 사유로 계속거래등의 계약이 해지 또는 해제된 경우 소비자에게 해지 또는 해제로 발생하는 손실을 현저하게 초과하는 위약금을 청구하여서는 아니 되고, 가입비나 그 밖에 명칭에 상관없이 실제 공급된 재화등의 대가를 초과하여 수령한 대금의 환급을 부당하게 거부하여서는 아니 된다.",
+            "title": "방문판매 등에 관한 법률"
+          }
+        ],
+        "toConfirm": "1개월 이상 계속 공급하는 계약인지"
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "일시불 결제로 적혀 있음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "계약일 2025년 11월 22일 건과 관련하여, 제품이 고장난 것이 아니면 해 줄 것이 없고 다시 방문하려면 출장비 50,000원을 내야 한다는 안내를 받았습니다. 제가 확인한 소비자분쟁해결기준 별표 2 품목별 해결기준 공정거래위원회고시 제2025-14호(시행 2025년 12월 18일)에는 설치 하자가 발생한 경우의 처리 내용이 따로 적혀 있습니다. 해당 원문 줄은 \"⑭가전제품설치업(1개 업종) |  | 1) 신규 또는 이전 설치시 설치 하자가 발생한 경우 | ㅇ 무상 설치한 경우 재설치 ㅇ 유상 설치한 경우 재설치 또는 발생한 유상 설치비 환급\" 입니다. 이 줄에는 무상 설치한 경우 재설치, 유상 설치한 경우 재설치 또는 발생한 유상 설치비 환급으로 적혀 있어, 제가 받은 출장비 안내와 차이가 있는 것으로 보입니다. 이번 건이 설치 하자에 해당하는지, 그리고 설치가 무상이었는지 유상이었는지를 함께 확인해 주시면 감사하겠습니다. 아울러 재방문 시 출장비 50,000원을 안내하신 근거가 되는 기준도 알려주실 수 있을까요. 확인 후 회신 부탁드립니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      251,
+      264
+    ],
+    "timings": {
+      "structure": 21253,
+      "retrieve": 6218,
+      "edition": 0,
+      "judge": 0,
+      "verify": 0,
+      "settle": 0,
+      "lawcheck": 2993,
+      "message": 26386,
+      "report": 54
+    },
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-057-가전제품설치업.txt",
+      "line": 3,
+      "type": "gosi"
+    },
+    "messageMode": "model-retry",
+    "messageProblems": []
+  }
+}
