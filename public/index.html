@@ -13,35 +13,39 @@
       <div class="brand">
         <span class="brand-name">3R</span>
         <span class="brand-sub">Reference · Refund · Referee</span>
-        <span class="brand-roles"><span class="chip chip-violet">AutoRAG Agent</span> 내 자료 탐색 <span class="sep">→</span> <span class="chip">코드</span> 원문 대조·판 결정·계산</span>
       </div>
       <div class="top-meta">
+        <span class="chip chip-line">기준: 공정위 고시 제2025-14호 (2025-12-18 시행)</span>
         <span id="modeBadge" class="chip" hidden></span>
-        <span class="chip chip-line">색인 기준 고시 제2025-14호 · 시행 2025-12-18</span>
+        <button class="btn dev-toggle" type="button" aria-controls="devPanel" aria-expanded="false">작동 내역 보기</button>
       </div>
     </div>
   </header>
 
   <div class="layout">
     <section class="card input-card" aria-labelledby="inputTitle">
-      <h1 id="inputTitle" class="h-input">내 자료에 대해 짧게 물어보세요</h1>
-      <p class="hint">폴더는 한 번만 연결합니다. 날짜와 금액은 AutoRAG Agent가 내 자료에서 찾아 오고, 3R은 찾아 온 줄을 원문과 대조한 뒤 코드로 계산합니다.</p>
-      <details class="folder">
-        <summary><span id="folderChip" class="folder-chip">연결된 내 자료 폴더 확인 중</span><span id="indexState" class="chip" hidden></span><span class="folder-more">파일 목록</span></summary>
-        <div id="folderList" class="folder-list"></div>
-      </details>
+      <h1 id="inputTitle" class="h-input">환불·위약금, 공정위 기준으로는 얼마일까요?</h1>
+      <p class="hint">상황을 짧게 적어 주세요. 기준 원문과 내 자료를 대조해 금액, 근거, 업체에 보낼 메시지를 한 장으로 보여 드립니다.</p>
       <div id="examples" class="examples" role="group" aria-label="예시 질문"></div>
       <label class="sr" for="situation">질문</label>
-      <textarea id="situation" rows="2" placeholder="예) 헬스장 1년권을 중간에 그만두려는데 업체가 56만 원만 돌려준대요. 기준대로면 얼마예요?"></textarea>
+      <textarea id="situation" rows="3" placeholder="예) 헬스장 1년권을 중간에 그만두려는데 업체가 56만 원만 돌려준대요. 기준대로면 얼마예요?"></textarea>
       <div class="input-actions">
-        <button id="runBtn" class="btn btn-primary" type="button">질문 실행</button>
-        <label class="toggle" for="useMyData"><input id="useMyData" type="checkbox" checked><span class="tg-box" aria-hidden="true"></span><span class="tg-label">내 자료에서 찾기 (AutoRAG Agent)</span></label>
+        <button id="runBtn" class="btn btn-primary" type="button">기준 확인하기</button>
+        <span class="kbd-hint">Ctrl+Enter로도 실행</span>
+      </div>
+      <div class="mydata-row">
+        <label class="toggle" for="useMyData"><input id="useMyData" type="checkbox" checked><span class="tg-box" aria-hidden="true"></span><span class="tg-label">내 자료에서 찾기</span></label>
         <span id="toggleNote" class="toggle-note"></span>
+        <details class="folder">
+          <summary><span id="folderChip" class="folder-chip">연결된 폴더 확인 중</span><span id="indexState" class="chip" hidden></span><span class="folder-more">파일 보기</span></summary>
+          <div id="folderList" class="folder-list"></div>
+        </details>
       </div>
       <span id="runNote" class="run-note" role="status" aria-live="polite"></span>
     </section>
 
-    <aside class="side" aria-label="처리 과정과 호출 기록">
+    <aside id="devPanel" class="side" aria-label="작동 내역: 처리 단계와 호출 기록" hidden>
+      <div class="dev-head"><strong>작동 내역</strong><span class="muted">Qwen API · AutoRAG 검색 · AutoRAG Agent 호출을 실시간으로 보여 줍니다</span><button class="btn dev-toggle dev-close" type="button" aria-controls="devPanel" aria-expanded="true">닫기</button></div>
       <section class="card side-card" aria-labelledby="stepsTitle">
         <div class="side-head">
           <h2 id="stepsTitle">진행 단계</h2>
@@ -67,12 +71,11 @@
 
     <main id="result" class="result" aria-live="polite">
       <div class="placeholder card">
-        <p class="ph-title">결과는 한 장으로 나옵니다</p>
+        <p class="ph-title">질문하면 이렇게 알려 드립니다</p>
         <ol class="ph-list">
-          <li>AutoRAG Agent가 내 자료에서 찾은 것: 파일, 인용 줄과 줄 번호, 원문 대조 결과</li>
-          <li>기준 대조표: AutoRAG 검색이 찾은 고시·법령 원문 행, 파일과 줄 번호</li>
-          <li>계산 내역: 식의 숫자마다 출처(내 자료 줄, 고시·법령 원문 줄, 사용자 입력)</li>
-          <li>법령 점검표, 업체에 보낼 메시지, 접수 준비표</li>
+          <li>공정위 기준으로 받을 금액(또는 낼 위약금)과 업체 제시액과의 차이</li>
+          <li>숫자마다 어디서 왔는지: 기준 원문의 줄, 내 계약서·영수증의 줄</li>
+          <li>업체에 보낼 메시지와 소비자상담센터 접수 전 준비물</li>
         </ol>
       </div>
     </main>
@@ -80,7 +83,7 @@
 
   <footer class="foot">
     <div class="foot-in">
-      <span id="footIndex">색인 기준: 공정거래위원회고시 제2025-14호, 시행 2025-12-18</span>
+      <span id="footIndex">기준: 공정거래위원회고시 제2025-14호, 시행 2025-12-18</span>
       <span class="foot-strong">권고 기준 적용 결과이며 법률 자문이 아님</span>
     </div>
   </footer>

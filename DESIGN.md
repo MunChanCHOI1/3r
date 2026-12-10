@@ -123,3 +123,13 @@ Deliberately not taken: the hero type size, product imagery, the gradient/prism 
 Token values (all text pairs at least 4.5:1 on their backgrounds): `--bg #f4f4f5`, `--page #fff`, `--surface #fff`, `--surface-2 #f7f7f8`, `--ink #18181b`, `--ink-2 #3f3f46`, `--ink-3 #5c5c66`, `--line #e4e4e7`, `--line-2 #efeff1`, `--accent #1e40af / #eef2ff`, `--warn #8a3b00 / #fff7e6 / line #f0a43a`, `--ok #166534 / #ecfdf3`, `--err #b42318 / #fef3f2`, `--teal #0f6b64 / #ecfbf8`, `--violet #6527c4 / #f4f0ff`, `--mute-bg #f0f0f2`, `--r 12px`, `--r-s 7px`, `--r-l 22px`, `--pill 999px`.
 
 Structure kept: headline card first (3 px accent top rule; amber for two editions; dashed for withheld), the four source-chip kinds with text prefixes, two-edition columns, status banners (4 px left rule), verify strip, progress feed, exception states, focus outline, reduced motion. The progress event area now hides after a successful run and stays visible after a failure.
+
+## Consumer view (2026-12-10)
+
+The default screen is for a consumer who just got a refusal or penalty notice: what the standard gives, where each number came from, what to send next. Visual language from the ObsidianUI pass is unchanged.
+
+- Developer material moved into one panel, "작동 내역" (`#devPanel`, the former side column: 9-step list with Qwen/AutoRAG/코드 chips, live event feed, call log with ms/tokens, pinned AutoRAG Agent calls). Hidden by default; opened by the header button "작동 내역 보기" or the link in the progress card. Open state is stored in `localStorage['3r.devPanel']` (try/catch). When open, the page returns to the two-column layout (desktop) or shows the panel between input and result (≤1100 px). All updates keep running while it is closed.
+- Input: one question, example pills ("예시 · 짧게 물어보기" / "예시 · 자세히 적은 글"), primary "기준 확인하기" + "Ctrl+Enter로도 실행", toggle "내 자료에서 찾기" with one sentence, folder status "연결된 폴더: 파일 N개" (path only inside the expanded file list).
+- Running: progress card with a plain-Korean line per real `step` event (e.g. "공정위 기준표에서 해당 줄을 찾는 중"), small Qwen/AutoRAG Agent tag, elapsed seconds, "n/N단계 끝남". No percentages.
+- Result order: answer (edition banner, headline card, status banner only when not 적용 가능 or when there is something to confirm, otherwise one "적용한 기준" line) → "제가 이해한 상황" (was 구조화 카드, with a correct-and-rerun hint) → 근거 (공정위 기준 원문, 내 자료에서 찾은 줄, 기준표에서 내 구간 보기) → 계산 과정 (formula, source chip per number) → 다음에 할 일 (업체에 보낼 메시지 + 복사, 접수 전에 준비할 것) → 더 보기, collapsed: 원문 대조 결과 (one-line summary "인용 N건 원문 확인, M건 제외"), 관련 법령 점검, 더 찾아보기 (AutoRAG Agent).
+- Jargon removed from visible copy: 구조화, 검증 내역, 정산 틀, 판정, 모의 모드, 코드가 대조, Qwen이 읽고, 기준 대조표/①–⑤ numbering. Developer terms remain only inside 작동 내역.
