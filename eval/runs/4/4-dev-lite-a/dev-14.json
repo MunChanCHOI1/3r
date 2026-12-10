@@ -1,0 +1,187 @@
+{
+  "id": "dev-14",
+  "set": "questions_dev",
+  "row": "4",
+  "runId": "4-dev-lite-a",
+  "at": "2026-12-10T06:54:06.234Z",
+  "questionSha256": "07f1de5571e05c2350134d1e5beead730c26077b33f3df2a74e63a1ecebde09e",
+  "attempt": 1,
+  "ms": 66273,
+  "usage": {
+    "calls": 9,
+    "qwenCalls": 4,
+    "prompt_tokens": 25295,
+    "completion_tokens": 12205,
+    "total_tokens": 37500,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7a309-ccue",
+    "startedAt": "2026-12-10T06:52:59.961Z",
+    "ms": 66272,
+    "situation": "여행사 홈페이지에서 2026년 1월 19일에 오사카 3박 에어텔(왕복 항공+호텔 묶음) 2인 1,140,000원 온라인 결제했어요. 출발은 2026년 3월 25일인데 회사 출장 잡혀서 3월 2일에 취소했어요. 여행사는 수수료 80,000원 빼고 1,060,000원 환불해준대요. 이거 기준보다 적게 주는 거예요 많이 주는 거예요?",
+    "structured": {
+      "industryCandidates": [
+        "여행업",
+        "항공여객운송업",
+        "숙박업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 1140000,
+      "totalCost": 1140000,
+      "deposit": null,
+      "vendorOffer": 1060000,
+      "vendorPenaltyClaim": 80000,
+      "contractDate": "2026-01-19",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-03-02",
+      "eventDate": "2026-03-25",
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": 23,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": false,
+      "installmentMonths": null,
+      "usage": "3박 2인 에어텔(왕복 항공+호텔 묶음), 출발 전 취소",
+      "vendorClaim": "수수료 80,000원 공제 후 1,060,000원 환불",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [
+        "계약 일수"
+      ],
+      "queries": {
+        "casual": "여행사 에어텔 취소했는데 수수료 8만원 공제하고 106만원 환불, 기준보다 적게 준 건가요?",
+        "formal": "여행업 패키지 여행 계약해제 위약금 및 환급 기준"
+      },
+      "daySources": {
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-03-02~예정일 2026-03-25"
+        }
+      },
+      "droppedValues": [
+        "계약 일수"
+      ]
+    },
+    "status": "정보·근거 부족",
+    "statusReason": "오사카 국외 에어텔을 소비자가 출발 23일 전 취소한 건이나, 블록의 국외여행 항목에는 여행사 귀책 취소 줄만 있고 여행자 귀책 취소 구간 줄이 없어 해당 줄을 정할 수 없습니다.",
+    "toConfirm": [
+      "국외여행 여행자 귀책 취소 구간표 원문",
+      "항공권 별도 취소약관·특약 존재 여부",
+      "여행요금 총액과 계약금 구분"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": null,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [],
+    "settlement": null,
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "온라인 결제이나 계약일부터 42일이 지나 7일 기간 밖(표시·광고와 다른 경우의 기간은 따로 확인)",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": null,
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      92,
+      100
+    ],
+    "timings": {
+      "structure": 42706,
+      "retrieve": 3081,
+      "edition": 0,
+      "lawcheck": 1,
+      "judge": 20443,
+      "verify": 0,
+      "settle": 0,
+      "message": 0,
+      "report": 41
+    },
+    "evidence": null,
+    "judgeMode": "after-structure"
+  }
+}
