@@ -1,0 +1,24 @@
+{
+  "id": "hold-01",
+  "set": "questions_holdout",
+  "row": "A",
+  "runId": "A-hold-1",
+  "at": "2026-12-10T06:02:25.458Z",
+  "startedAt": "2026-12-10T06:00:10.500Z",
+  "questionSha256": "15a97161201acc1b11081aece2a39f8fa88e26b9c53650f9bff4131ed1435a90",
+  "attempt": 1,
+  "search": {
+    "exitCode": 0,
+    "ms": 128495,
+    "stdout": "{\"type\":\"progress\",\"text\":\"Reviewing the query.\"}\n{\"type\":\"progress\",\"text\":\"세탁업 소비자\"}\n{\"type\":\"progress\",\"text\":\"세탁업 소비자분쟁해결기준 파일\"}\n{\"type\":\"progress\",\"text\":\"세탁업 소비자분쟁해결기준 파일 위치\"}\n{\"type\":\"progress\",\"text\":\"세탁업 소비자분쟁해결기준 파일 위치 확인\"}\n{\"type\":\"progress\",\"text\":\"코\"}\n{\"type\":\"progress\",\"text\":\"코트 구입일~\"}\n{\"type\":\"progress\",\"text\":\"코트 구입일~세\"}\n{\"type\":\"progress\",\"text\":\"코트 구입일~세탁 사고\"}\n{\"type\":\"progress\",\"text\":\"코트 구입일~세탁 사고일까지 경과\"}\n{\"type\":\"progress\",\"text\":\"코트 구입일~세탁 사고일까지 경과일\"}\n{\"type\":\"progress\",\"text\":\"코트 구입일~세탁 사고일까지 경과일수 계산\"}\n{\"type\":\"progress\",\"text\":\"세탁업 배상\"}\n{\"type\":\"progress\",\"text\":\"세탁업 배상비율표에서 코트 경과\"}\n{\"type\":\"progress\",\"text\":\"세탁업 배상비율표에서 코트 경과기간별 배상비율 확인\"}\n{\"type\":\"progress\",\"text\":\"구\"}\n{\"type\":\"progress\",\"text\":\"구입가 480\"}\n{\"type\":\"progress\",\"text\":\"구입가 480,000원에\"}\n{\"type\":\"progress\",\"text\":\"구입가 480,000원에 배상비율 7\"}\n{\"type\":\"progress\",\"text\":\"구입가 480,000원에 배상비율 70% 적용한\"}\n{\"type\":\"progress\",\"text\":\"구입가 480,000원에 배상비율 70% 적용한 기준\"}\n{\"type\":\"progress\",\"text\":\"구입가 480,000원에 배상비율 70% 적용한 기준 배상액 계산\"}\n{\n  \"type\": \"preliminary\",\n  \"response\": {\n    \"answer\": \"**세탁소 보상금 200,000원은 기준보다 적고, 소비자분쟁해결기준상 배상액은 336,000원입니다.**\\n\\n1. **적용 기준(해당 행)**: 소비자분쟁해결기준 별표 Ⅱ 「⑯세탁업」 1) 하자발생(탈색, 변‧퇴색, 재오염, 손상 등) → \\\"사업자의 책임하에(사업자 비용 부담) 원상회복, 불가능시 손해배상\\\" [1]. 원상회복이 불가능하다고 세탁소가 인정했으므로 손해배상 단계이며, 배상액 = **물품구입가격 × 배상비율**(배상비율표 적용)입니다 [1].\\n2. **판과 시행일**: **공정거래위원회고시 제2025-14호**, 시행일 **2025-12-18**(발령한 날부터 시행) [1][2].\\n3. **기준 배상액 계산**:\\n   - 코트(오바코트·레인코트)의 평균 내용연수는 **4년**입니다 [1].\\n   - 물품 사용일수는 구입일(2025-11-20)부터 세탁의뢰일(2026-10-12)까지 사용 여부와 무관하게 계산하며 **326일**이고, 내용연수 4년 배상비율표의 178~357일 구간에 해당해 배상비율은 **70%**입니다 [1].\\n   - 배상액 = 480,000원 × 70% = **336,000원** (구입 영수증이 있어 구입가 입증이 가능합니다 [1]).\\n\\n따라서 세탁소가 제시한 200,000원보다 **136,000원** 더 받을 수 있는 기준입니다. 다만 손상된 코트를 본인이 계속 가져가길 원하면 배상액 일부가 감액될 수 있고, 배상에 관한 별도 특약이 있었다면 그 특약이 우선합니다 [1].\",\n    \"results\": [\n      {\n        \"number\": 1,\n        \"title\": \"b2-059-세탁업.txt\",\n        \"summary\": \"적용 기준(해당 행)**: 소비자분쟁해결기준 별표 Ⅱ 「⑯세탁업」 1) 하자발생(탈색, 변‧퇴색, 재오염, 손상 등) → \\\"사업자의 책임하에(사업자 비용 부담) 원상회복, 불가능시 손해배상\\\"\",\n        \"source\": \"C:\\\\Users\\\\cmc46\\\\refundshield-data\\\\gosi-2025-14\\\\b2-059-세탁업.txt\",\n        \"locations\": [\n          {\n            \"lineStart\": 3,\n            \"lineEnd\": 11\n          },\n          {\n            \"lineStart\": 1,\n            \"lineEnd\": 5\n          },\n          {\n            \"lineStart\": 21,\n            \"lineEnd\": 26\n          },\n          {\n            \"lineStart\": 17,\n            \"lineEnd\": 20\n          },\n          {\n            \"lineStart\": 10,\n            \"lineEnd\": 11\n          },\n          {\n            \"lineStart\": 6,\n            \"lineEnd\": 7\n          }\n        ]\n      },\n      {\n        \"number\": 2,\n        \"title\": \"00-본문.txt\",\n        \"summary\": \"판과 시행일**: **공정거래위원회고시 제2025-14호**, 시행일 **2025-12-18**(발령한 날부터 시행)\",\n        \"source\": \"C:\\\\Users\\\\cmc46\\\\refundshield-data\\\\gosi-2025-14\\\\00-본문.txt\",\n        \"locations\": [\n          {\n            \"lineStart\": 1,\n            \"lineEnd\": 5\n          }\n        ]\n      }\n    ]\n  }\n}\n{\"type\":\"progress\",\"text\":\"세탁업 기준\"}\n{\"type\":\"progress\",\"text\":\"세탁업 기준 원문에서\"}\n{\"type\":\"progress\",\"text\":\"세탁업 기준 원문에서 배상비율표와\"}\n{\"type\":\"progress\",\"text\":\"세탁업 기준 원문에서 배상비율표와 코트 내용연수 행\"}\n{\"type\":\"progress\",\"text\":\"세탁업 기준 원문에서 배상비율표와 코트 내용연수 행 직접 확인\"}\n{\"type\":\"progress\",\"text\":\"배\"}\n{\"type\":\"progress\",\"text\":\"배상액 336,000원과\"}\n{\"type\":\"progress\",\"text\":\"배상액 336,000원과 세탁소 제시액과의\"}\n{\"type\":\"progress\",\"text\":\"배상액 336,000원과 세탁소 제시액과의 차액 재검산\"}\n{\n  \"answer\": \"원문 배상비율표와 내용연수표를 직접 대조하고 날짜·금액을 재계산한 결과, 첫 답변의 적용 기준(세탁업 하자발생 행), 고시 제2025-14호·시행 2025-12-18, 사용일수 326일 → 배상비율 70%, 기준 배상액 **336,000원**(제시액보다 136,000원 많음)이 모두 확인되어 수정할 내용이 없습니다.\",\n  \"results\": []\n}\n",
+    "stderrTail": ""
+  },
+  "sessionId": "27e9b235-bff4-45c8-8064-39538aa8ca5f",
+  "sessionIdFrom": "workspace logs/runs.jsonl (queryLength + start time)",
+  "evidence": {
+    "exitCode": 2,
+    "ms": 3092,
+    "stdout": "",
+    "stderrTail": "{\n  \"ok\": false,\n  \"error\": \"No evidence found for session 27e9b235-bff4-45c8-8064-39538aa8ca5f.\"\n}\n"
+  }
+}

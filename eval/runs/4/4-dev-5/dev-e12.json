@@ -1,0 +1,299 @@
+{
+  "id": "dev-e12",
+  "set": "questions_dev_edition",
+  "row": "4",
+  "runId": "4-dev-5",
+  "at": "2026-12-10T06:32:47.389Z",
+  "questionSha256": "72cd87fcf4dda4bb6826ed784ce2c44a3fdc8bfc7d49d464038c8e778414fa2a",
+  "attempt": 1,
+  "ms": 38926,
+  "usage": {
+    "calls": 17,
+    "qwenCalls": 7,
+    "prompt_tokens": 25461,
+    "completion_tokens": 9787,
+    "total_tokens": 35248,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh6j9cf-49f9",
+    "startedAt": "2026-12-10T06:32:08.463Z",
+    "ms": 38927,
+    "situation": "2025년 12월 16일에 시외버스 예매 앱에서 표 1장 23,600원 온라인 결제했어요. 2026년 1월 13일 화요일 오전 9시 출발, 도착 예정 낮 12시 40분 버스였는데 늦잠 자서 놓쳤어요ㅠ 다음 날인 2026년 1월 14일 수요일에 터미널 창구 가서 환불해 달라니까 도착 시간 지난 표는 환불 안 된대요. 놓친 표도 일부라도 환불되나요? 되면 얼마예요?",
+    "structured": {
+      "industryCandidates": [
+        "여객자동차운송사업",
+        "시외버스 운송업",
+        "버스 터미널 운영업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 23600,
+      "totalCost": 23600,
+      "deposit": null,
+      "vendorOffer": 0,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2025-12-16",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-01-14",
+      "eventDate": "2026-01-13",
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": null,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": false,
+      "installmentMonths": null,
+      "usage": "시외버스 승차권 1장(23,600원) 앱 예매, 2026-01-13 오전 9시 출발편을 늦잠으로 놓쳐 미탑승",
+      "vendorClaim": "도착 시간이 지난 승차권은 환불 불가",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [
+        "계약 횟수"
+      ],
+      "queries": {
+        "casual": "시외버스 늦잠으로 놓친 표 환불 되나요? 일부라도 돌려받을 수 있는 금액이 있나요?",
+        "formal": "여객자동차운송사업 시외버스 승차권 소비자의 책임있는 사유로 인한 계약해제 환급 기준 및 위약금 공제율"
+      },
+      "daySources": {},
+      "droppedValues": [
+        "계약 횟수"
+      ]
+    },
+    "status": "적용 가능",
+    "statusReason": "계약일(2025-12-16)이 2025-12-18 개정 전이고 해지·예정일이 그 뒤이며, 두 판의 해당 행이 다릅니다. 고시에 경과 규정이 보이지 않아 어느 판을 적용할지 단정하지 않고 두 판의 행과 금액을 나란히 보여 드립니다.",
+    "toConfirm": [
+      "직전판 적용 시 주말·연휴·명절 해당 여부",
+      "창구 반환청구 시각이 출발 후 2일 이내인지"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": true,
+      "straddle": true,
+      "rowsDiffer": true,
+      "needsCheck": true,
+      "label": "적용 판 확인 필요",
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-033-운수업.txt",
+        "line": 18,
+        "text": "①운수업(9개 업종) | 시외버스 | 5) 여객이 승차권 반환 시(여행보류 시) > - 도착시간 초과 | ㅇ 환급 불가 | * 고속버스 등 운송약관을 참고하여 규정함. * 운송인은 자기 또는 사용인의 무과실을 입증하지 못하면 여객이 운송으로 인하여 받은 손해 및 위탁 수하물의 분실, 멸실, 훼손 또는 연착으로 인한 손해를 배상할 책임을 짐.",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "도착예정 12시40분 경과 후 다음 날 반환 청구",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2024-32/b2-033-운수업.txt",
+        "line": 15,
+        "text": "①운수업(9개 업종) | 시외버스 | 5) 여객이 승차권 반환 시(여행보류 시) > - 출발 후 2일까지 | ㅇ 운임의 20% 공제 후 환급. 단, 주말, 연휴, 명절의 경우 출발 후 운임의 50% 공제 후 환급 | * 고속버스 등 운송약관을 참고하여 규정함. * 운송인은 자기 또는 사용인의 무과실을 입증하지 못하면 여객이 운송으로 인하여 받은 손해 및 위탁 수하물의 분실, 멸실, 훼손 또는 연착으로 인한 손해를 배상할 책임을 짐.",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2024-32호",
+        "effectiveDate": "2024-12-27",
+        "edition": "previous",
+        "badge": "권고 고시",
+        "verdict": "조건부",
+        "reason": "직전판은 출발 후 1일째 청구로 이 구간에 해당",
+        "role": "basis"
+      }
+    ],
+    "settlement": null,
+    "editionSettlements": [
+      {
+        "edition": "current",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "row": {
+          "relPath": "gosi-2025-14/b2-033-운수업.txt",
+          "line": 18,
+          "text": "①운수업(9개 업종) | 시외버스 | 5) 여객이 승차권 반환 시(여행보류 시) > - 도착시간 초과 | ㅇ 환급 불가 | * 고속버스 등 운송약관을 참고하여 규정함. * 운송인은 자기 또는 사용인의 무과실을 입증하지 못하면 여객이 운송으로 인하여 받은 손해 및 위탁 수하물의 분실, 멸실, 훼손 또는 연착으로 인한 손해를 배상할 책임을 짐."
+        },
+        "settlement": {
+          "frame": "남은 날 구간표",
+          "formulaText": "0 (원문 행: 환급 없음)",
+          "inputs": [
+            {
+              "name": "환급 없음(원문 행)",
+              "value": 0,
+              "source": {
+                "type": "line",
+                "relPath": "gosi-2025-14/b2-033-운수업.txt",
+                "line": 18
+              }
+            }
+          ],
+          "amount": 0,
+          "amountAlt": null,
+          "altNote": null,
+          "amountLabel": "기준 환급액",
+          "rounding": {
+            "floor": 0,
+            "round": 0
+          },
+          "vendorOffer": 0,
+          "difference": 0,
+          "differenceAlt": null,
+          "withheld": false,
+          "withheldReason": null
+        }
+      },
+      {
+        "edition": "previous",
+        "noticeNo": "공정거래위원회고시 제2024-32호",
+        "effectiveDate": "2024-12-27",
+        "row": {
+          "relPath": "gosi-2024-32/b2-033-운수업.txt",
+          "line": 15,
+          "text": "①운수업(9개 업종) | 시외버스 | 5) 여객이 승차권 반환 시(여행보류 시) > - 출발 후 2일까지 | ㅇ 운임의 20% 공제 후 환급. 단, 주말, 연휴, 명절의 경우 출발 후 운임의 50% 공제 후 환급 | * 고속버스 등 운송약관을 참고하여 규정함. * 운송인은 자기 또는 사용인의 무과실을 입증하지 못하면 여객이 운송으로 인하여 받은 손해 및 위탁 수하물의 분실, 멸실, 훼손 또는 연착으로 인한 손해를 배상할 책임을 짐."
+        },
+        "settlement": {
+          "frame": "남은 날 구간표",
+          "formulaText": "23,600 − 23,600 × 20%",
+          "inputs": [
+            {
+              "name": "운임",
+              "value": 23600,
+              "source": {
+                "type": "user"
+              }
+            },
+            {
+              "name": "공제 비율",
+              "value": "20%",
+              "source": {
+                "type": "line",
+                "relPath": "gosi-2024-32/b2-033-운수업.txt",
+                "line": 15
+              }
+            }
+          ],
+          "amount": 18880,
+          "amountAlt": null,
+          "altNote": null,
+          "amountLabel": "기준 환급액",
+          "rounding": {
+            "floor": 18880,
+            "round": 18880
+          },
+          "vendorOffer": 0,
+          "difference": 18880,
+          "differenceAlt": null,
+          "withheld": false,
+          "withheldReason": null
+        }
+      }
+    ],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "온라인 결제이나 계약일부터 29일이 지나 7일 기간 밖(표시·광고와 다른 경우의 기간은 따로 확인)",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "2025-12-16에 계약하고 2026-01-14에 승차권 반환을 통보한 시외버스 건에 대해, 도착 시간이 지난 승차권은 환불이 불가하다는 안내를 받았습니다. 소비자분쟁해결기준 별표 2 품목별 해결기준을 확인해 보니 두 판의 내용이 다르게 적혀 있어, 어느 기준이 적용되는지 여쭙고자 합니다. 현행판 공정거래위원회고시 제2025-14호(시행 2025-12-18) 18번째 줄은 \"①운수업(9개 업종) | 시외버스 | 5) 여객이 승차권 반환 시(여행보류 시) > - 도착시간 초과 | ㅇ 환급 불가\"이며, 이 줄에 따른 기준 환급액(공정위 고시 기준)은 0원입니다. 직전판 공정거래위원회고시 제2024-32호(시행 2024-12-27) 15번째 줄은 \"①운수업(9개 업종) | 시외버스 | 5) 여객이 승차권 반환 시(여행보류 시) > - 출발 후 2일까지 | ㅇ 운임의 20% 공제 후 환급. 단, 주말, 연휴, 명절의 경우 출발 후 운임의 50% 공제 후 환급\"이며, 이 줄에 따른 기준 환급액(공정위 고시 기준)은 18,880원입니다. 계약일 2025-12-16은 개정 시행일 전이고 통보일 2026-01-14는 그 뒤여서, 귀사에서 두 판 중 어느 판을 적용하셨는지와 그 근거를 알려주시면 감사하겠습니다. 적용하신 판의 조항과 산정 내역을 함께 회신해 주시면 내용을 확인하는 데 도움이 되겠습니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      268,
+      284
+    ],
+    "timings": {
+      "structure": 14021,
+      "retrieve": 8684,
+      "edition": 0,
+      "lawcheck": 0,
+      "judge": 4395,
+      "verify": 1,
+      "settle": 0,
+      "message": 11716,
+      "report": 110
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-033-운수업.txt",
+      "line": 18,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

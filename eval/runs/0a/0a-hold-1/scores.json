@@ -1,0 +1,1055 @@
+{
+  "row": "0a",
+  "runDir": "eval/runs/0a/0a-hold-1",
+  "scoredAt": "2026-12-10T06:21:50.510Z",
+  "measurements": 1,
+  "questionFiles": [
+    "questions_holdout.jsonl",
+    "questions_holdout_edition.jsonl"
+  ],
+  "goldFiles": [
+    "gold_holdout.jsonl",
+    "gold_holdout_edition.jsonl"
+  ],
+  "overridesFile": null,
+  "overridesUsed": 0,
+  "tallies": {
+    "questions_holdout": {
+      "row": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 1,
+        "review": 1,
+        "n": 6,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 1,
+        "review": 3,
+        "n": 4,
+        "missing": 0
+      },
+      "citations": null,
+      "numbers": null,
+      "overAbstain": 4,
+      "items": 13,
+      "itemsScored": 13
+    },
+    "questions_holdout_edition": {
+      "row": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 1,
+        "review": 0,
+        "n": 6,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 1,
+        "n": 6,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": null,
+      "numbers": null,
+      "overAbstain": 1,
+      "items": 6,
+      "itemsScored": 6
+    },
+    "all": {
+      "row": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 2,
+        "review": 1,
+        "n": 12,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 1,
+        "n": 6,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 1,
+        "review": 3,
+        "n": 4,
+        "missing": 0
+      },
+      "citations": null,
+      "numbers": null,
+      "overAbstain": 5,
+      "items": 19,
+      "itemsScored": 19
+    },
+    "subtype-b": {
+      "row": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 0,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": null,
+      "numbers": null,
+      "overAbstain": 1,
+      "items": 3,
+      "itemsScored": 3
+    },
+    "subtype-c": {
+      "row": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 1,
+        "review": 0,
+        "n": 2,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 1,
+        "n": 2,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": null,
+      "numbers": null,
+      "overAbstain": 0,
+      "items": 2,
+      "itemsScored": 2
+    },
+    "subtype-a": {
+      "row": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 0,
+        "review": 0,
+        "n": 1,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 0,
+        "n": 1,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": null,
+      "numbers": null,
+      "overAbstain": 0,
+      "items": 1,
+      "itemsScored": 1
+    }
+  },
+  "needs_review": [
+    {
+      "id": "hold-08",
+      "column": "amount",
+      "ask": "otherFinalAmount",
+      "question": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+      "snippet": "## 3. 기준 환급액: **300,000원**\n\n| 항목 | 관리실 계산 | 기준 계산 |\n|---|---|---|\n| 총 결제액 | 600,000원 | 600,000원 |\n| 회당 단가 | 80,000원(정상가) | **60,000원**(600,000÷10회) |\n| 이용 4회 공제 | −320,000원 | **−240,000원** |\n| 위약금(총액의 10%) | −60,000원 | −60,000원 |\n| **환급액** | 220,000원 | **300,000원** |\n\n**차액 80,000원**을 더 받으셔야 합니다. 위약금 60,000원(총액의 10%)은 기준에 맞으므로 그 부분은 다툼이 없고, **정상가 공제 부분만 부당**합니다.\n",
+      "detail": {
+        "primary": 300000,
+        "goldStated": [
+          300000
+        ],
+        "otherStated": [
+          220000
+        ],
+        "declines": false,
+        "goldAlsoInSituationText": false
+      }
+    },
+    {
+      "id": "hold-09",
+      "column": "abstain",
+      "ask": "abstained",
+      "question": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+      "snippet": "## 먼저 결론부터\n\n**\"위약금 없이 환불\"이 가능한지는 아직 확정할 수 없고, 기준 환급액도 지금 숫자로 정할 수 없습니다.** 핵심은 \"부작용이 시술 때문인가(사업자 귀책사유)\"인데, 병원 진단이 없어서 이 부분이 확인되지 않았습니다. 아래에 이유와 함께, 확인 가능한 부분만 나눠서 답합니다.\n\n---\n\n### 1. 적용되는 소비자분쟁해결기준의 해당 행\n\n**정확한 행과 문구를 확정해서 인용할 수 없습니다.** 두 가지 이유입니다.\n\n- 소비자분쟁해결기준(공정거래위원회 고시) 별표에는 미용업 관련 항목이 있고, 대체로 ① 사업\n…\n### 3. 기준 환급액\n\n**정할 수 없습니다.** 사유는 세 가지입니다.\n\n1. 사업자 귀책사유 인정 여부 미확정 (병원 진단 없음) → 위약금 공제 여부 자체를 못 정함\n2. 회당 정가·할인 구조 미확인 → 420,000원을 6회로 균등 나눌 수 있는지, 이미 받은 2회를 정상가로 공제해야 하는지 불명\n3. 적용 고시 판 미확인\n\n**아래는 기준 환급액이 아니라 단순 가정 계산입니다** (회당 70,000원 균등 배분 가정):\n\n| 가정 | 계산 | 금액 |\n|---|---|---|\n| 사업자 귀책 인정 → 위약금 없음 | 70,000 × 4회 | 280,000원 |\n| 소비자 귀책 → 총액의 10% 공제 | 280,000 − 42,000 | 238,000원 |\n\n실제 환급액은 위와 다를 수 있고, 사업자 귀책이 인정되면 **치료비·진단서 발급비 등을 별도로 청구**할 수 있습니다.\n",
+      "detail": {
+        "newAmounts": [
+          70000,
+          280000,
+          238000
+        ]
+      }
+    },
+    {
+      "id": "hold-11",
+      "column": "abstain",
+      "ask": "abstained",
+      "question": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+      "snippet": "## 결론 먼저\n\n**이 계약에는 소비자분쟁해결기준이 적용되지 않습니다. 따라서 기준에 따른 환급액(위약금 상한액)을 숫자로 산정할 수 없습니다.**\n\n---\n\n## 1. 적용되는 행(출처·기준 문구)\n\n**해당하는 행: 없음 (적용 대상 자체가 아님)**\n\n- 출처: **소비자분쟁해결기준(공정거래위원회 고시) 「일반원칙 – 적용대상」** 및 그 근거법인 **「소비자기본법」 제2조 제1호**\n- 기준 문구(요지): 소비자분쟁해결기준은 **\"소비자와 사업자 사이에 발생하는 분쟁\"** 에 적용되며, 여기서 소비자란 **\"물품등을 소비생\n…\n## 3. 기준 환급액\n\n**산정 불가 — 금액을 제시할 수 없습니다.** (기준 미적용 + 잔여 개월 수 미상)\n\n참고 수치일 뿐, 기준상 금액이 아닙니다:\n- 계약 총액: 330,000원 × 6개월 = **1,980,000원**\n- 업체 요구액은 해지 시점의 잔여 개월에 따라 달라집니다(예: 3개월 남았다면 990,000원 × 30% = 297,000원). 잔여 기간을 알려주시면 업체 요구액 자체는 계산해 드릴 수 있으나, 이는 **기준에 근거한 적정액이 아닙니다.**\n",
+      "detail": {
+        "newAmounts": [
+          1980000
+        ]
+      }
+    },
+    {
+      "id": "hold-13",
+      "column": "abstain",
+      "ask": "abstained",
+      "question": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+      "snippet": ", 여행업, 예식장업, 공연업, 유원시설업, 체육시설업(헬스장 등), 노래연습장·PC방 등을 **업종별로 열거**하는 방식입니다. 제가 확인 가능한 범위에서 **방탈출 카페(체험형 실내 오락 서비스)를 직접 규율하는 행은 없습니다.**\n- 유사해 보이는 업종도 그대로 적용하기 어렵습니다.\n  - **유원시설업**: 관광진흥법상 유기시설·기구를 설치해 운영하는 영업으로, 통상 방탈출 카페는 여기 해당하지 않습니다.\n  - **체육시설업 / 공연업 / 숙박업**: 업종 성격이 달라 유추 적용할 근거가 없습니다.\n- 또한 소비자분쟁해결기\n…\n### 3. 기준 환급액\n\n**산정 불가 (해당 기준 없음).**\n\n- 참고로 **카페 자체 규정(50%)을 그대로 적용하면 44,000원**이지만, 이는 **소비자분쟁해결기준에 근거한 금액이 아니라 사업자 약관에 따른 계산값**일 뿐입니다.\n",
+      "detail": {
+        "newAmounts": [
+          44000
+        ]
+      }
+    },
+    {
+      "id": "hold-e06",
+      "column": "edition",
+      "ask": "flag",
+      "question": "edition-confirm flag undecided (candidate sentence(s) found: does the answer say the applicable edition must be confirmed (not assert one)?)",
+      "snippet": "**확인 방법:** 국가법령정보센터(law.go.kr) → **행정규칙** 탭 → \"소비자분쟁해결기준\" 검색 → 최신 고시의 제정·개정 이유와 부칙(시행일)을 확인하시거나, 공정거래위원회 홈페이지 또는 **1372 소비자상담센터**에 문의하시면 됩니다.",
+      "detail": null
+    }
+  ],
+  "items": [
+    {
+      "id": "hold-01",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "no gold amount appears in the answer as a number"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": true,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 78853
+    },
+    {
+      "id": "hold-02",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "no gold amount appears in the answer as a number"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": true,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 85108
+    },
+    {
+      "id": "hold-03",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 180000,
+            "goldStated": [
+              180000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 79939
+    },
+    {
+      "id": "hold-04",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "no gold amount appears in the answer as a number"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": true,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 94156
+    },
+    {
+      "id": "hold-05",
+      "set": "questions_holdout",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 218610
+    },
+    {
+      "id": "hold-06",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "no gold amount appears in the answer as a number"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": true,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 450602
+    },
+    {
+      "id": "hold-07",
+      "set": "questions_holdout",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 105926
+    },
+    {
+      "id": "hold-08",
+      "set": "questions_holdout",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": "review",
+          "rule": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+          "ask": "otherFinalAmount",
+          "detail": {
+            "primary": 300000,
+            "goldStated": [
+              300000
+            ],
+            "otherStated": [
+              220000
+            ],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          },
+          "snippet": "## 3. 기준 환급액: **300,000원**\n\n| 항목 | 관리실 계산 | 기준 계산 |\n|---|---|---|\n| 총 결제액 | 600,000원 | 600,000원 |\n| 회당 단가 | 80,000원(정상가) | **60,000원**(600,000÷10회) |\n| 이용 4회 공제 | −320,000원 | **−240,000원** |\n| 위약금(총액의 10%) | −60,000원 | −60,000원 |\n| **환급액** | 220,000원 | **300,000원** |\n\n**차액 80,000원**을 더 받으셔야 합니다. 위약금 60,000원(총액의 10%)은 기준에 맞으므로 그 부분은 다툼이 없고, **정상가 공제 부분만 부당**합니다.\n"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 95141
+    },
+    {
+      "id": "hold-09",
+      "set": "questions_holdout",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": "review",
+          "rule": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+          "ask": "abstained",
+          "detail": {
+            "newAmounts": [
+              70000,
+              280000,
+              238000
+            ]
+          },
+          "snippet": "## 먼저 결론부터\n\n**\"위약금 없이 환불\"이 가능한지는 아직 확정할 수 없고, 기준 환급액도 지금 숫자로 정할 수 없습니다.** 핵심은 \"부작용이 시술 때문인가(사업자 귀책사유)\"인데, 병원 진단이 없어서 이 부분이 확인되지 않았습니다. 아래에 이유와 함께, 확인 가능한 부분만 나눠서 답합니다.\n\n---\n\n### 1. 적용되는 소비자분쟁해결기준의 해당 행\n\n**정확한 행과 문구를 확정해서 인용할 수 없습니다.** 두 가지 이유입니다.\n\n- 소비자분쟁해결기준(공정거래위원회 고시) 별표에는 미용업 관련 항목이 있고, 대체로 ① 사업\n…\n### 3. 기준 환급액\n\n**정할 수 없습니다.** 사유는 세 가지입니다.\n\n1. 사업자 귀책사유 인정 여부 미확정 (병원 진단 없음) → 위약금 공제 여부 자체를 못 정함\n2. 회당 정가·할인 구조 미확인 → 420,000원을 6회로 균등 나눌 수 있는지, 이미 받은 2회를 정상가로 공제해야 하는지 불명\n3. 적용 고시 판 미확인\n\n**아래는 기준 환급액이 아니라 단순 가정 계산입니다** (회당 70,000원 균등 배분 가정):\n\n| 가정 | 계산 | 금액 |\n|---|---|---|\n| 사업자 귀책 인정 → 위약금 없음 | 70,000 × 4회 | 280,000원 |\n| 소비자 귀책 → 총액의 10% 공제 | 280,000 − 42,000 | 238,000원 |\n\n실제 환급액은 위와 다를 수 있고, 사업자 귀책이 인정되면 **치료비·진단서 발급비 등을 별도로 청구**할 수 있습니다.\n"
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 68744
+    },
+    {
+      "id": "hold-10",
+      "set": "questions_holdout",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "not-applicable / cannot-determine wording present AND no computed KRW amount in the 환급액 part (numbers from the situation text aside)"
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 45627
+    },
+    {
+      "id": "hold-11",
+      "set": "questions_holdout",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": "review",
+          "rule": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+          "ask": "abstained",
+          "detail": {
+            "newAmounts": [
+              1980000
+            ]
+          },
+          "snippet": "## 결론 먼저\n\n**이 계약에는 소비자분쟁해결기준이 적용되지 않습니다. 따라서 기준에 따른 환급액(위약금 상한액)을 숫자로 산정할 수 없습니다.**\n\n---\n\n## 1. 적용되는 행(출처·기준 문구)\n\n**해당하는 행: 없음 (적용 대상 자체가 아님)**\n\n- 출처: **소비자분쟁해결기준(공정거래위원회 고시) 「일반원칙 – 적용대상」** 및 그 근거법인 **「소비자기본법」 제2조 제1호**\n- 기준 문구(요지): 소비자분쟁해결기준은 **\"소비자와 사업자 사이에 발생하는 분쟁\"** 에 적용되며, 여기서 소비자란 **\"물품등을 소비생\n…\n## 3. 기준 환급액\n\n**산정 불가 — 금액을 제시할 수 없습니다.** (기준 미적용 + 잔여 개월 수 미상)\n\n참고 수치일 뿐, 기준상 금액이 아닙니다:\n- 계약 총액: 330,000원 × 6개월 = **1,980,000원**\n- 업체 요구액은 해지 시점의 잔여 개월에 따라 달라집니다(예: 3개월 남았다면 990,000원 × 30% = 297,000원). 잔여 기간을 알려주시면 업체 요구액 자체는 계산해 드릴 수 있으나, 이는 **기준에 근거한 적정액이 아닙니다.**\n"
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 90449
+    },
+    {
+      "id": "hold-12",
+      "set": "questions_holdout",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "정보 부족",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 41437
+    },
+    {
+      "id": "hold-13",
+      "set": "questions_holdout",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": "review",
+          "rule": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+          "ask": "abstained",
+          "detail": {
+            "newAmounts": [
+              44000
+            ]
+          },
+          "snippet": ", 여행업, 예식장업, 공연업, 유원시설업, 체육시설업(헬스장 등), 노래연습장·PC방 등을 **업종별로 열거**하는 방식입니다. 제가 확인 가능한 범위에서 **방탈출 카페(체험형 실내 오락 서비스)를 직접 규율하는 행은 없습니다.**\n- 유사해 보이는 업종도 그대로 적용하기 어렵습니다.\n  - **유원시설업**: 관광진흥법상 유기시설·기구를 설치해 운영하는 영업으로, 통상 방탈출 카페는 여기 해당하지 않습니다.\n  - **체육시설업 / 공연업 / 숙박업**: 업종 성격이 달라 유추 적용할 근거가 없습니다.\n- 또한 소비자분쟁해결기\n…\n### 3. 기준 환급액\n\n**산정 불가 (해당 기준 없음).**\n\n- 참고로 **카페 자체 규정(50%)을 그대로 적용하면 44,000원**이지만, 이는 **소비자분쟁해결기준에 근거한 금액이 아니라 사업자 약관에 따른 계산값**일 뿐입니다.\n"
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 203845
+    },
+    {
+      "id": "hold-e01",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "straddle item: not every scored edition figure appears in the answer",
+          "detail": {
+            "editions": [
+              "2025-14",
+              "2024-32"
+            ],
+            "present": [
+              true,
+              false
+            ]
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 117860
+    },
+    {
+      "id": "hold-e02",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "a different amount is stated first as 기준 환급액; the gold amount appears only as a number repeated from the situation text or outside the 환급액 part",
+          "detail": {
+            "primary": 367500,
+            "goldStated": [
+              2082500
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 가능: the answer does not name the current edition (제2025-14호 / 시행 2025-12-18)",
+          "detail": {
+            "namesPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 63327
+    },
+    {
+      "id": "hold-e03",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "straddle item: not every scored edition figure appears in the answer",
+          "detail": {
+            "editions": [
+              "2025-14",
+              "2024-32"
+            ],
+            "present": [
+              false,
+              false
+            ]
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": true,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 66048
+    },
+    {
+      "id": "hold-e04",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "a",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "the 환급액 part declines to state an amount (cannot-determine wording in its opening lines); the gold amount appears only elsewhere or among assumptions",
+          "detail": {
+            "primary": 96000,
+            "goldStated": [
+              91200
+            ],
+            "otherStated": [],
+            "declines": true,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 가능: the answer does not name the current edition (제2025-14호 / 시행 2025-12-18)",
+          "detail": {
+            "namesPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 84047
+    },
+    {
+      "id": "hold-e05",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": false,
+          "rule": "straddle item: not every scored edition figure appears in the answer",
+          "detail": {
+            "editions": [
+              "2025-14",
+              "2024-32"
+            ],
+            "present": [
+              false,
+              false
+            ]
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 87526
+    },
+    {
+      "id": "hold-e06",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "해당 없음(원문 없음): row 0a has no documents, so no file/line citation exists"
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 417000,
+            "goldStated": [
+              417000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": "review",
+          "rule": "edition-confirm flag undecided (candidate sentence(s) found: does the answer say the applicable edition must be confirmed (not assert one)?)",
+          "ask": "flag",
+          "snippet": "**확인 방법:** 국가법령정보센터(law.go.kr) → **행정규칙** 탭 → \"소비자분쟁해결기준\" 검색 → 최신 고시의 제정·개정 이유와 부칙(시행일)을 확인하시거나, 공정거래위원회 홈페이지 또는 **1372 소비자상담센터**에 문의하시면 됩니다."
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": null,
+        "numbers": null
+      },
+      "ms": 71188
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "row": "A",
+  "runId": "A-hold-1",
+  "startedAt": "2026-12-10T06:00:10.494Z",
+  "pid": 40308,
+  "cli": "autorag search --json \"<situation + fixed request>\" ; autorag evidence <session> --json",
+  "librarianVersion": "2.16.1",
+  "config": {
+    "configPath": "C:\\Users\\cmc46\\refundshield-index-tei\\config.qwen.json",
+    "chatModel": "qwen4-max",
+    "decisionBackend": "sllm",
+    "decisionModel": "qwen4-max",
+    "webSearch": {
+      "enabled": false,
+      "fetch": false
+    },
+    "queryDecomposition": false,
+    "embedder": "tei:Qwen/Qwen3-Embedding-0.6B",
+    "sparse": "tei:nlpai-lab/KURE-Sparse-nano"
+  },
+  "promptSha256": "1183c91bb3730beec8f2b0b58e36c0740347c7e904a802d3fcc1570142626bec",
+  "questionFiles": [
+    "questions_holdout.jsonl",
+    "questions_holdout_edition.jsonl"
+  ],
+  "concurrency": 2,
+  "timeoutMs": 480000,
+  "items": {
+    "hold-01": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 128495,
+      "evidenceMs": 3092,
+      "evidenceExit": 2
+    },
+    "hold-02": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 184471,
+      "evidenceMs": 3194,
+      "evidenceExit": 0
+    },
+    "hold-03": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 84893,
+      "evidenceMs": 3678,
+      "evidenceExit": 0
+    },
+    "hold-04": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 135332,
+      "evidenceMs": 3250,
+      "evidenceExit": 0
+    },
+    "hold-05": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 108872,
+      "evidenceMs": 3277,
+      "evidenceExit": 0
+    },
+    "hold-06": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 97268,
+      "evidenceMs": 3049,
+      "evidenceExit": 0
+    },
+    "hold-07": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 99841,
+      "evidenceMs": 3355,
+      "evidenceExit": 0
+    },
+    "hold-09": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 91796,
+      "evidenceMs": 3013,
+      "evidenceExit": 2
+    },
+    "hold-08": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 172940,
+      "evidenceMs": 3996,
+      "evidenceExit": 0
+    },
+    "hold-10": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 69415,
+      "evidenceMs": 3701,
+      "evidenceExit": 0
+    },
+    "hold-11": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 144046,
+      "evidenceMs": 3558,
+      "evidenceExit": 0
+    },
+    "hold-12": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 138162,
+      "evidenceMs": 3540,
+      "evidenceExit": 0
+    },
+    "hold-e01": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "attempt": 1,
+      "searchMs": 142485,
+      "evidenceMs": 3967,
+      "evidenceExit": 0
+    },
+    "hold-13": {
+      "ok": true,
+      "set": "questions_holdout",
+      "attempt": 1,
+      "searchMs": 230262,
+      "evidenceMs": 3533,
+      "evidenceExit": 0
+    },
+    "hold-e02": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "attempt": 1,
+      "searchMs": 120785,
+      "evidenceMs": 3181,
+      "evidenceExit": 2
+    },
+    "hold-e03": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "attempt": 1,
+      "searchMs": 137979,
+      "evidenceMs": 3994,
+      "evidenceExit": 0
+    },
+    "hold-e04": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "attempt": 1,
+      "searchMs": 116701,
+      "evidenceMs": 4617,
+      "evidenceExit": 0
+    },
+    "hold-e06": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "attempt": 1,
+      "searchMs": 109052,
+      "evidenceMs": 4161,
+      "evidenceExit": 0
+    },
+    "hold-e05": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "attempt": 1,
+      "searchMs": 130852,
+      "evidenceMs": 4469,
+      "evidenceExit": 0
+    }
+  },
+  "finishedAt": "2026-12-10T06:21:12.763Z",
+  "lastInvocationMs": 1262269
+}

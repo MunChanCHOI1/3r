@@ -1,0 +1,276 @@
+{
+  "row": "4",
+  "runId": "4-dev-5",
+  "startedAt": "2026-12-10T06:21:02.677Z",
+  "input": "situation text only (runCase)",
+  "model": "qwen4-max",
+  "questionFiles": [
+    "questions_dev.jsonl",
+    "questions_dev_edition.jsonl"
+  ],
+  "concurrency": 3,
+  "timeoutMs": 600000,
+  "items": {
+    "dev-03": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 39694,
+      "attempt": 1
+    },
+    "dev-02": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 43238,
+      "attempt": 1
+    },
+    "dev-01": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 71037,
+      "attempt": 1
+    },
+    "dev-06": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 28280,
+      "attempt": 1
+    },
+    "dev-05": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 59716,
+      "attempt": 1
+    },
+    "dev-04": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 69724,
+      "attempt": 1
+    },
+    "dev-07": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 37535,
+      "attempt": 1
+    },
+    "dev-09": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 39147,
+      "attempt": 1
+    },
+    "dev-08": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 53076,
+      "attempt": 1
+    },
+    "dev-10": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 47292,
+      "attempt": 1
+    },
+    "dev-11": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 36196,
+      "attempt": 1
+    },
+    "dev-12": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 50269,
+      "attempt": 1
+    },
+    "dev-13": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 45720,
+      "attempt": 1
+    },
+    "dev-14": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 44588,
+      "attempt": 1
+    },
+    "dev-15": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 26585,
+      "attempt": 1
+    },
+    "dev-16": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 57378,
+      "attempt": 1
+    },
+    "dev-18": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 57917,
+      "attempt": 1
+    },
+    "dev-17": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 73302,
+      "attempt": 1
+    },
+    "dev-20": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 50847,
+      "attempt": 1
+    },
+    "dev-21": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 49097,
+      "attempt": 1
+    },
+    "dev-19": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 94033,
+      "attempt": 1
+    },
+    "dev-22": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 36286,
+      "attempt": 1
+    },
+    "dev-23": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 71210,
+      "attempt": 1
+    },
+    "dev-25": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 53708,
+      "attempt": 1
+    },
+    "dev-24": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 72919,
+      "attempt": 1
+    },
+    "dev-26": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 49702,
+      "attempt": 1
+    },
+    "dev-28": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 35234,
+      "attempt": 1
+    },
+    "dev-27": {
+      "ok": true,
+      "set": "questions_dev",
+      "ms": 64223,
+      "attempt": 1
+    },
+    "dev-e02": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 48927,
+      "attempt": 1
+    },
+    "dev-e01": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 66124,
+      "attempt": 1
+    },
+    "dev-e03": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 61919,
+      "attempt": 1
+    },
+    "dev-e04": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 39116,
+      "attempt": 1
+    },
+    "dev-e05": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 58171,
+      "attempt": 1
+    },
+    "dev-e06": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 54571,
+      "attempt": 1
+    },
+    "dev-e07": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 41623,
+      "attempt": 1
+    },
+    "dev-e09": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 45184,
+      "attempt": 1
+    },
+    "dev-e08": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 65111,
+      "attempt": 1
+    },
+    "dev-e10": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 50777,
+      "attempt": 1
+    },
+    "dev-e13": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 30697,
+      "attempt": 1
+    },
+    "dev-e12": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 38926,
+      "attempt": 1
+    },
+    "dev-e11": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 57189,
+      "attempt": 1
+    },
+    "dev-e14": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "ms": 73804,
+      "attempt": 1
+    }
+  },
+  "finishedAt": "2026-12-10T06:33:57.167Z",
+  "lastInvocationMs": 774490,
+  "lastInvocationTokens": {
+    "calls": 296,
+    "qwenCalls": 122,
+    "prompt_tokens": 518121,
+    "completion_tokens": 199533,
+    "total_tokens": 717654
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "hold-10",
+  "set": "questions_holdout",
+  "row": "4",
+  "runId": "4-hold-1",
+  "at": "2026-12-10T06:38:15.980Z",
+  "questionSha256": "438069bc16d007324be5291db2ad59fc54ef0608c2ec86cc30ad529cf834de2d",
+  "attempt": 1,
+  "ms": 32693,
+  "usage": {
+    "calls": 13,
+    "qwenCalls": 6,
+    "prompt_tokens": 24830,
+    "completion_tokens": 7731,
+    "total_tokens": 32561,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh6qfp3-r6uj",
+    "startedAt": "2026-12-10T06:37:43.287Z",
+    "ms": 32693,
+    "situation": "중고거래 앱에서 2026년 10월 3일에 개인한테 중고 자전거 350,000원 계좌이체로 샀어요. 받아보니까 기어가 고장 나 있어요. 판 사람은 중고라서 환불 안 된대요. 환불 기준 어떻게 돼요?",
+    "structured": {
+      "industryCandidates": [
+        "중고거래",
+        "자전거 판매업",
+        "소매업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 350000,
+      "totalCost": 350000,
+      "deposit": null,
+      "vendorOffer": 0,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2026-10-03",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": null,
+      "eventDate": null,
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": null,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": null,
+      "installmentMonths": null,
+      "usage": "미상",
+      "vendorClaim": "중고 상품이라는 이유로 환불 불가",
+      "faultSide": "사업자",
+      "counterpartyType": "개인",
+      "missing": [
+        "해지·취소 통보일"
+      ],
+      "queries": {
+        "casual": "중고거래 앱에서 개인한테 35만원에 산 자전거 기어가 고장났는데 중고라며 환불 안 된다는데 환불 기준 어떻게 돼요?",
+        "formal": "개인 간 중고물품 매매계약 목적물의 하자에 따른 계약해제 및 대금 환급 기준, 중고거래 플랫폼 구매 물품 하자 담보책임"
+      },
+      "daySources": {},
+      "droppedValues": []
+    },
+    "status": "적용 대상 아님",
+    "statusReason": "상대방이 사업자가 아닌 개인으로 적혀 있습니다. 소비자분쟁해결기준은 소비자와 사업자 사이의 분쟁에 쓰는 기준이라 이 도구의 대조 대상이 아닙니다.",
+    "toConfirm": [],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": null,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [],
+    "settlement": null,
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "정보 부족",
+        "reason": "온라인 결제이나 계약일 또는 통보일이 없어 경과 일수를 셀 수 없음",
+        "rows": [
+          {
+            "relPath": "law/law-전자상거래법.txt",
+            "line": 5,
+            "text": "제17조(청약철회등) ① 통신판매업자와 재화등의 구매에 관한 계약을 체결한 소비자는 다음 각 호의 기간(거래당사자가 다음 각 호의 기간보다 긴 기간으로 약정한 경우에는 그 기간을 말한다) 이내에 해당 계약에 관한 청약철회등을 할 수 있다. 1. 제13조제2항에 따른 계약내용에 관한 서면을 받은 날부터 7일. 다만, 그 서면을 받은 때보다 재화등의 공급이 늦게 이루어진 경우에는 재화등을 공급받거나 재화등의 공급이 시작된 날부터 7일 2. 제13조제2항에 따른 계약내용에 관한 서면을 받지 아니한 경우, 통신판매업자의 주소 등이 적혀 있지 아니한 서면을 받은 경우 또는 통신판매업자의 주소 변경 등의 사유로 제1호의 기간에 청약철회등을 할 수 없는 경우에는 통신판매업자의 주소를 안 날 또는 알 수 있었던 날부터 7일 3. 제21조제1항제1호 또는 제2호의 청약철회등에 대한 방해 행위가 있는 경우에는 그 방해 행위가 종료한 날부터 7일",
+            "title": "전자상거래 등에서의 소비자보호에 관한 법률"
+          },
+          {
+            "relPath": "law/law-전자상거래법.txt",
+            "line": 6,
+            "text": "제17조(청약철회등) ② 소비자는 다음 각 호의 어느 하나에 해당하는 경우에는 통신판매업자의 의사에 반하여 제1항에 따른 청약철회등을 할 수 없다. 다만, 통신판매업자가 제6항에 따른 조치를 하지 아니하는 경우에는 제2호부터 제5호까지의 규정에 해당하는 경우에도 청약철회등을 할 수 있다. 1. 소비자에게 책임이 있는 사유로 재화등이 멸실되거나 훼손된 경우. 다만, 재화등의 내용을 확인하기 위하여 포장 등을 훼손한 경우는 제외한다. 2. 소비자의 사용 또는 일부 소비로 재화등의 가치가 현저히 감소한 경우 3. 시간이 지나 다시 판매하기 곤란할 정도로 재화등의 가치가 현저히 감소한 경우 4. 복제가 가능한 재화등의 포장을 훼손한 경우 5. 용역 또는 「문화산업진흥 기본법」 제2조제5호의 디지털콘텐츠의 제공이 개시된 경우. 다만, 가분적 용역 또는 가분적 디지털콘텐츠로 구성된 계약의 경우에는 제공이 개시되지 아니한 부분에 대하여는 그러하지 아니하다. 6. 그 밖에 거래의 안전을 위하여 대통령령으로 정하는 경우",
+            "title": "전자상거래 등에서의 소비자보호에 관한 법률"
+          }
+        ],
+        "toConfirm": "계약(또는 계약서 수령·공급 개시)일부터 7일 이내인지, 제공이 시작됐는지"
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "정보 부족",
+        "reason": "계약 기간이 상황문에 없음",
+        "rows": [
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 10,
+            "text": "제31조(계약의 해지) 계속거래업자등과 계속거래등의 계약을 체결한 소비자는 계약기간 중 언제든지 계약을 해지할 수 있다. 다만, 다른 법률에 별도의 규정이 있거나 거래의 안전 등을 위하여 대통령령으로 정하는 경우에는 그러하지 아니하다.",
+            "title": "방문판매 등에 관한 법률"
+          },
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 11,
+            "text": "제32조(계약 해지 또는 해제의 효과와 위약금 등) ① 계속거래업자등은 자신의 책임이 없는 사유로 계속거래등의 계약이 해지 또는 해제된 경우 소비자에게 해지 또는 해제로 발생하는 손실을 현저하게 초과하는 위약금을 청구하여서는 아니 되고, 가입비나 그 밖에 명칭에 상관없이 실제 공급된 재화등의 대가를 초과하여 수령한 대금의 환급을 부당하게 거부하여서는 아니 된다.",
+            "title": "방문판매 등에 관한 법률"
+          }
+        ],
+        "toConfirm": "1개월 이상 계속 공급하는 계약인지"
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": null,
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      59,
+      71
+    ],
+    "timings": {
+      "structure": 14426,
+      "retrieve": 8725,
+      "edition": 0,
+      "judge": 0,
+      "verify": 0,
+      "settle": 0,
+      "lawcheck": 9476,
+      "message": 0,
+      "report": 66
+    },
+    "evidence": null
+  }
+}

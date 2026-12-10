@@ -1,0 +1,222 @@
+{
+  "id": "hold-e04",
+  "set": "questions_holdout_edition",
+  "row": "4",
+  "runId": "4-hold-1",
+  "at": "2026-12-10T06:40:15.335Z",
+  "questionSha256": "6f325274e7fa72c4e5227d58215b2b7c6435525fb7a0bb92a215f25d17c48acd",
+  "attempt": 1,
+  "ms": 48310,
+  "usage": {
+    "calls": 18,
+    "qwenCalls": 9,
+    "prompt_tokens": 30811,
+    "completion_tokens": 13903,
+    "total_tokens": 44714,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh6snqp-vzn5",
+    "startedAt": "2026-12-10T06:39:27.025Z",
+    "ms": 48310,
+    "situation": "2026년 4월 20일에 역 창구에서 KTX 표 2장 샀어요 1장 48,000원씩 합계 96,000원, 카드 일시불로요. 열차는 2026년 5월 9일(토) 오전 10시 출발인데 2026년 5월 8일(금) 오후에 창구 가서 2장 다 반환했어요. 근데 출발 전날 반환은 10% 수수료라고 9,600원 떼고 86,400원 주더라구요. 10% 떼는 거 맞아요?",
+    "structured": {
+      "industryCandidates": [
+        "철도운송업",
+        "여객운송업",
+        "철도 여객운송 서비스업"
+      ],
+      "paymentMethod": "현장",
+      "amountPaid": 96000,
+      "totalCost": 96000,
+      "deposit": null,
+      "vendorOffer": 86400,
+      "vendorPenaltyClaim": 9600,
+      "contractDate": "2026-04-20",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-05-08",
+      "eventDate": "2026-05-09",
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": 1,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": false,
+      "installmentMonths": null,
+      "usage": "KTX 승차권 2장(1장 48,000원) 구매 후 미탑승, 출발 전 창구에서 2장 전량 반환",
+      "vendorClaim": "출발 전날 반환은 10% 수수료라며 9,600원 공제 후 86,400원 환급",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [
+        "계약 횟수"
+      ],
+      "queries": {
+        "casual": "KTX 표 2장 출발 전날 창구에서 환불했는데 10% 수수료 9,600원 떼는 거 맞아요?",
+        "formal": "철도 여객운송 승차권 반환 수수료율 및 환급 기준, 소비자의 책임있는 사유로 인한 계약해제 시 위약금 공제 적정성"
+      },
+      "daySources": {
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-05-08~예정일 2026-05-09"
+        }
+      },
+      "droppedValues": [
+        "계약 횟수"
+      ]
+    },
+    "status": "적용 가능",
+    "statusReason": "역 창구에서 출발 1일 전(금요일)에 승차권을 반환한 소비자 분쟁으로, 현행판은 출발 1일 전 주말 5% 공제 줄, 직전판은 역 반환 10% 공제 줄이 각각 정해집니다.",
+    "toConfirm": [
+      "반환 청구 시각이 출발 1일 전인지",
+      "최저수수료 등 약관 특약 유무"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": true,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-033-운수업.txt",
+        "line": 26,
+        "text": "①운수업(9개 업종) | 철 도 (여객) | 3) 승차권 반환 > - 출발 1일 전 | ㅇ 평일 전액 환급. 주말과 공휴일은 5% 공제 후 환급 | * 최저수수료는 여객 운송약관 별표에 정한 금액으로 함. * 철도공사가 정하여 게시한 열차운행 시각표 및 반환청구 시각 기준 * 다만, 도착시각 이후에는 환불불가 * 주말은 금요일,토요일,일요일을 뜻함 * 명절은 설, 추석을 의미하며 별도 위약금 적용",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "출발 1일 전 금요일 반환이므로 5% 공제",
+        "role": "basis"
+      }
+    ],
+    "settlement": {
+      "frame": "남은 날 구간표",
+      "formulaText": null,
+      "inputs": [],
+      "amount": null,
+      "amountAlt": null,
+      "altNote": null,
+      "amountLabel": null,
+      "vendorOffer": 86400,
+      "difference": null,
+      "withheld": true,
+      "withheldReason": "구간표에 날짜 조건을 읽지 못한 줄이 있어 금액을 내지 않음",
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "일시불 결제로 적혀 있음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "2026년 4월 20일에 계약하고 2026년 5월 9일 이용 예정이던 건에 대해 2026년 5월 8일 반환을 통보하였으며, 출발 전날 반환은 10% 수수료라며 9,600원 공제 후 86,400원 환급을 안내받았습니다. 확인한 근거는 소비자분쟁해결기준 별표 2 품목별 해결기준 공정거래위원회고시 제2025-14호(시행 2025-12-18)입니다. 해당 자료 b2-033-운수업.txt 26번째 줄에는 \"①운수업(9개 업종) | 철 도 (여객) | 3) 승차권 반환 > - 출발 1일 전 | ㅇ 평일 전액 환급. 주말과 공휴일은 5% 공제 후 환급\"이라고 적혀 있습니다. 이 줄은 평일과 주말 및 공휴일을 나누어 적고 있어, 안내받은 10% 수수료가 어느 구분에 따른 것인지 확인이 필요합니다. 적용하신 구분과 그 근거, 그리고 공제 금액이 정해진 내역을 알려주시면 감사하겠습니다. 아울러 업종이 철도 여객운송 서비스업으로 맞는지와 위 고시 줄을 기준으로 한 검토 결과를 함께 회신해 주시기를 정중히 요청드립니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 1,
+      "notes": [
+        "구간 경계 버림: gosi-2025-14/b2-033-운수업.txt 27번째 줄의 날짜 조건을 읽지 못함"
+      ]
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      104,
+      121
+    ],
+    "timings": {
+      "structure": 11005,
+      "retrieve": 8376,
+      "edition": 0,
+      "lawcheck": 0,
+      "judge": 12847,
+      "verify": 2,
+      "settle": 0,
+      "message": 15975,
+      "report": 105
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-033-운수업.txt",
+      "line": 26,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

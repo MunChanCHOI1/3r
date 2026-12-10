@@ -1,0 +1,243 @@
+{
+  "id": "dev-21",
+  "set": "questions_dev",
+  "row": "4",
+  "runId": "4-dev-5",
+  "at": "2026-12-10T06:26:58.099Z",
+  "questionSha256": "2236d24aba167c7a66d71ca24ca3a3cf121484d92352094cc9d8bce2ac02750c",
+  "attempt": 1,
+  "ms": 49097,
+  "usage": {
+    "calls": 16,
+    "qwenCalls": 7,
+    "prompt_tokens": 36928,
+    "completion_tokens": 13652,
+    "total_tokens": 50580,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh6bjze-z39z",
+    "startedAt": "2026-12-10T06:26:09.002Z",
+    "ms": 49097,
+    "situation": "펜션 환불 좀요. 2026년 7월 1일에 산속 펜션 전화로 7월 30일 목요일 1박 360,000원에 예약하고 그날 바로 전액 계좌이체했어요. 근데 7월 30일 아침에 군청에서 산사태 경보 내리고 펜션 가는 도로를 막아버렸어요. 기상청 특보는 따로 없었고요. 그날 오전에 펜션에 전화해서 취소했는데 당일 취소라 80% 빼고 72,000원만 준대요. 길이 막혀서 못 간 건데 이렇게 빼는 게 맞아요?",
+    "structured": {
+      "industryCandidates": [
+        "숙박업",
+        "관광숙박업",
+        "농어촌민박업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 360000,
+      "totalCost": 360000,
+      "deposit": null,
+      "vendorOffer": 72000,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2026-07-01",
+      "startDate": "2026-07-30",
+      "endDate": null,
+      "cancelDate": "2026-07-30",
+      "eventDate": "2026-07-30",
+      "contractDays": null,
+      "elapsedDays": 0,
+      "elapsedDaysAlt": 1,
+      "daysUntilEvent": 0,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": false,
+      "installmentMonths": null,
+      "usage": "2026-07-30 1박 예약(360,000원 전액 계좌이체), 산사태 경보·도로 차단으로 입실하지 못함",
+      "vendorClaim": "당일 취소이므로 80% 공제 후 72,000원만 환급 가능하다고 주장",
+      "faultSide": "불가항력",
+      "counterpartyType": "사업자",
+      "missing": [],
+      "queries": {
+        "casual": "펜션 예약 당일 군청 산사태 경보로 도로가 막혀 못 갔는데 80% 떼고 72,000원만 환불해준다는 게 맞나요",
+        "formal": "숙박업·관광숙박업 숙박예약 계약의 불가항력(산사태 경보 및 도로 통제)에 기한 계약해제 시 위약금 공제와 환급 기준"
+      },
+      "daySources": {
+        "elapsedDays": {
+          "type": "derived",
+          "from": "개시일 2026-07-30~해지 통보일 2026-07-30 (통보일 제외)"
+        },
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-07-30~예정일 2026-07-30"
+        }
+      },
+      "droppedValues": []
+    },
+    "status": "적용 가능",
+    "statusReason": "군청(지자체) 산사태 경보와 도로 통제로 숙박지역 이동이 불가해 현행판 공통비고B ②에 해당하므로 천재지변 당일 취소 줄(계약금 환급)이 정해집니다.",
+    "toConfirm": [
+      "군청 경보·도로통제 사실 증빙",
+      "약관에 표시된 성수기 기간 유무",
+      "계약금 구분 없이 전액 선지급 여부"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": true,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+        "line": 36,
+        "text": "①숙박업(1개 업종) | 숙박업 | 5) 기후변화 및 천재지변으로 소비자의 숙박지역 이동 또는 숙박업소 이용이 불가하여 숙박 당일 계약 취소 > - 이용이 불가한 경우 | o 계약금 환급 | * 기후변화 또는 천재지변은 ①기상청이 강풍ㆍ풍랑ㆍ호우ㆍ대설ㆍ폭풍해일ㆍ지진해일ㆍ태풍ㆍ화산주의보 또는 경보(지진포함)를 발령한 경우, ②중앙행정기관 또는 지방자치단체에 의해 주의보나 경보가 발령되었고, 그에 따라 차량 이동 등이 통제되어 해당 숙박지역으로 이동하거나 숙박업소를 이용하는 것이 사실상 불가능한 경우로 한정됨 * ‘숙박지역 이동 또는 숙박업소 이용이 불가한 경우’는 숙박지역은 물론 소비자가 출발지로부터 숙박지역까지 이동하는 경로에 기후변화 또는 천재지변이 발생한 경우를 포함함",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "지자체 경보+차량 통제로 이동 불가, 당일 취소",
+        "role": "basis"
+      }
+    ],
+    "settlement": {
+      "frame": "청약철회 전액 환급",
+      "formulaText": "360,000 (전액)",
+      "inputs": [
+        {
+          "name": "이미 지급한 숙박요금(계약금 포함)",
+          "value": 360000,
+          "source": {
+            "type": "user"
+          }
+        },
+        {
+          "name": "전액 환급(원문 행)",
+          "value": "전액",
+          "source": {
+            "type": "line",
+            "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+            "line": 36
+          }
+        }
+      ],
+      "amount": 360000,
+      "amountAlt": null,
+      "altNote": null,
+      "amountLabel": "기준 환급액",
+      "rounding": {
+        "floor": 360000,
+        "round": 360000
+      },
+      "vendorOffer": 72000,
+      "difference": 288000,
+      "differenceAlt": null,
+      "withheld": false,
+      "withheldReason": null,
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "온라인 결제이나 계약일부터 29일이 지나 7일 기간 밖(표시·광고와 다른 경우의 기간은 따로 확인)",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "2026-07-01에 계약하고 2026-07-30에 취소 통보한 숙박 건에 대해 확인을 요청드립니다.\n업체에서는 당일 취소라는 이유로 80% 공제 후 72,000원만 환급 가능하다고 안내해 주셨습니다.\n소비자분쟁해결기준 별표 2 품목별 해결기준 공정거래위원회고시 제2025-14호(시행 2025-12-18)의 해당 줄은 \"①숙박업(1개 업종) | 숙박업 | 5) 기후변화 및 천재지변으로 소비자의 숙박지역 이동 또는 숙박업소 이용이 불가하여 숙박 당일 계약 취소 > - 이용이 불가한 경우 | o 계약금 환급\"으로 적혀 있습니다.\n이 줄을 근거로 확인한 기준 환급액(공정위 고시 기준)은 360,000원(전액)이며, 안내해 주신 72,000원과의 차이는 288,000원입니다.\n80% 공제를 적용하신 근거 조항과 본 계약에 적용하신 업종 구분을 함께 알려주실 수 있을까요.\n보내주시는 근거를 확인한 뒤 위 차이에 대한 검토를 부탁드립니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      128,
+      143
+    ],
+    "timings": {
+      "structure": 15710,
+      "retrieve": 3149,
+      "edition": 0,
+      "lawcheck": 0,
+      "judge": 16725,
+      "verify": 1,
+      "settle": 0,
+      "message": 13476,
+      "report": 36
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+      "line": 36,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

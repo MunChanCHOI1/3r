@@ -4,6 +4,19 @@ import { logCall } from './calllog.js';
 export const QWEN_MODEL = process.env.QWEN_MODEL || 'qwen4-max';
 export const QWEN_BASE_URL = (process.env.QWEN_BASE_URL || 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1').replace(/\/+$/, '');
 
+// Per-step model: a lighter model can take the steps that do not read the standard's rows.
+// QWEN_MODEL_STRUCTURE / QWEN_MODEL_JUDGE / QWEN_MODEL_MESSAGE / QWEN_MODEL_EVIDENCE override QWEN_MODEL for that step.
+const STEP_ENV = [
+  [/^상황 구조화/, 'QWEN_MODEL_STRUCTURE'],
+  [/^행 판별/, 'QWEN_MODEL_JUDGE'],
+  [/^업체 메시지/, 'QWEN_MODEL_MESSAGE'],
+  [/내 자료/, 'QWEN_MODEL_EVIDENCE'],
+];
+export function modelFor(purpose) {
+  const hit = STEP_ENV.find(([re]) => re.test(String(purpose || '')));
+  return (hit && process.env[hit[1]]) || QWEN_MODEL;
+}
+
 const TIMEOUT_MS = Number(process.env.QWEN_TIMEOUT_MS || 120000);
 const MAX_ATTEMPTS = 4;
 const BACKOFF_MS = [1000, 3000, 8000];
@@ -66,7 +79,8 @@ async function chat({ purpose, system, user, temperature = 0, maxTokens, json, t
   const messages = [];
   if (system) messages.push({ role: 'system', content: system });
   messages.push({ role: 'user', content: user });
-  const body = { model: QWEN_MODEL, messages, temperature };
+  const model = modelFor(purpose);
+  const body = { model, messages, temperature };
   if (maxTokens) body.max_tokens = maxTokens;
   if (json) body.response_format = { type: 'json_object' };
 
@@ -76,14 +90,14 @@ async function chat({ purpose, system, user, temperature = 0, maxTokens, json, t
     try {
       const out = await postOnce(body);
       logCall({
-        kind: 'qwen', model: QWEN_MODEL, purpose, ms: performance.now() - t0, ok: true, usage: out.usage,
+        kind: 'qwen', model, purpose, ms: performance.now() - t0, ok: true, usage: out.usage,
         meta: { attempt, json: !!json, finishReason: out.finishReason },
       });
       return out;
     } catch (e) {
       lastError = e;
       logCall({
-        kind: 'qwen', model: QWEN_MODEL, purpose, ms: performance.now() - t0, ok: false, error: e,
+        kind: 'qwen', model, purpose, ms: performance.now() - t0, ok: false, error: e,
         meta: { attempt, status: e?.status ?? null, willRetry: !!e?.retryable && attempt < MAX_ATTEMPTS },
       });
       if (!e?.retryable || attempt === MAX_ATTEMPTS) break;
@@ -121,7 +135,7 @@ export async function chatJSON({ purpose, system, user, temperature = 0, maxToke
       // kind and position only: the engine's message can quote the response text (personal documents)
       const pos = String(e?.message ?? '').match(/position\s+(\d+)/i)?.[1];
       lastError = new QwenError(`JSON parse failed (${purpose || 'chatJSON'}): ${e?.name || 'Error'}${pos ? ` at position ${pos}` : ''}`);
-      logCall({ kind: 'qwen', model: QWEN_MODEL, purpose, ms: 0, ok: false, error: lastError, meta: { parseFailure: true, try: i + 1 } });
+      logCall({ kind: 'qwen', model: modelFor(purpose), purpose, ms: 0, ok: false, error: lastError, meta: { parseFailure: true, try: i + 1 } });
     }
   }
   throw lastError;

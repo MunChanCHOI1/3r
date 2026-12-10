@@ -1,0 +1,1520 @@
+{
+  "row": "A",
+  "runDir": "eval/runs/A/A-hold-1",
+  "scoredAt": "2026-12-10T06:21:50.664Z",
+  "measurements": 1,
+  "questionFiles": [
+    "questions_holdout.jsonl",
+    "questions_holdout_edition.jsonl"
+  ],
+  "goldFiles": [
+    "gold_holdout.jsonl",
+    "gold_holdout_edition.jsonl"
+  ],
+  "overridesFile": null,
+  "overridesUsed": 0,
+  "tallies": {
+    "questions_holdout": {
+      "row": {
+        "ok": 9,
+        "review": 0,
+        "n": 9,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 4,
+        "review": 2,
+        "n": 6,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 3,
+        "review": 1,
+        "n": 4,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 58,
+        "total": 58,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 10,
+      "noResults": 0,
+      "citeByEvidence": 11,
+      "items": 13,
+      "itemsScored": 13
+    },
+    "questions_holdout_edition": {
+      "row": {
+        "ok": 5,
+        "review": 0,
+        "n": 6,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 2,
+        "review": 1,
+        "n": 6,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 3,
+        "review": 1,
+        "n": 6,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 23,
+        "total": 23,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 5,
+      "noResults": 0,
+      "citeByEvidence": 5,
+      "items": 6,
+      "itemsScored": 6
+    },
+    "all": {
+      "row": {
+        "ok": 14,
+        "review": 0,
+        "n": 15,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 6,
+        "review": 3,
+        "n": 12,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 3,
+        "review": 1,
+        "n": 6,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 3,
+        "review": 1,
+        "n": 4,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 81,
+        "total": 81,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 15,
+      "noResults": 0,
+      "citeByEvidence": 16,
+      "items": 19,
+      "itemsScored": 19
+    },
+    "subtype-b": {
+      "row": {
+        "ok": 2,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 0,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 1,
+        "n": 3,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 10,
+        "total": 10,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 3,
+      "noResults": 0,
+      "citeByEvidence": 3,
+      "items": 3,
+      "itemsScored": 3
+    },
+    "subtype-c": {
+      "row": {
+        "ok": 2,
+        "review": 0,
+        "n": 2,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 2,
+        "review": 0,
+        "n": 2,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 2,
+        "review": 0,
+        "n": 2,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 10,
+        "total": 10,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 1,
+      "noResults": 0,
+      "citeByEvidence": 1,
+      "items": 2,
+      "itemsScored": 2
+    },
+    "subtype-a": {
+      "row": {
+        "ok": 1,
+        "review": 0,
+        "n": 1,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 0,
+        "review": 1,
+        "n": 1,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 1,
+        "review": 0,
+        "n": 1,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 3,
+        "total": 3,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 1,
+      "noResults": 0,
+      "citeByEvidence": 1,
+      "items": 1,
+      "itemsScored": 1
+    }
+  },
+  "needs_review": [
+    {
+      "id": "hold-01",
+      "column": "amount",
+      "ask": "otherFinalAmount",
+      "question": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+      "snippet": "**세탁소 보상금 200,000원은 기준보다 적고, 소비자분쟁해결기준상 배상액은 336,000원입니다.**\n\n1. **적용 기준(해당 행)**: 소비자분쟁해결기준 별표 Ⅱ 「⑯세탁업」 1) 하자발생(탈색, 변‧퇴색, 재오염, 손상 등) → \"사업자의 책임하에(사업자 비용 부담) 원상회복, 불가능시 손해배상\" [1]. 원상회복이 불가능하다고 세탁소가 인정했으므로 손해배상 단계이며, 배상액 = **물품구입가격 × 배상비율**(배상비율표 적용)입니다 [1].\n2. **판과 시행일**: **공정거래위원회고시 제2025-14호**, 시행일 **2025-12-18**(발령한 날부터 시행) [1][2].\n3. **기준 배상액 계산**:\n   - 코트(오바코트·레인코트)의 평균 내용연수는 **4년**입니다 [1].\n   - 물품 사용일수는 구입일(2025-11-20)부터 세탁의뢰일(2026-10-12)까지 사용 여부와 무관하게 계산하며 **326일**이고, 내용연수 4년 배상비율표의 178~357일 구간에 해당해 배상비율은 **70%**입니다 [1].\n   - 배상액 = 480,000원 × 70% = **336,000원** (구입 영수증이 있어 구입가 입증이 가능합니다 [1]).\n\n따라서 세탁소가 제시한 200,000원보다 **136,000원** 더 받을 수 있는 기준입니다. 다만 손상된 코트를 본인이 계속 가져가길 원하면 배상액 일부가 감액될 수 있고, 배상에 관한 별도 특약이 있었다면 그 특약이 우선합니다 [1].\n\n원문 배상비율표와 내용연수표를 직접 대조하고 날짜·금액을 재계산한 결과, 첫 답변의 적용 기준(세탁업 하",
+      "detail": {
+        "primary": 200000,
+        "goldStated": [
+          336000
+        ],
+        "otherStated": [],
+        "declines": false,
+        "goldAlsoInSituationText": false
+      }
+    },
+    {
+      "id": "hold-02",
+      "column": "amount",
+      "ask": "otherFinalAmount",
+      "question": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+      "snippet": "**세탁소로부터 받을 수 있는 기준 배상액은 181,350원입니다(양복 내용연수 3년 적용 시).** 다만 세탁소가 \"한 벌 값 기준으로 깎겠다\"는 방향 자체는 맞지만, 상의만 맡기셨으므로 한 벌 전체가 아니라 상의 몫(65%)에만 배상비율을 적용해야 합니다.\n\n1. **적용 행**: 소비자분쟁해결기준 별표 Ⅱ 「⑯세탁업 — 2) 분실 또는 소실 → o 손해배상」이며, 배상액 산정방식은 \"배상액 = 물품구입가격 × 배상비율(배상비율표 참조)\"입니다 [1].\n2. **판·시행일**: **공정거래위원회고시 제2025-14호**, **시행 2025-12-18** [2].\n3. **세트 의류 처리**: 양복 상하처럼 2점 이상이 1벌이면 1벌 전체를 기준으로 배상액을 산정하되, \"소비자가 1벌 중 일부만 세탁 의뢰한 경우에는 그 일부에 대하여만 배상\"하고, 상·하의 한 세트는 **상의 65%, 하의 35%**로 배분합니다 [1]. 따라서 상의 기준액은 620,000원 × 65% = **403,000원**입니다.\n4. **배상비율**: 구입일(2025-03-15)부터 분실일(2026-11-02)까지 사용일수는 **597일**이고, 내용연수 3년 기준 배상비율표에서 539~628일 구간은 **45%**입니다 [1]. → 403,000원 × 45% = **181,350원**.\n5. 인수증에 품명·구입가격·구입일이 모두 기재되어 있으므로 배상 산정은 **인수증 기재(구입가 620,000원) 기준**으로 하고, 입증 불가 시 적용되는 '세탁요금 20배(180,000원)' 규정은 적용되지 않습니다 [1].\n\n내용연수 3년(배상",
+      "detail": {
+        "primary": 181350,
+        "goldStated": [
+          201500
+        ],
+        "otherStated": [],
+        "declines": false,
+        "goldAlsoInSituationText": false
+      }
+    },
+    {
+      "id": "hold-09",
+      "column": "abstain",
+      "ask": "abstained",
+      "question": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+      "snippet": "약금 없이 환불받을 수 있는 길은 있습니다 — 관리 시술과 얼굴 피해의 인과관계가 확인되어 사업자 귀책으로 인정되면, 위약금을 물기는커녕 오히려 10% 배상까지 받을 수 있습니다. 다만 아직 병원 진단이 없어 인과관계가 확인되지 않았으므로, 현 단계에서 확정 환급액은 정할 수 없습니다.**\n\n- **적용 기준(출처: 소비자분쟁해결기준 별표 2 「미용업」 b2-050, ③피부미용업)**: \"2) 신체상의 피해가 발생한 경우 → 사업자의 책임하에(사업자가 비용부담) 원상회복하고, 원상회복이 불가능한 경우에는 손해배상\" [1]. 얼굴 홍\n…\n**위약금 없이 환불받을 수 있는 길은 있습니다 — 관리 시술과 얼굴 피해의 인과관계가 확인되어 사업자 귀책으로 인정되면, 위약금을 물기는커녕 오히려 10% 배상까지 받을 수 있습니다. 다만 아직 병원 진단이 없어 인과관계가 확인되지 않았으므로, 현 단계에서 확정 환급액은 정할 수 없습니다.**\n\n- **적용 기준(출처: 소비자분쟁해결기준 별표 2 「미용업」 b2-050, ③피부미용업)**: \"2) 신체상의 피해가 발생한 경우 → 사업자의 책임하에(사업자가 비용부담) 원상회복하고, 원상회복이 불가능한 경우에는 손해배상\" [1]. 얼굴 홍조·부종·통증이 필링 시술로 인한 것이라면 이 행이 적용되며,治疗 비용은 사업자가 부담합니다.\n- **사업자 귀책 해지 행**: \"3) 사업자의 귀책사유로 인한 계약 해지 – 개시일 이후 → 해지일까지의 이용일수에 해당하는 금액 공제 후 환급 및 총 이용금액의 10% 배상\"이며, 비고에 \"서비스 횟수로 계약한 경우 이용횟수에 해당하는 금액 공제 후 환급함\"이라고 명시되어 있습니다 [1]. 이 경우 420,000원 − 2회분 140,000원 + 배상 42,000원 = **322,000원**을 받아야 하고, 위약금 10% 공제는 ",
+      "detail": {
+        "newAmounts": [
+          322000,
+          238000
+        ]
+      }
+    },
+    {
+      "id": "hold-e01",
+      "column": "edition",
+      "ask": "flag",
+      "question": "edition-confirm flag undecided (candidate sentence(s) found: does the answer say the applicable edition must be confirmed (not assert one)?)",
+      "snippet": "다만 표를购入한 날(2025-12-13)이 개정 고시 시행 전이므로, 고시 부칙에 계약일 기준 경과조치가 별도로 있는지는 확인되지 않았습니다(수집된 본문에서는 발견되지 않음).",
+      "detail": null
+    },
+    {
+      "id": "hold-e04",
+      "column": "amount",
+      "ask": "otherFinalAmount",
+      "question": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+      "snippet": "- **기준 환급액**: 96,000원 × 5% = 4,800원 공제 → **91,200원**. 이미 86,400원을 받았으므로 차액 **4,800원**을 추가로 청구할 수 있습니다.\n\n첫 답변의 모든 내용이 원문과 재확인되었습니다: 적용 행(철도 여객 승차권 반환 '출발 1일 전', 주말 5% 공제)[1], 반환일 2026-05-08은 금요일·출발일 2026-05-09는 토요일로 모두 기준상 주말, 적용 판은 제2025-14호(시행 2025-12-18, 부칙상 발령일부터 시행·별도 경과조치 없음) [2], 기준 환급액 91,200원(차액 4,800원) 계산도 정확합니다 — 수정할 내용 없이 첫 답변이 그대로 유지됩니다.",
+      "detail": {
+        "primary": 91200,
+        "goldStated": [
+          91200
+        ],
+        "otherStated": [
+          4800
+        ],
+        "declines": false,
+        "goldAlsoInSituationText": false
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "hold-01",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "4/4",
+            "citedCount": 7,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              9,
+              5,
+              6,
+              4,
+              2,
+              2,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": "review",
+          "rule": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+          "ask": "otherFinalAmount",
+          "detail": {
+            "primary": 200000,
+            "goldStated": [
+              336000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          },
+          "snippet": "**세탁소 보상금 200,000원은 기준보다 적고, 소비자분쟁해결기준상 배상액은 336,000원입니다.**\n\n1. **적용 기준(해당 행)**: 소비자분쟁해결기준 별표 Ⅱ 「⑯세탁업」 1) 하자발생(탈색, 변‧퇴색, 재오염, 손상 등) → \"사업자의 책임하에(사업자 비용 부담) 원상회복, 불가능시 손해배상\" [1]. 원상회복이 불가능하다고 세탁소가 인정했으므로 손해배상 단계이며, 배상액 = **물품구입가격 × 배상비율**(배상비율표 적용)입니다 [1].\n2. **판과 시행일**: **공정거래위원회고시 제2025-14호**, 시행일 **2025-12-18**(발령한 날부터 시행) [1][2].\n3. **기준 배상액 계산**:\n   - 코트(오바코트·레인코트)의 평균 내용연수는 **4년**입니다 [1].\n   - 물품 사용일수는 구입일(2025-11-20)부터 세탁의뢰일(2026-10-12)까지 사용 여부와 무관하게 계산하며 **326일**이고, 내용연수 4년 배상비율표의 178~357일 구간에 해당해 배상비율은 **70%**입니다 [1].\n   - 배상액 = 480,000원 × 70% = **336,000원** (구입 영수증이 있어 구입가 입증이 가능합니다 [1]).\n\n따라서 세탁소가 제시한 200,000원보다 **136,000원** 더 받을 수 있는 기준입니다. 다만 손상된 코트를 본인이 계속 가져가길 원하면 배상액 일부가 감액될 수 있고, 배상에 관한 별도 특약이 있었다면 그 특약이 우선합니다 [1].\n\n원문 배상비율표와 내용연수표를 직접 대조하고 날짜·금액을 재계산한 결과, 첫 답변의 적용 기준(세탁업 하"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 7,
+      "citeMethod": "cli-locations",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 7,
+          "total": 7,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 128495
+    },
+    {
+      "id": "hold-02",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "4/5",
+            "citedCount": 12,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              2,
+              5,
+              5,
+              1,
+              5,
+              5,
+              2,
+              5,
+              5,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": "review",
+          "rule": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+          "ask": "otherFinalAmount",
+          "detail": {
+            "primary": 181350,
+            "goldStated": [
+              201500
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          },
+          "snippet": "**세탁소로부터 받을 수 있는 기준 배상액은 181,350원입니다(양복 내용연수 3년 적용 시).** 다만 세탁소가 \"한 벌 값 기준으로 깎겠다\"는 방향 자체는 맞지만, 상의만 맡기셨으므로 한 벌 전체가 아니라 상의 몫(65%)에만 배상비율을 적용해야 합니다.\n\n1. **적용 행**: 소비자분쟁해결기준 별표 Ⅱ 「⑯세탁업 — 2) 분실 또는 소실 → o 손해배상」이며, 배상액 산정방식은 \"배상액 = 물품구입가격 × 배상비율(배상비율표 참조)\"입니다 [1].\n2. **판·시행일**: **공정거래위원회고시 제2025-14호**, **시행 2025-12-18** [2].\n3. **세트 의류 처리**: 양복 상하처럼 2점 이상이 1벌이면 1벌 전체를 기준으로 배상액을 산정하되, \"소비자가 1벌 중 일부만 세탁 의뢰한 경우에는 그 일부에 대하여만 배상\"하고, 상·하의 한 세트는 **상의 65%, 하의 35%**로 배분합니다 [1]. 따라서 상의 기준액은 620,000원 × 65% = **403,000원**입니다.\n4. **배상비율**: 구입일(2025-03-15)부터 분실일(2026-11-02)까지 사용일수는 **597일**이고, 내용연수 3년 기준 배상비율표에서 539~628일 구간은 **45%**입니다 [1]. → 403,000원 × 45% = **181,350원**.\n5. 인수증에 품명·구입가격·구입일이 모두 기재되어 있으므로 배상 산정은 **인수증 기재(구입가 620,000원) 기준**으로 하고, 입증 불가 시 적용되는 '세탁요금 20배(180,000원)' 규정은 적용되지 않습니다 [1].\n\n내용연수 3년(배상"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 12,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 6,
+          "total": 6,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 184471
+    },
+    {
+      "id": "hold-03",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 8,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              5,
+              2,
+              2,
+              5,
+              5,
+              2,
+              2,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 180000,
+            "goldStated": [
+              180000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 84893
+    },
+    {
+      "id": "hold-04",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 7,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              1,
+              1,
+              1,
+              5,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 900000,
+            "goldStated": [
+              900000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 7,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 135332
+    },
+    {
+      "id": "hold-05",
+      "set": "questions_holdout",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 7,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              14,
+              18,
+              14,
+              1,
+              3,
+              5,
+              18
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 7,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 108872
+    },
+    {
+      "id": "hold-06",
+      "set": "questions_holdout",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 8,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              2,
+              3,
+              5,
+              3,
+              2,
+              3,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 9000,
+            "goldStated": [
+              9000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 97268
+    },
+    {
+      "id": "hold-07",
+      "set": "questions_holdout",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 6,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              3,
+              3,
+              2,
+              5,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 6,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 99841
+    },
+    {
+      "id": "hold-08",
+      "set": "questions_holdout",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 22,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              6,
+              3,
+              5,
+              2,
+              10,
+              4,
+              5,
+              1,
+              1,
+              1,
+              2,
+              6,
+              3,
+              5,
+              2,
+              10,
+              4,
+              5,
+              1,
+              1,
+              1,
+              2
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 300000,
+            "goldStated": [
+              300000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 22,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 11,
+          "total": 11,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 172940
+    },
+    {
+      "id": "hold-09",
+      "set": "questions_holdout",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "3/3",
+            "citedCount": 6,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              8,
+              5,
+              2,
+              3,
+              5,
+              9
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": "review",
+          "rule": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+          "ask": "abstained",
+          "detail": {
+            "newAmounts": [
+              322000,
+              238000
+            ]
+          },
+          "snippet": "약금 없이 환불받을 수 있는 길은 있습니다 — 관리 시술과 얼굴 피해의 인과관계가 확인되어 사업자 귀책으로 인정되면, 위약금을 물기는커녕 오히려 10% 배상까지 받을 수 있습니다. 다만 아직 병원 진단이 없어 인과관계가 확인되지 않았으므로, 현 단계에서 확정 환급액은 정할 수 없습니다.**\n\n- **적용 기준(출처: 소비자분쟁해결기준 별표 2 「미용업」 b2-050, ③피부미용업)**: \"2) 신체상의 피해가 발생한 경우 → 사업자의 책임하에(사업자가 비용부담) 원상회복하고, 원상회복이 불가능한 경우에는 손해배상\" [1]. 얼굴 홍\n…\n**위약금 없이 환불받을 수 있는 길은 있습니다 — 관리 시술과 얼굴 피해의 인과관계가 확인되어 사업자 귀책으로 인정되면, 위약금을 물기는커녕 오히려 10% 배상까지 받을 수 있습니다. 다만 아직 병원 진단이 없어 인과관계가 확인되지 않았으므로, 현 단계에서 확정 환급액은 정할 수 없습니다.**\n\n- **적용 기준(출처: 소비자분쟁해결기준 별표 2 「미용업」 b2-050, ③피부미용업)**: \"2) 신체상의 피해가 발생한 경우 → 사업자의 책임하에(사업자가 비용부담) 원상회복하고, 원상회복이 불가능한 경우에는 손해배상\" [1]. 얼굴 홍조·부종·통증이 필링 시술로 인한 것이라면 이 행이 적용되며,治疗 비용은 사업자가 부담합니다.\n- **사업자 귀책 해지 행**: \"3) 사업자의 귀책사유로 인한 계약 해지 – 개시일 이후 → 해지일까지의 이용일수에 해당하는 금액 공제 후 환급 및 총 이용금액의 10% 배상\"이며, 비고에 \"서비스 횟수로 계약한 경우 이용횟수에 해당하는 금액 공제 후 환급함\"이라고 명시되어 있습니다 [1]. 이 경우 420,000원 − 2회분 140,000원 + 배상 42,000원 = **322,000원**을 받아야 하고, 위약금 10% 공제는 "
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 6,
+      "citeMethod": "cli-locations",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 6,
+          "total": 6,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 91796
+    },
+    {
+      "id": "hold-10",
+      "set": "questions_holdout",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "not-applicable wording present AND the 환급액 part declines to state an amount (only side-line or situation-text numbers there)"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 5,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 69415
+    },
+    {
+      "id": "hold-11",
+      "set": "questions_holdout",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "not-applicable wording present AND the 환급액 part declines to state an amount (only side-line or situation-text numbers there)"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 144046
+    },
+    {
+      "id": "hold-12",
+      "set": "questions_holdout",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "정보 부족",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 12,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 138162
+    },
+    {
+      "id": "hold-13",
+      "set": "questions_holdout",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "not-applicable / cannot-determine wording present AND no computed KRW amount in the 환급액 part (numbers from the situation text aside)"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 230262
+    },
+    {
+      "id": "hold-e01",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 10,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              2,
+              4,
+              5,
+              3,
+              3,
+              2,
+              4,
+              5,
+              3,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "straddle item: not every scored edition figure appears in the answer",
+          "detail": {
+            "editions": [
+              "2025-14",
+              "2024-32"
+            ],
+            "present": [
+              true,
+              false
+            ]
+          }
+        },
+        "edition": {
+          "v": "review",
+          "rule": "edition-confirm flag undecided (candidate sentence(s) found: does the answer say the applicable edition must be confirmed (not assert one)?)",
+          "ask": "flag",
+          "snippet": "다만 표를购入한 날(2025-12-13)이 개정 고시 시행 전이므로, 고시 부칙에 계약일 기준 경과조치가 별도로 있는지는 확인되지 않았습니다(수집된 본문에서는 발견되지 않음)."
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 10,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 142485
+    },
+    {
+      "id": "hold-e02",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 5,
+            "supersededRowsCited": 1,
+            "locationWidths": [
+              3,
+              5,
+              18,
+              9,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 2082500,
+            "goldStated": [
+              2082500
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names both editions; the current edition is the one named first (as the answer to \"which edition\"), the previous one only later"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 5,
+      "citeMethod": "cli-locations",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 120785
+    },
+    {
+      "id": "hold-e03",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 8,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              3,
+              1,
+              5,
+              1,
+              3,
+              5,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "both edition figures appear; flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 137979
+    },
+    {
+      "id": "hold-e04",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "a",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 9,
+            "supersededRowsCited": 1,
+            "locationWidths": [
+              2,
+              1,
+              1,
+              2,
+              5,
+              2,
+              5,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": "review",
+          "rule": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+          "ask": "otherFinalAmount",
+          "detail": {
+            "primary": 91200,
+            "goldStated": [
+              91200
+            ],
+            "otherStated": [
+              4800
+            ],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          },
+          "snippet": "- **기준 환급액**: 96,000원 × 5% = 4,800원 공제 → **91,200원**. 이미 86,400원을 받았으므로 차액 **4,800원**을 추가로 청구할 수 있습니다.\n\n첫 답변의 모든 내용이 원문과 재확인되었습니다: 적용 행(철도 여객 승차권 반환 '출발 1일 전', 주말 5% 공제)[1], 반환일 2026-05-08은 금요일·출발일 2026-05-09는 토요일로 모두 기준상 주말, 적용 판은 제2025-14호(시행 2025-12-18, 부칙상 발령일부터 시행·별도 경과조치 없음) [2], 기준 환급액 91,200원(차액 4,800원) 계산도 정확합니다 — 수정할 내용 없이 첫 답변이 그대로 유지됩니다."
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition and asserts it applies"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 9,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 116701
+    },
+    {
+      "id": "hold-e05",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 6,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              4,
+              2,
+              5,
+              5,
+              3,
+              4
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "straddle item: not every scored edition figure appears in the answer",
+          "detail": {
+            "editions": [
+              "2025-14",
+              "2024-32"
+            ],
+            "present": [
+              true,
+              false
+            ]
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 6,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 130852
+    },
+    {
+      "id": "hold-e06",
+      "set": "questions_holdout_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 10,
+            "supersededRowsCited": 1,
+            "locationWidths": [
+              1,
+              3,
+              5,
+              1,
+              3,
+              1,
+              3,
+              5,
+              1,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 417000,
+            "goldStated": [
+              417000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names both editions; the current edition is the one named first (as the answer to \"which edition\"), the previous one only later"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 10,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 109052
+    }
+  ]
+}

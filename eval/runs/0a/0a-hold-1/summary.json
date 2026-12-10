@@ -1,0 +1,341 @@
+{
+  "row": "0a",
+  "runId": "0a-hold-1",
+  "startedAt": "2026-12-10T06:00:10.465Z",
+  "model": "qwen4-max",
+  "system": null,
+  "temperature": 0,
+  "promptSha256": "1183c91bb3730beec8f2b0b58e36c0740347c7e904a802d3fcc1570142626bec",
+  "questionFiles": [
+    "questions_holdout.jsonl",
+    "questions_holdout_edition.jsonl"
+  ],
+  "concurrency": 4,
+  "items": {
+    "hold-01": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 78853,
+      "usage": {
+        "prompt_tokens": 291,
+        "total_tokens": 6092,
+        "completion_tokens": 5801,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 291
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4461
+        }
+      }
+    },
+    "hold-03": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 79939,
+      "usage": {
+        "prompt_tokens": 224,
+        "total_tokens": 6115,
+        "completion_tokens": 5891,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 224
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5025
+        }
+      }
+    },
+    "hold-02": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 85108,
+      "usage": {
+        "prompt_tokens": 278,
+        "total_tokens": 6466,
+        "completion_tokens": 6188,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 278
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4992
+        }
+      }
+    },
+    "hold-04": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 94156,
+      "usage": {
+        "prompt_tokens": 238,
+        "total_tokens": 7511,
+        "completion_tokens": 7273,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 238
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6530
+        }
+      }
+    },
+    "hold-08": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 95141,
+      "usage": {
+        "prompt_tokens": 289,
+        "total_tokens": 7074,
+        "completion_tokens": 6785,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 289
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5741
+        }
+      }
+    },
+    "hold-07": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 105926,
+      "usage": {
+        "prompt_tokens": 223,
+        "total_tokens": 8712,
+        "completion_tokens": 8489,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 223
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7479
+        }
+      }
+    },
+    "hold-10": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 45627,
+      "usage": {
+        "prompt_tokens": 188,
+        "total_tokens": 2596,
+        "completion_tokens": 2408,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 188
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1439
+        }
+      }
+    },
+    "hold-09": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 68744,
+      "usage": {
+        "prompt_tokens": 260,
+        "total_tokens": 5286,
+        "completion_tokens": 5026,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 260
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3807
+        }
+      }
+    },
+    "hold-05": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 218610,
+      "usage": {
+        "prompt_tokens": 273,
+        "total_tokens": 8417,
+        "completion_tokens": 8144,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 273
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7356
+        }
+      }
+    },
+    "hold-12": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 41437,
+      "usage": {
+        "prompt_tokens": 193,
+        "total_tokens": 3691,
+        "completion_tokens": 3498,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 193
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2493
+        }
+      }
+    },
+    "hold-11": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 90449,
+      "usage": {
+        "prompt_tokens": 227,
+        "total_tokens": 7701,
+        "completion_tokens": 7474,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 227
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6275
+        }
+      }
+    },
+    "hold-e02": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 63327,
+      "usage": {
+        "prompt_tokens": 280,
+        "total_tokens": 6019,
+        "completion_tokens": 5739,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4586
+        }
+      }
+    },
+    "hold-e01": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 117860,
+      "usage": {
+        "prompt_tokens": 282,
+        "total_tokens": 10682,
+        "completion_tokens": 10400,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 282
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 9761
+        }
+      }
+    },
+    "hold-e03": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 66048,
+      "usage": {
+        "prompt_tokens": 308,
+        "total_tokens": 6071,
+        "completion_tokens": 5763,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 308
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4970
+        }
+      }
+    },
+    "hold-13": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 203845,
+      "usage": {
+        "prompt_tokens": 223,
+        "total_tokens": 6758,
+        "completion_tokens": 6535,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 223
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5607
+        }
+      }
+    },
+    "hold-e04": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 84047,
+      "usage": {
+        "prompt_tokens": 274,
+        "total_tokens": 7057,
+        "completion_tokens": 6783,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 274
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5867
+        }
+      }
+    },
+    "hold-06": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 450602,
+      "usage": {
+        "prompt_tokens": 232,
+        "total_tokens": 7083,
+        "completion_tokens": 6851,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 232
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5942
+        }
+      }
+    },
+    "hold-e05": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 87526,
+      "usage": {
+        "prompt_tokens": 372,
+        "total_tokens": 8472,
+        "completion_tokens": 8100,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 372
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6719
+        }
+      }
+    },
+    "hold-e06": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 71188,
+      "usage": {
+        "prompt_tokens": 311,
+        "total_tokens": 6931,
+        "completion_tokens": 6620,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 311
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5278
+        }
+      }
+    }
+  },
+  "finishedAt": "2026-12-10T06:09:42.995Z",
+  "lastInvocationMs": 572530
+}
