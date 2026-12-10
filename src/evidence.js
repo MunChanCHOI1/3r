@@ -313,6 +313,7 @@ ${block}
 위 줄들에서 사건 변수 값을 찾아 JSON 객체로만 답하세요.`,
     temperature: 0,
     maxTokens: 3000,
+    thinking: false, // values are copied from the cited lines and each one is re-checked against its line in code
   });
   const facts = (Array.isArray(raw?.facts) ? raw.facts : []).map((f) => ({ ...f, doc: f.file ?? f.doc, quote: f.quote || '' }));
   // a fact without a quote is checked against its whole line

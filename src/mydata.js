@@ -287,14 +287,24 @@ export async function searchMyData(query, { topK = 8 } = {}) {
 
 // ---------------------------------------------------------------- agent exploration
 
-function modelFromRef(ref) {
+// Thinking for the agent's own model calls. qwen4-max thinks on every turn unless the request says
+// enable_thinking:false, and the SDK only sends that field for a model marked reasoning with the "qwen"
+// thinking format. Default: SDK defaults (fast "minimal", final "high"). REFUND_AGENT_THINK=off sends
+// enable_thinking:false for the agent model — measured once on 2026-12-10 (gym request): the exploration did not
+// finish within the 200 s limit, against 93–127 s with the defaults, so it is NOT the default.
+// REFUND_AGENT_JEV_THINK=off does the same for the decision (jev) model (not measured).
+const AGENT_THINK_OFF = process.env.REFUND_AGENT_THINK === 'off';
+const JEV_THINK_OFF = process.env.REFUND_AGENT_JEV_THINK === 'off';
+
+function modelFromRef(ref, { thinkOff = false } = {}) {
   return {
     id: ref.id,
     name: ref.name ?? ref.id,
     api: ref.api ?? 'openai-completions',
     provider: ref.provider,
     baseUrl: ref.baseUrl,
-    reasoning: ref.reasoning === true,
+    reasoning: thinkOff ? true : ref.reasoning === true,
+    ...(thinkOff ? { compat: { thinkingFormat: 'qwen' } } : {}),
     input: ref.input ?? ['text'],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: ref.contextWindow ?? 128000,
@@ -314,10 +324,11 @@ function createMyAgent() {
   const jevRef = config.jev?.sllm?.model ?? config.model;
   const agent = new AutoRAGAgent({
     ...base,
-    model: modelFromRef(config.model),
+    model: modelFromRef(config.model, { thinkOff: AGENT_THINK_OFF }),
+    ...(AGENT_THINK_OFF ? { thinking: { fast: 'off', final: 'off' } } : {}),
     apiKey,
     providerApiKeys: { [config.model.provider]: apiKey },
-    jev: { ...base.jev, sllm: { model: modelFromRef(jevRef), apiKey: process.env[jevRef.apiKeyEnv || keyEnv] || apiKey } },
+    jev: { ...base.jev, sllm: { model: modelFromRef(jevRef, { thinkOff: JEV_THINK_OFF }), apiKey: process.env[jevRef.apiKeyEnv || keyEnv] || apiKey } },
     permissionMode: 'readonly',
     // no SDK session transcripts or ranking logs of personal text; only agent-memory.json (search memory:
     // cited passages and evidence refs) stays, inside runs/my-workspace/
