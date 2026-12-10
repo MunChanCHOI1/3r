@@ -16,6 +16,8 @@ Reference actually retrieved (Inspo MCP, 2026-12-10): Formafantasma, https://for
 
 ## Palette
 
+Superseded on 2026-12-10 by "Visual family (ObsidianUI reference)" below: token names are the same, values changed in `:root`.
+
 | Token | Value | Use |
 | --- | --- | --- |
 | `--bg` | `#f4f3ef` | page |
@@ -100,3 +102,24 @@ No new tokens; everything below reuses the palette, type scale and radii above. 
 - Calc table sits in `.table-wrap` (own horizontal scroll, focusable region); the page never scrolls sideways at 390 px.
 - Live event feed under 진행 단계 (`#liveBox`): "지금: <running step names>", "마지막 이벤트 N초 전" (plus "연결 확인 N초 전" when only `mydata` heartbeats arrive), and the last four SSE events (`step`, `call`, `partial`, `mydata` text) with +seconds since submit. No percentages or estimates.
 - Server error with nothing received: red box plus one line on what to check; the amount is stated as not computed.
+
+
+## Visual family (ObsidianUI reference, 2026-12-10)
+
+Reference actually retrieved: https://www.obsidianui.dev/components#component-gallery (headless Chrome screenshots on 2026-12-10, saved as `scratch/ui/obsidian-ref-*.png`). Taken as composition and visual language only; no CSS, JS, logos, icons or fonts were copied.
+
+What was taken:
+- Surfaces: white page, one soft grey (#f4f4f5) rounded frame (22 px) holding white panels; inner tiles (totals, edition columns, file blocks, row heads) are light grey (#f7f7f8) inside white cards. Shadows are a single 1 px hairline (`0 1px 2px rgba(24,24,27,.05)`), no glow.
+- Borders and radius: 1 px zinc borders (#e4e4e7 / #efeff1); cards 12 px, inner tiles 10 px, chips 6–7 px, buttons fully rounded pills.
+- Type: neutral sans, tight negative tracking on large numbers (amount 48 px, weight 700, -0.04em), section titles 17 px/700, labels 12–14 px in mid grey. Body stays 14–15 px for Korean at 1440x900.
+- Density: compact rows with light rules, generous card padding (18–22 px).
+- Chips/badges: tinted backgrounds with saturated text (green/amber/red/violet/teal on 50-level tints); neutral chips on #f0f0f2.
+- Buttons: pills; primary and the selected example are solid ink (#18181b) with white text, like the reference's dark call-to-action and segmented selection; others white with a hairline border.
+- Tables: grey header strip, hairline rows, wrapped in a 10 px rounded bordered container.
+- Accent: mostly neutral UI; colour is reserved for meaning. Blue (#1e40af) is kept only for the amount, `원문` chips and Qwen; violet for 내 자료/AutoRAG Agent; teal for AutoRAG 검색.
+
+Deliberately not taken: the hero type size, product imagery, the gradient/prism illustration, avatars, charts, the dark promo tile, Inter/Geist/Satoshi web fonts (no web fonts, venue Wi-Fi; Korean glyphs would fall back anyway), small 11–12 px table body text.
+
+Token values (all text pairs at least 4.5:1 on their backgrounds): `--bg #f4f4f5`, `--page #fff`, `--surface #fff`, `--surface-2 #f7f7f8`, `--ink #18181b`, `--ink-2 #3f3f46`, `--ink-3 #5c5c66`, `--line #e4e4e7`, `--line-2 #efeff1`, `--accent #1e40af / #eef2ff`, `--warn #8a3b00 / #fff7e6 / line #f0a43a`, `--ok #166534 / #ecfdf3`, `--err #b42318 / #fef3f2`, `--teal #0f6b64 / #ecfbf8`, `--violet #6527c4 / #f4f0ff`, `--mute-bg #f0f0f2`, `--r 12px`, `--r-s 7px`, `--r-l 22px`, `--pill 999px`.
+
+Structure kept: headline card first (3 px accent top rule; amber for two editions; dashed for withheld), the four source-chip kinds with text prefixes, two-edition columns, status banners (4 px left rule), verify strip, progress feed, exception states, focus outline, reduced motion. The progress event area now hides after a successful run and stays visible after a failure.

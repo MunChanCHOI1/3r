@@ -113,7 +113,7 @@
   }
   function startTicker() {
     runStart = performance.now(); stopTicker(); lastEvent = 0; lastBeat = 0;
-    $('evFeed').textContent = ''; $('liveBox').hidden = false; $('liveAgo').textContent = '';
+    $('evFeed').textContent = ''; $('liveBox').hidden = false; $('liveBox').classList.remove('done'); $('liveAgo').textContent = '';
     ticker = setInterval(() => {
       const now = performance.now();
       for (const [k, t] of stepStart) stepEls.get(k).st.textContent = msText(now - t);
@@ -126,7 +126,7 @@
   }
   function stopTicker(finalMs) {
     if (ticker) clearInterval(ticker); ticker = null;
-    if (finalMs != null) { $('totalMs').textContent = '전체 ' + (finalMs / 1000).toFixed(1) + 's'; $('liveStep').textContent = '끝남'; $('liveAgo').textContent = ''; }
+    if (finalMs != null) { $('totalMs').textContent = '전체 ' + (finalMs / 1000).toFixed(1) + 's'; $('liveStep').textContent = '끝남'; $('liveAgo').textContent = ''; $('liveBox').classList.add('done'); } // feed hides after a finished run
   }
 
   // ---------- call log ----------
@@ -621,7 +621,7 @@
       if (last) render({ ...last, partial: false, streamError: msg, messageNote: last.message ? last.messageNote : '연결이 끊겨 메시지를 받지 못했습니다.' });
       else { root.textContent = ''; root.append(h('div', { class: 'errbox', role: 'alert' }, h('div', { text: msg }), h('div', { class: 'err-help', text: '확인할 것: 서버가 켜져 있는지, 네트워크가 연결되어 있는지 확인한 뒤 같은 질문으로 다시 실행해 주세요. 금액은 계산되지 않았습니다.' })));
         if (window.matchMedia('(max-width: 1100px)').matches) root.scrollIntoView({ block: 'start' }); }
-      note.className = 'run-note err'; note.textContent = '끝내지 못했습니다.'; $('liveStep').textContent = '중단됨';
+      note.className = 'run-note err'; note.textContent = '끝내지 못했습니다.'; $('liveStep').textContent = '중단됨'; $('liveBox').classList.remove('done'); // keep the feed visible after a failure
     };
     try {
       await postSSE('/api/case', { situation, useMyData }, {
