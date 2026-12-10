@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3R · 시연</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <div id="stage" class="stage">
+    <header class="bar">
+      <div class="brand"><b>3R</b><span>Reference · Refund · Referee</span></div>
+      <ol id="dots" class="dots" aria-label="장면"></ol>
+      <div class="bar-meta">
+        <span id="modeChip" class="chip" hidden></span>
+        <span class="chip chip-line">Qwen API <b id="modelName">qwen4-max</b></span>
+        <span class="chip chip-line">고시 제2025-14호 · 시행 2025-12-18</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="scenes" class="scenes">
+
+        <!-- 1. 질문 -->
+        <article class="scene" data-scene="ask" data-title="질문">
+          <p class="kicker">업체 카운터 앞에서, 한 줄로 묻습니다</p>
+          <h1 class="hero">업체가 말한 환불액,<br>기준대로 맞나요?</h1>
+          <div class="ask-box">
+            <textarea id="situation" rows="3" spellcheck="false"></textarea>
+            <div class="ask-row">
+              <label class="toggle"><input id="useMyData" type="checkbox" checked><span class="tg"></span>내 자료에서 찾기 <span class="chip chip-violet">AutoRAG Agent</span></label>
+              <button id="runBtn" class="btn" type="button">기준 대조 실행 <kbd>Enter</kbd></button>
+            </div>
+            <div id="examples" class="examples"></div>
+          </div>
+        </article>
+
+        <!-- 2. 진행 -->
+        <article class="scene" data-scene="run" data-title="진행">
+          <p class="kicker">3R이 하는 일</p>
+          <h2 class="title">찾고, 대조하고, 코드로 계산합니다</h2>
+          <ol id="steps" class="steps"></ol>
+          <div id="agentLive" class="agent-live" hidden>
+            <div class="al-head"><span class="chip chip-violet">AutoRAG Agent</span> 내 자료 폴더를 직접 열어 보는 중 <span id="agentSec" class="mono"></span></div>
+            <pre id="agentText" class="al-text"></pre>
+          </div>
+        </article>
+
+        <!-- 3. 내 자료 -->
+        <article class="scene" data-scene="evidence" data-title="내 자료">
+          <p class="kicker"><span class="chip chip-violet">AutoRAG Agent</span> 개인 색인</p>
+          <h2 class="title">내 자료에서 찾은 사실</h2>
+          <div id="evidenceBody"></div>
+        </article>
+
+        <!-- 4. 기준 원문 -->
+        <article class="scene" data-scene="rows" data-title="기준 원문">
+          <p class="kicker"><span class="chip chip-teal">AutoRAG 검색</span> 공용 색인 · 고시·법령 93개 파일</p>
+          <h2 class="title">공식 기준의 그 줄</h2>
+          <div id="rowsBody"></div>
+        </article>
+
+        <!-- 5. 계산 -->
+        <article class="scene" data-scene="calc" data-title="계산">
+          <p class="kicker"><span class="chip">코드</span> 모델은 계산하지 않습니다</p>
+          <h2 class="title">숫자마다 출처가 붙은 계산</h2>
+          <div id="calcBody"></div>
+        </article>
+
+        <!-- 6. 메시지 -->
+        <article class="scene" data-scene="message" data-title="보낼 메시지">
+          <p class="kicker"><span class="chip chip-accent">Qwen API</span> 검증을 통과한 값만 넣어 작성</p>
+          <h2 class="title">업체에 바로 보낼 메시지</h2>
+          <div id="messageBody"></div>
+        </article>
+
+      </section>
+
+      <aside class="calls" aria-label="호출 기록">
+        <div class="buddy" aria-live="polite">
+          <div class="buddy-bubble"><span id="buddyTag" class="chip chip-violet" hidden></span><span id="buddyText">질문을 넣어 주세요. 기준부터 찾아볼게요.</span></div>
+          <div class="buddy-fig"><img id="buddyImg" src="char/wave.png" alt=""><span class="buddy-shadow"></span></div>
+        </div>
+        <div class="calls-head">
+          <h3>실시간 호출 기록</h3>
+          <div id="callCounts" class="counts"></div>
+        </div>
+        <ol id="calls" class="call-list"></ol>
+        <p id="callsEmpty" class="calls-empty">실행하면 Qwen API · AutoRAG 검색 · AutoRAG Agent 호출이 여기에 쌓입니다.</p>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>권고 기준 적용 결과이며 법률 자문이 아님</span>
+      <span class="keys"><kbd>←</kbd><kbd>→</kbd> 장면 · <kbd>R</kbd> 처음으로</span>
+    </footer>
+  </div>
+  <script src="demo.js"></script>
+</body>
+</html>
