@@ -264,34 +264,74 @@
     paintDots();
   }
 
+  // replaceChildren() would print null/false as text: drop them first
+  const put = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((x) => x != null && x !== false));
+  // ---------------------------------------------------------------- scene 3: what the agent found in my files (file + summary only)
+  const FACT_ORDER = ['amountPaid', 'totalCost', 'deposit', 'vendorOffer', 'vendorPenaltyClaim', 'contractDate', 'startDate', 'endDate', 'eventDate', 'cancelDate', 'contractDays', 'elapsedDays', 'totalCount', 'usedCount', 'paymentMethod', 'paymentChannel', 'industry', 'vendorClaim'];
+  const FACT_LABEL = { amountPaid: '결제 금액', totalCost: '계약 총액', deposit: '계약금', vendorOffer: '업체가 주겠다는 금액', vendorPenaltyClaim: '업체가 청구한 위약금', contractDate: '계약일', startDate: '이용 시작일', endDate: '이용 종료일', eventDate: '예정일', cancelDate: '취소를 알린 날', contractDays: '계약 기간', elapsedDays: '이용한 기간', totalCount: '전체 횟수', usedCount: '이용한 횟수', paymentMethod: '결제 방식', paymentChannel: '결제 수단', industry: '업종', vendorClaim: '업체가 든 이유' };
+  const MONEY_FIELDS = new Set(['amountPaid', 'totalCost', 'deposit', 'vendorOffer', 'vendorPenaltyClaim']);
+  function docTitle(relPath, name) {
+    const base = String(name || baseName(relPath)).replace(/\.(txt|md|csv|eml)$/i, '');
+    let m = base.match(/^KakaoTalk_(\d{4})(\d{2})(\d{2})_(.+)$/i);
+    if (m) return { title: `${m[4].replace(/_/g, ' ')} 카카오톡 대화`, date: `${m[1]}-${m[2]}-${m[3]}` };
+    m = base.match(/^(\d{4}-\d{2}(?:-\d{2})?)_(.+)$/);
+    if (m) return { title: m[2].replace(/_/g, ' '), date: m[1] };
+    return { title: base.replace(/_/g, ' '), date: '' };
+  }
+  function factText(f) {
+    const v = f.value;
+    if (f.unit === 'date' || /^\d{4}-\d{2}-\d{2}$/.test(String(v))) return shortDate(String(v));
+    if (typeof v === 'number') return f.unit === '원' || MONEY_FIELDS.has(f.field) ? won(v) + '원' : num(v) + (f.unit || '');
+    return String(v ?? '');
+  }
   function renderEvidence(r) {
     const ev = r.evidence;
     const body = $('evidenceBody');
     if (!ev) {
-      if (mode === 'mock') { body.replaceChildren(h('p', { class: 'empty-note', text: 'mock 모드에서는 내 자료 탐색을 하지 않습니다. 실제 모드에서 AutoRAG Agent가 연결된 폴더를 직접 열어 찾은 줄이 여기에 나옵니다.' })); available.add('evidence'); }
+      if (mode === 'mock') { put(body, h('p', { class: 'empty-note', text: 'mock 모드에서는 내 자료를 열지 않아요. 실제 모드에서는 AutoRAG Agent가 연결된 폴더를 직접 열어 보고, 찾은 파일과 내용이 여기에 나와요.' })); available.add('evidence'); }
       else available.delete('evidence');
       return;
     }
     available.add('evidence');
     const found = ev.found || [];
-    const byFile = new Map();
-    for (const x of found) { if (!byFile.has(x.relPath)) byFile.set(x.relPath, { name: x.name || baseName(x.relPath), kind: x.kind, lines: [] }); byFile.get(x.relPath).lines.push(x); }
-    const files = [...byFile.values()].slice(0, 4).map((f) => h('div', { class: 'ev-file' },
-      h('h4', {}, h('span', { class: 'chip chip-violet', text: f.kind || '문서' }), f.name),
-      h('ol', {}, f.lines.sort((a, b) => a.line - b.line).slice(0, 4).map((x) => h('li', {}, h('b', { text: String(x.line) }), x.text)))));
-    const facts = (ev.facts || []).slice(0, 7).map((f) => h('div', { class: 'fact' },
-      h('dt', { text: f.label || f.field }),
-      h('dd', {}, h('span', { text: factVal(f) }), f.source ? srcChip({ type: 'evidence', ...f.source }) : null)));
-    body.replaceChildren(found.length
-      ? h('div', { class: 'ev-grid' }, h('div', { class: 'ev-files' }, files), h('dl', { class: 'facts' }, facts.length ? facts : h('p', { class: 'empty-note', text: '원문 대조를 통과한 사실이 없습니다.' })))
-      : h('p', { class: 'empty-note', text: ev.note || '내 자료에서 관련 문서를 찾지 못해 입력 문장만 사용했습니다.' }));
+    const facts = (ev.facts || []).slice().sort((a, b) => (FACT_ORDER.indexOf(a.field) + 99) % 99 - (FACT_ORDER.indexOf(b.field) + 99) % 99);
+    if (!found.length && !facts.length) { put(body, h('p', { class: 'empty-note', text: plain(ev.note) || '내 자료에서 관련 파일을 찾지 못해, 적어 주신 내용만 사용했어요.' })); return; }
+    // files: one card each, title + a one-line summary of what was taken from it
+    const files = new Map();
+    for (const x of found) { if (!files.has(x.relPath)) files.set(x.relPath, { relPath: x.relPath, name: x.name, kind: x.kind, lines: 0, facts: [] }); files.get(x.relPath).lines += 1; }
+    for (const f of facts) {
+      const rp = f.source && (f.source.relPath || f.source.doc);
+      if (!rp) continue;
+      if (!files.has(rp)) files.set(rp, { relPath: rp, name: f.source.docName, kind: f.source.kind, lines: 0, facts: [] });
+      files.get(rp).facts.push(f);
+    }
+    const list = [...files.values()].sort((a, b) => b.facts.length - a.facts.length || b.lines - a.lines);
+    const shown = list.slice(0, 5);
+    const fileCards = shown.map((d, k) => {
+      const t = docTitle(d.relPath, d.name);
+      const got = [...new Set(d.facts.map((f) => FACT_LABEL[f.field] || f.label || f.field))];
+      return h('li', { class: 'ev-doc' + (got.length ? '' : ' quiet'), style: `transition-delay:${0.08 * k}s` },
+        h('div', { class: 'ev-doc-top' }, h('span', { class: 'chip chip-violet', text: d.kind || '문서' }), h('span', { class: 'ev-doc-title', text: t.title })),
+        h('p', { class: 'ev-doc-sum' }, got.length ? ['찾은 내용 · ', h('b', { text: got.join(', ') })] : '관련 내용만 확인했어요 (계산에는 쓰지 않음)'),
+        t.date ? h('span', { class: 'ev-doc-date', text: shortDate(t.date) || t.date }) : null);
+    });
+    const more = list.length > shown.length ? h('li', { class: 'ev-more', text: `그 밖에 ${list.length - shown.length}개 파일도 확인했어요` }) : null;
+    // facts: money as big tiles, the rest as a tidy list
+    const tileOf = (f) => h('div', { class: 'ev-tile' }, h('p', { class: 'l', text: FACT_LABEL[f.field] || f.label || f.field }), h('p', { class: 'v', text: factText(f) }),
+      f.source ? h('p', { class: 's', text: '출처 · ' + docTitle(f.source.relPath || f.source.doc, f.source.docName).title }) : null);
+    const money = facts.filter((f) => MONEY_FIELDS.has(f.field)).slice(0, 4);
+    const rest = facts.filter((f) => !MONEY_FIELDS.has(f.field)).slice(0, 6);
+    const factBox = h('div', { class: 'ev-facts2' },
+      money.length ? h('div', { class: 'ev-tiles' }, money.map(tileOf)) : null,
+      rest.length ? h('dl', { class: 'ev-list' }, rest.map((f) => h('div', {}, h('dt', { text: FACT_LABEL[f.field] || f.label || f.field }), h('dd', { text: factText(f) }),
+        f.source ? h('span', { class: 'ev-src', text: docTitle(f.source.relPath || f.source.doc, f.source.docName).title }) : null))) : null,
+      !facts.length ? h('p', { class: 'empty-note', style: 'font-size:20px;padding:24px', text: '파일은 찾았지만 금액·날짜로 확인된 값은 없어요. 적어 주신 내용으로 계산했어요.' }) : null);
     const conf = ev.conflicts || [];
-    if (conf.length) body.append(h('p', { class: 'withheld', style: 'margin-top:18px;font-size:20px' }, h('b', { text: '내 자료와 입력이 다름: 확인 필요' }), conf.map((c) => c.label || c.field).join(', ')));
-  }
-  function factVal(f) {
-    const v = f.value ?? f.display ?? f.evidenceValue;
-    if (typeof v === 'number') return /amount|Paid|Offer|Cost|deposit|price/i.test(f.field || '') ? won(v) + '원' : num(v);
-    return String(v ?? '');
+    const stat = `관련 파일 ${list.length}개` + (ev.ms ? ` · 탐색 ${Math.round(ev.ms / 1000)}초` : '') + ' · 값마다 파일의 그 줄과 대조했어요';
+    put(body, 
+      h('p', { class: 'ev-stat', text: stat }),
+      h('div', { class: 'ev-grid2' }, h('ol', { class: 'ev-docs' }, fileCards, more), factBox),
+      conf.length ? h('p', { class: 'ev-conf2' }, h('b', { text: '적어 주신 내용과 내 자료가 달라요 · ' }), conf.map((c) => FACT_LABEL[c.field] || c.label || c.field).join(', '), ' — 확인이 필요해요') : null);
   }
 
   // ---------------------------------------------------------------- plain-language helpers (scenes 4-6)
@@ -375,7 +415,7 @@
     const body = $('rowsBody');
     const st = r.settlement || (r.editionSettlements || [])[0]?.settlement || (r.scenarios || [])[0]?.settlement || {};
     if (!main) {
-      body.replaceChildren(h('div', { class: 'plain-card big' }, h('p', { class: 'pc-k', text: r.status === '적용 대상 아님' ? '이 경우는 공식 기준을 적용할 수 없어요' : '맞는 기준을 찾지 못했어요' }), h('p', { class: 'pc-v', text: plain(r.statusReason) })));
+      put(body, h('div', { class: 'plain-card big' }, h('p', { class: 'pc-k', text: r.status === '적용 대상 아님' ? '이 경우는 공식 기준을 적용할 수 없어요' : '맞는 기준을 찾지 못했어요' }), h('p', { class: 'pc-v', text: plain(r.statusReason) })));
       return;
     }
     const s = r.structured || {};
@@ -388,7 +428,7 @@
       : h('div', { class: 'plain-card' }, h('p', { class: 'pc-k', text: '어느 기준인가요?' }), h('p', { class: 'pc-v' }, main.edition === 'law' ? '관련 법률 조항' : `공정거래위원회 「소비자분쟁해결기준」 · ${shortDate(main.effectiveDate || en.revisionDate)}부터 적용 중인 최신 기준`));
     const shown = (basis.length ? basis : [main]).concat(rows.filter((x) => x.role === 'law' && x !== main).slice(0, 2));
     const [btn, panel] = sourceToggle('기준 원문 보기', h('div', {}, shown.map(rawQuote), h('p', { class: 'raw-note', text: '원문 그대로입니다. 파일 이름과 줄 번호로 직접 확인할 수 있어요.' })));
-    body.replaceChildren(h('div', { class: 'plain-grid' }, myCase, how, which), btn, panel);
+    put(body, h('div', { class: 'plain-grid' }, myCase, how, which), btn, panel);
   }
 
   // ---------------------------------------------------------------- scene 5: the amount
@@ -440,13 +480,13 @@
     const scs = (r.scenarios || []).filter((e) => e.settlement); // withheld branches stay visible as "확인 필요"
     available.add('calc');
     if (r.status === '적용 대상 아님') {
-      body.replaceChildren(h('div', { class: 'plain-card big' }, h('p', { class: 'pc-k', text: '이 경우는 계산하지 않아요' }), h('p', { class: 'pc-v', text: plain(r.statusReason) })));
+      put(body, h('div', { class: 'plain-card big' }, h('p', { class: 'pc-k', text: '이 경우는 계산하지 않아요' }), h('p', { class: 'pc-v', text: plain(r.statusReason) })));
       return;
     }
     if (st && !st.withheld && st.amount != null) {
       const pen = st.amountLabel === '기준 위약금';
       const [btn, panel] = sourceToggle('계산식과 출처 자세히 보기', detailPanel([{ st }]));
-      body.replaceChildren(
+      put(body, 
         h('div', { class: 'compare' },
           st.vendorOffer != null ? h('div', { class: 'cmp vendor' }, h('p', { class: 'l', text: pen ? '업체가 청구한 금액' : '업체가 주겠다는 금액' }), h('p', { class: 'v', text: won(st.vendorOffer) + '원' })) : null,
           st.vendorOffer != null ? h('div', { class: 'cmp-arrow', text: '→' }) : null,
@@ -460,7 +500,7 @@
         ? eds.map((e) => ({ title: e.edition === 'previous' ? '바뀌기 전 기준이면' : '최신 기준이면', sub: `${shortDate(e.effectiveDate)}부터 적용`, st: e.settlement }))
         : scs.map((e) => ({ title: e.label, sub: e.condition, st: e.settlement }));
       const [btn, panel] = sourceToggle('계산식과 출처 자세히 보기', detailPanel(items.map((x) => ({ title: x.title, st: x.st }))));
-      body.replaceChildren(
+      put(body, 
         h('div', { class: 'split' }, items.map((x) => { const ok = !x.st.withheld && x.st.amount != null; return h('div', { class: 'cmp std' + (x === items[0] ? '' : ' alt') }, h('p', { class: 'l', text: x.title }), h('p', { class: 'v' + (ok ? '' : ' v-tbd'), text: ok ? won(x.st.amount) + '원' : '확인 필요' }), h('p', { class: 'cmp-sub', text: ok ? `${amountPlain(x.st)} · ${x.sub || ''}` : plain(x.st.withheldReason || x.sub || '') })); })),
         h('div', { class: 'split' }, items.map((x) => (!x.st.withheld && x.st.amount != null ? stepList(x.st) : h('div', { class: 'plain-card' }, h('p', { class: 'pc-k', text: '이 경우' }), h('p', { class: 'pc-v', style: 'font-size:20px', text: plain(x.sub || '') }))))),
         h('p', { class: 'verdict same', text: eds.length ? '어느 기준을 적용할지는 계약 내용과 날짜를 함께 봐야 해서, 하나로 정하지 않고 둘 다 보여 드려요.' : '조건에 따라 금액이 달라져요. 내 경우에 맞는 쪽을 확인해 보세요.' }),
@@ -468,7 +508,7 @@
       return;
     }
     const miss = (st && st.missingInputs) || (r.structured && r.structured.missing) || [];
-    body.replaceChildren(h('div', { class: 'plain-card big warn' }, h('p', { class: 'pc-k', text: '아직 금액을 말씀드리기 어려워요' }), h('p', { class: 'pc-v', text: plain((st && st.withheldReason) || r.statusReason || '확인되지 않은 숫자가 있어서 계산하지 않았어요.') }),
+    put(body, h('div', { class: 'plain-card big warn' }, h('p', { class: 'pc-k', text: '아직 금액을 말씀드리기 어려워요' }), h('p', { class: 'pc-v', text: plain((st && st.withheldReason) || r.statusReason || '확인되지 않은 숫자가 있어서 계산하지 않았어요.') }),
       miss.length ? h('p', { class: 'pc-miss' }, '이것만 알려 주시면 계산할 수 있어요: ', miss.map((m) => h('span', { class: 'chip chip-line', text: m }))) : null));
   }
 
@@ -482,7 +522,7 @@
       setTimeout(() => { copy.textContent = '메시지 복사하기'; }, 1800);
     });
     const list = (r.checklist || []).map((c) => h('li', { text: c.item.replace(/\(참고 자료\)/, '') }));
-    $('messageBody').replaceChildren(h('div', { class: 'msg-grid' },
+    put($('messageBody'), h('div', { class: 'msg-grid' },
       h('div', { class: 'msg-col' }, h('div', { class: 'msg', text: r.message }), h('div', { class: 'msg-actions' }, copy, h('span', { class: 'msg-note', text: '확인된 숫자와 기준만 넣었어요. 그대로 보내도 돼요.' }))),
       h('div', { class: 'next' },
         h('h4', { text: '업체가 답이 없거나 거절하면' }),
@@ -494,6 +534,7 @@
       h('p', { class: 'disclaimer', text: '공식 권고 기준을 적용한 결과예요. 법률 자문은 아니며, 개별 계약 내용에 따라 달라질 수 있어요.' }));
   }
 
+  window.__demoRender = (r) => { lastResult = r; render(r); };
   $('runBtn').addEventListener('click', run);
   init();
 })();
