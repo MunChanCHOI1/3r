@@ -140,11 +140,13 @@ ${renderBlocks(blocks)}
 위 자료만으로 판별 결과를 JSON 객체로 답하세요.`;
   let raw;
   try {
-    raw = await chatJSON({ purpose: '행 판별·숫자 추출', system: SYSTEM, user, temperature: 0, maxTokens: 10000 });
+    // thinking off: every row, quote and ratio this step returns is re-checked in code, and the dev set scored the
+    // same or better without it (eval/runs/4/4-dev-6c) at about a third of the time. QWEN_THINK_JUDGE=on restores it.
+    raw = await chatJSON({ purpose: '행 판별·숫자 추출', system: SYSTEM, user, temperature: 0, maxTokens: 10000, thinking: false });
   } catch (e) {
     if (!/JSON/i.test(String(e?.message))) throw e;
     // chatJSON already retried once; last resort: plain text + tolerant repair
-    const text = await chatText({ purpose: '행 판별·숫자 추출', system: SYSTEM, user, temperature: 0, maxTokens: 10000 });
+    const text = await chatText({ purpose: '행 판별·숫자 추출', system: SYSTEM, user, temperature: 0, maxTokens: 10000, thinking: false });
     raw = repairJSON(text);
     if (!raw) throw e;
   }

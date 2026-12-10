@@ -50,3 +50,34 @@ test('judge JSON repair', async () => {
   assert.deepEqual(repairJSON('{"a":"line1\nline2","rows":[{"x":1},{"y":2}],"c":[{"z":3},{"w":'), { a: 'line1\nline2', rows: [{ x: 1 }, { y: 2 }], c: [{ z: 3 }] });
   assert.equal(repairJSON('no json'), null);
 });
+
+test('a wrong line number is corrected only when the quote is in exactly one line of the file', async () => {
+  const { findQuoteUnique, getFile } = await import('../src/corpus.js');
+  const lines = getFile(WED).lines;
+  // a line whose opening 45 characters occur nowhere else in the file
+  const n = lines.findIndex((t, i) => i >= 2 && t.length > 45 && findQuoteUnique(WED, t.slice(0, 45)) === i + 1) + 1;
+  assert.ok(n > 0);
+  const wrong = n > 10 ? n - 6 : n + 6;
+  const v = makeVerifier();
+  const moved = v.quote({ relPath: WED, line: wrong, quote: lines[n - 1].slice(0, 45) });
+  assert.equal(moved.ok, true);
+  assert.equal(moved.line, n);
+  assert.equal(moved.relocatedFrom, wrong);
+  assert.equal(v.discarded.quotes, 0);
+  assert.equal(v.discarded.relocated, 1);
+  // the same words on the consumer side and the vendor side: two lines, so no correction
+  assert.equal(findQuoteUnique(WED, '예식일로부터 29일전 이후(29~10) 통보'), null);
+  assert.equal(v.quote({ relPath: WED, line: 3, quote: '예식일로부터 29일전 이후(29~10) 통보' }).ok, false);
+  // text that is not in the file is never placed anywhere
+  assert.equal(v.quote({ relPath: WED, line: 12, quote: '위약금은 총비용의 55%로 한다는 문장' }).ok, false);
+});
+
+test('a quote that leaves out the list marks (ㅇ, ㆍ) between cells is the same text', () => {
+  const v = makeVerifier();
+  // line 11: "… > - 이용개시일 이후 > ㆍ 계약내용이 이용 횟수로 정해진 경우 | ㅇ 반환금액 환급 ㆍ반환금액=[…"
+  const q = v.quote({ relPath: GYM, line: 11, quote: '이용개시일 이후 계약내용이 이용 횟수로 정해진 경우 반환금액 환급' });
+  assert.equal(q.ok, true);
+  assert.equal(q.line, 11);
+  // different words still fail
+  assert.equal(v.quote({ relPath: GYM, line: 11, quote: '이용개시일 이후 계약내용이 이용 금액으로 정해진 경우' }).ok, false);
+});
