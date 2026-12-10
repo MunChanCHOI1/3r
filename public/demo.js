@@ -312,8 +312,8 @@
     '내용연수 감가': '쓴 기간만큼 물건 값을 깎고 남은 금액으로 계산하는 방식이에요.',
   };
   const framePlain = (f) => FRAME_PLAIN[f] || (/1일|일일/.test(f || '') ? '하루 요금에 쓴 날수를 곱한 금액을 빼고 돌려받는 방식이에요.' : '공식 기준에 적힌 비율과 금액으로 계산했어요.');
-  const AMOUNT_PLAIN = { '기준 환급액': '기준대로 돌려받을 금액', '기준 위약금': '기준대로 낼 위약금', '기준 받을 금액': '기준대로 받을 금액' };
-  const amountPlain = (st) => AMOUNT_PLAIN[st && st.amountLabel] || (st && st.amountLabel) || '기준대로 돌려받을 금액';
+  const AMOUNT_PLAIN = { '기준 환급액': '기준 환급액 (공정위 고시 기준)', '기준 위약금': '기준대로 낼 위약금', '기준 받을 금액': '기준대로 받을 금액' };
+  const amountPlain = (st) => AMOUNT_PLAIN[st && st.amountLabel] || (st && st.amountLabel) || '기준 환급액 (공정위 고시 기준)';
   function plainName(n) {
     const s = String(n || '');
     if (/이용료|결제액|납부한 총|낸 금액|납부액/.test(s) && !/총비용/.test(s)) return '처음에 낸 돈';
