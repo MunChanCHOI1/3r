@@ -12,7 +12,8 @@ import { normalizeText } from './corpus.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const MY_DATA_DIR = path.resolve(ROOT, process.env.MY_DATA_DIR || path.join('examples', 'my-files'));
-export const MY_WORKSPACE = path.join(ROOT, 'runs', 'my-workspace');
+// MY_WORKSPACE_DIR lets a second server instance keep its own workspace (no shared writable state).
+export const MY_WORKSPACE = process.env.MY_WORKSPACE_DIR ? path.resolve(ROOT, process.env.MY_WORKSPACE_DIR) : path.join(ROOT, 'runs', 'my-workspace');
 export const MY_CONFIG = path.join(MY_WORKSPACE, 'config.json');
 const BASE_CONFIG = process.env.AUTORAG_CONFIG_BASE || path.join(os.homedir(), 'refundshield-index-tei', 'config.qwen.json');
 const TEXT_EXT = new Set(['.txt', '.md', '.csv', '.eml']);

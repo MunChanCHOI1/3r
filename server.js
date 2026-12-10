@@ -7,6 +7,7 @@
   const fs = await import('node:fs');
   const path = await import('node:path');
   const net = await import('node:net');
+  const crypto = await import('node:crypto');
   const { pathToFileURL } = await import('node:url');
 
   const ROOT = path.dirname(path.resolve(process.argv[1]));
@@ -467,10 +468,34 @@
     });
   }
 
+  // Optional shared access code (ACCESS_CODE) for when the server is reachable from outside this machine.
+  // Without the env var nothing changes. The code is compared in constant time and kept in an HttpOnly cookie.
+  const ACCESS_CODE = process.env.ACCESS_CODE || '';
+  const sameCode = (v) => {
+    const a = Buffer.from(String(v || '')); const b = Buffer.from(ACCESS_CODE);
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+  };
+  const accessAllowed = (req, res, url) => {
+    if (!ACCESS_CODE) return true;
+    const cookie = /(?:^|;s*)r3_access=([^;]+)/.exec(req.headers.cookie || '');
+    if (cookie && sameCode(decodeURIComponent(cookie[1]))) return true;
+    const given = url.searchParams.get('code');
+    if (given && sameCode(given)) {
+      res.writeHead(302, { 'Set-Cookie': `r3_access=${encodeURIComponent(ACCESS_CODE)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=43200`, Location: url.pathname });
+      res.end();
+      return false;
+    }
+    if (url.pathname.startsWith('/api/')) { sendJSON(res, 401, { error: '접속 코드가 필요합니다' }); return false; }
+    res.writeHead(401, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3R</title><body style="font-family:system-ui,sans-serif;max-width:360px;margin:18vh auto;padding:0 16px"><h1 style="font-size:20px">3R 팀 테스트</h1><p style="color:#555;font-size:14px">전달받은 접속 코드를 입력하세요.</p><form method="get" action="/"><input name="code" type="password" autofocus autocomplete="off" style="width:100%;padding:10px;font-size:16px;box-sizing:border-box;border:1px solid #ccc;border-radius:8px"><button style="margin-top:10px;padding:10px 16px;font-size:15px;border:0;border-radius:999px;background:#111;color:#fff">들어가기</button></form></body>');
+    return false;
+  };
+
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
       const p = url.pathname;
+      if (!accessAllowed(req, res, url)) return;
       if (req.method === 'POST' && p === '/api/case') return await handleCase(req, res);
       if (req.method === 'POST' && p === '/api/agent/check') return await handleAgent(req, res, 'check');
       if (req.method === 'POST' && p === '/api/agent/ask') return await handleAgent(req, res, 'ask');
