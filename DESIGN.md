@@ -133,3 +133,14 @@ The default screen is for a consumer who just got a refusal or penalty notice: w
 - Running: progress card with a plain-Korean line per real `step` event (e.g. "공정위 기준표에서 해당 줄을 찾는 중"), small Qwen/AutoRAG Agent tag, elapsed seconds, "n/N단계 끝남". No percentages.
 - Result order: answer (edition banner, headline card, status banner only when not 적용 가능 or when there is something to confirm, otherwise one "적용한 기준" line) → "제가 이해한 상황" (was 구조화 카드, with a correct-and-rerun hint) → 근거 (공정위 기준 원문, 내 자료에서 찾은 줄, 기준표에서 내 구간 보기) → 계산 과정 (formula, source chip per number) → 다음에 할 일 (업체에 보낼 메시지 + 복사, 접수 전에 준비할 것) → 더 보기, collapsed: 원문 대조 결과 (one-line summary "인용 N건 원문 확인, M건 제외"), 관련 법령 점검, 더 찾아보기 (AutoRAG Agent).
 - Jargon removed from visible copy: 구조화, 검증 내역, 정산 틀, 판정, 모의 모드, 코드가 대조, Qwen이 읽고, 기준 대조표/①–⑤ numbering. Developer terms remain only inside 작동 내역.
+
+## Buddy design (from PR #1)
+
+Source: the teammate's `public/demo.html` / `demo.css` / `demo.js` and `public/char/*.png` (project assets, reused as-is; demo files untouched).
+
+- Tokens: `:root` takes the PR palette (`--bg #f6f6f7` stage, `--ink-3 #6b6b75`, `--teal-bg #e6f7f4`, `--violet-bg #f1ebff`, `--mute-bg #efeff1`) plus `--dark #0f1115`, `--dark-2 #111318`, `--dark-3 #1b1e25` for the side panel.
+- Layout: main column + sticky dark side panel (420 px) on desktop, always visible: buddy with speech bubble on top, "실시간 호출 기록" below (call rows as dark cards with a left rule per kind: Qwen blue, AutoRAG 검색 teal, AutoRAG Agent violet, 저장 grey, failure red). The 9-step list, event feed and token details sit in the same panel behind "단계 자세히 보기" (state kept in `localStorage['3r.devPanel']`). ≤1100 px: the panel sits between input and result as a compact buddy strip; the call log opens with "실시간 호출 기록 보기".
+- Buddy: 12 poses preloaded; pose and bubble per real `step` event (receipt/think/search/compare/read/check/calc/write), final bubble states the server's amount label + amount and the difference, both editions for 적용 판 확인 필요, the missing values when withheld, or the reason for 적용 대상 아님 / 검색 실패 / disconnect. `alt` text follows the pose. Bob/pose/bubble animations are off under `prefers-reduced-motion`.
+- Input: kicker + hero (52 px desktop, 30 px mobile), 2 px ink ask box (textarea 20 px), toggle with AutoRAG Agent chip, black button, example pills.
+- Result keeps the consumer order; restyled with PR language: single-amount headline and main total in a black card with mono amount, teal-ruled quotes, violet-ruled facts, mono source chips, yellow message bubble, amber withheld boxes.
+- Top bar links to `demo.html` ("시연 화면").

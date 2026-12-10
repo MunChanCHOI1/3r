@@ -172,7 +172,8 @@
     const total = u.total_tokens ?? (u.prompt_tokens != null ? (u.prompt_tokens || 0) + (u.completion_tokens || 0) : null);
     const meta = [msText(c.ms) || null, total != null ? `토큰 ${num(total)}` + (u.prompt_tokens != null ? ` (입력 ${num(u.prompt_tokens)} · 출력 ${num(u.completion_tokens || 0)})` : '') : null,
       c.at ? new Date(c.at).toLocaleTimeString('en-GB') : null].filter(Boolean).join(' · ');
-    const li = h('li', {},
+    const KCLS = { qwen: 'k-qwen', 'autorag-lite': 'k-lite', 'autorag-agent': 'k-agent', 'autorag-report': 'k-report' };
+    const li = h('li', { class: (KCLS[c.kind] || '') + (c.ok ? '' : ' k-fail') },
       h('div', { class: 'call-top' }, h('span', { class: 'seq', text: '#' + c.seq }), h('span', { class: 'chip' + (tone ? ' chip-' + tone : ''), text: label }),
         c.model ? h('span', { class: 'call-model', text: c.model }) : null,
         c.meta && c.meta.mock ? h('span', { class: 'chip chip-missing', text: '모의' }) : null,
@@ -647,6 +648,7 @@
     running = true; $('runBtn').disabled = true; $('runBtn').textContent = '확인하는 중';
     note.className = 'run-note'; note.textContent = '';
     buildSteps(useMyData); startTicker();
+    buddy(useMyData ? 'receipt' : 'think', useMyData ? '내 자료 폴더를 열어 볼게요' : '상황을 정리해 볼게요', { tag: useMyData ? 'AutoRAG Agent' : 'Qwen API', busy: true });
     myLiveText = '';
     if (useMyData) { onStep({ step: 'mydata', state: 'start' }); onMyData(null); startAgentPending('내 자료 탐색'); }
     const root = $('result'); root.textContent = '';
@@ -654,7 +656,7 @@
     root.append(h('div', { class: 'card progress-card', id: 'userProgress', role: 'status', 'aria-live': 'polite' },
       h('div', { class: 'up-row' }, h('span', { id: 'upText', class: 'up-text', text: '시작하는 중' }), h('span', { id: 'upTag', class: 'chip', hidden: true }), h('span', { id: 'upTime', class: 'up-time mono', text: '0초' })),
       h('div', { class: 'up-sub' }, h('span', { id: 'upCount' }), ' · ', useMyData ? '내 자료를 찾는 단계는 보통 1~3분 걸립니다.' : '보통 수십 초 걸립니다.', ' ',
-        h('button', { class: 'linkish dev-toggle', type: 'button', 'aria-controls': 'devPanel', 'aria-expanded': String(devOpen()), text: '작동 내역 보기' }))));
+        h('button', { class: 'linkish dev-toggle', type: 'button', 'aria-controls': 'devPanel', 'aria-expanded': String(devOpen()), text: devOpen() ? '단계 자세히 닫기' : '단계 자세히 보기' }))));
     bindDevToggles(); userProgress();
     let finished = false, shown = false, last = null;
     const show = (r) => { last = r; render(r); window.__lastResult = r; if (!shown && window.matchMedia('(max-width: 1100px)').matches) $('result').scrollIntoView({ block: 'start' }); shown = true; };
@@ -666,17 +668,17 @@
       if (last) render({ ...last, partial: false, streamError: msg, messageNote: last.message ? last.messageNote : '연결이 끊겨 메시지를 받지 못했습니다.' });
       else { root.textContent = ''; root.append(h('div', { class: 'errbox', role: 'alert' }, h('div', { text: msg }), h('div', { class: 'err-help', text: '확인할 것: 서버가 켜져 있는지, 네트워크가 연결되어 있는지 확인한 뒤 같은 질문으로 다시 실행해 주세요. 금액은 계산되지 않았습니다.' })));
         if (window.matchMedia('(max-width: 1100px)').matches) root.scrollIntoView({ block: 'start' }); }
-      note.className = 'run-note err'; note.textContent = '끝내지 못했습니다.'; $('liveStep').textContent = '중단됨'; $('liveBox').classList.remove('done'); // keep the feed visible after a failure
+      note.className = 'run-note err'; note.textContent = '끝내지 못했습니다.'; buddy('question', '중간에 끊겼어요. 서버 연결을 확인하고 다시 확인해 주세요.'); $('liveStep').textContent = '중단됨'; $('liveBox').classList.remove('done'); // keep the feed visible after a failure
     };
     try {
       await postSSE('/api/case', { situation, useMyData }, {
         mode: (m) => setMode(m.mode), mydata: onMyData,
-        step: (s) => { onStep(s); const lb = (stepEls.get(s.step) || {}).li; const name = lb ? lb.querySelector('.lb').textContent : s.label || s.step;
+        step: (s) => { onStep(s); buddyStep(s); const lb = (stepEls.get(s.step) || {}).li; const name = lb ? lb.querySelector('.lb').textContent : s.label || s.step;
           feed('단계', name + (s.state === 'start' ? ' 시작' : s.state === 'error' ? ' 오류' : ' 완료' + (s.ms != null ? ' ' + msText(s.ms) : '')), s.state === 'error' ? 'err' : ''); },
         call: (c) => { if (c && !seen.has(c.seq)) feed('호출', ((KIND[c.kind] || [c.kind || '호출'])[0]) + ' · ' + purposeText(c.purpose) + (c.ok ? '' : ' (실패)'), (KIND[c.kind] || [])[1] || ''); addCall(c); },
         error: (e) => fail(e.message || '분석을 끝내지 못했습니다.'),
         partial: (r) => { if (finished) return; feed('결과', '금액 계산까지 도착', 'ok'); note.textContent = `금액 계산 완료(${Math.floor((performance.now() - runStart) / 1000)}초). 메시지를 쓰는 중입니다.`; show({ ...r, partial: true }); },
-        result: (r) => { finished = true; stopTicker(r.ms ?? performance.now() - runStart); note.textContent = `확인 끝 (${Math.round((r.ms ?? performance.now() - runStart) / 1000)}초)`; show({ ...r, partial: false }); },
+        result: (r) => { finished = true; buddyDone(r); stopTicker(r.ms ?? performance.now() - runStart); note.textContent = `확인 끝 (${Math.round((r.ms ?? performance.now() - runStart) / 1000)}초)`; show({ ...r, partial: false }); },
       }, 240000);
       if (!finished) fail('서버 응답이 중간에 끊겼습니다. 네트워크를 확인하고 다시 실행해 주세요.');
     } catch (e) { fail(e.message && e.message !== 'Failed to fetch' ? e.message : '서버에 연결하지 못했습니다. 서버가 켜져 있는지 확인해 주세요.'); }
@@ -735,13 +737,60 @@
   const devOpen = () => document.body.classList.contains('dev-open');
   function setDev(open) {
     document.body.classList.toggle('dev-open', open); $('devPanel').hidden = !open;
-    document.querySelectorAll('.dev-toggle').forEach((b) => { b.setAttribute('aria-expanded', String(open)); if (!b.classList.contains('dev-close')) b.textContent = open ? '작동 내역 닫기' : '작동 내역 보기'; });
+    if (open) setCalls(true); // the step details live in the side panel; on mobile open it as well
+    document.querySelectorAll('.dev-toggle').forEach((b) => { b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '단계 자세히 닫기' : '단계 자세히 보기'; });
     try { localStorage.setItem(DEV_KEY, open ? '1' : '0'); } catch { /* storage blocked: state just is not remembered */ }
   }
-  function bindDevToggles() { document.querySelectorAll('.dev-toggle:not([data-bound])').forEach((b) => { b.dataset.bound = '1'; b.addEventListener('click', () => { setDev(!devOpen()); if (devOpen() && window.matchMedia('(max-width: 1100px)').matches) $('devPanel').scrollIntoView({ block: 'start' }); }); }); }
+  function bindDevToggles() { document.querySelectorAll('.dev-toggle:not([data-bound])').forEach((b) => { b.dataset.bound = '1'; b.addEventListener('click', () => { setDev(!devOpen()); if (devOpen() && window.matchMedia('(max-width: 1100px)').matches) $('sidePanel').scrollIntoView({ block: 'start' }); }); }); }
+  // mobile only: the call log sits behind a toggle (always visible on desktop)
+  function setCalls(open) { $('sidePanel').classList.toggle('calls-open', open); const b = $('callsToggle'); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '실시간 호출 기록 닫기' : '실시간 호출 기록 보기'; }
+
+  // ---------- buddy: the detective from the demo page (PR #1) acts out the current step ----------
+  const POSES = ['idle', 'wave', 'think', 'question', 'receipt', 'search', 'compare', 'calc', 'write', 'read', 'check', 'wink'];
+  const POSE_ALT = { idle: '기다리는', wave: '손을 흔드는', think: '생각하는', question: '고개를 갸웃하는', receipt: '영수증을 살펴보는', search: '돋보기로 찾는', compare: '두 문서를 비교하는', calc: '계산기를 두드리는', write: '메시지를 쓰는', read: '문서를 읽는', check: '확인 표시를 하는', wink: '윙크하는' };
+  for (const p of POSES) { const im = new Image(); im.src = `char/${p}.png`; } // preload: no blank frame on a swap
+  const STEP_BUDDY = {
+    mydata: ['receipt', '내 자료에서 계약서·영수증·문자를 찾는 중', 'AutoRAG Agent'], structure: ['think', '상황을 정리하는 중', 'Qwen API'],
+    retrieve: ['search', '공정위 기준표에서 내 경우의 줄을 찾는 중', 'AutoRAG 검색'], edition: ['compare', '날짜로 어느 판의 기준이 맞는지 보는 중', null],
+    lawcheck: ['read', '관련 법령을 확인하는 중', null], judge: ['think', '어느 줄이 내 경우인지 읽는 중', 'Qwen API'],
+    verify: ['check', '인용과 숫자가 원문과 같은지 대조하는 중', null], settle: ['calc', '금액을 계산하는 중', null],
+    message: ['write', '업체에 보낼 메시지를 쓰는 중', 'Qwen API'], report: ['check', '결과를 정리하는 중', null],
+  };
+  let buddyPose = 'wave';
+  function buddy(pose, text, { tag = null, busy = false } = {}) {
+    const img = $('buddyImg'), bub = document.querySelector('.buddy-bubble'); if (!img) return;
+    if (pose !== buddyPose) { buddyPose = pose; img.src = `char/${pose}.png`; img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap'); }
+    img.alt = `3R 탐정 도우미가 ${POSE_ALT[pose] || ''} 모습`;
+    const t = $('buddyText');
+    if (t.textContent !== text) { t.textContent = text; bub.classList.remove('swap'); void bub.offsetWidth; bub.classList.add('swap'); }
+    t.classList.toggle('dots3', busy);
+    const tg = $('buddyTag'); tg.hidden = !tag; if (tag) { tg.textContent = tag; tg.className = 'chip ' + (/Agent/.test(tag) ? 'chip-violet' : /Qwen/.test(tag) ? 'chip-accent' : 'chip-teal'); }
+    document.querySelector('.buddy').classList.toggle('busy', busy);
+  }
+  function buddyStep(s) {
+    if (s.state === 'error') return buddy('question', '이 단계에서 문제가 생겼어요. 아래 안내를 확인해 주세요.');
+    const k = [...stepStart.keys()].pop(); const b = k && STEP_BUDDY[k];
+    if (b) buddy(b[0], b[1], { tag: b[2], busy: true });
+  }
+  // final bubble: label + amount, both editions, or what to confirm
+  function buddyDone(r) {
+    const st = r && r.settlement;
+    if (!r) return;
+    if (r.status === '적용 대상 아님') return buddy('question', '이 건은 소비자분쟁해결기준의 적용 대상이 아니에요. 상대방이 사업자인지 확인해 보세요.');
+    if (r.status === '검색 실패') return buddy('question', '기준표 검색이 끝나지 않았어요. 근거가 없다는 뜻은 아니니 잠시 뒤 다시 확인해 주세요.');
+    const eds = (r.editionSettlements || []).filter((e) => e && e.settlement && !e.settlement.withheld && e.settlement.amount != null);
+    if (eds.length) return buddy('compare', '적용 판 확인 필요: ' + eds.map((e) => `${EDITION[e.edition] || e.edition} ${won(e.settlement.amount)}`).join(' / ') + '. 계약일과 통보일을 확인해 주세요.');
+    if (!st || st.withheld || st.amount == null) {
+      const miss = (st && st.missingInputs || []).join(', ');
+      return buddy('question', '금액은 내지 않았어요. ' + (miss ? `${miss}을(를) 확인해 주세요.` : (st && st.withheldReason) || '확인할 것을 아래에 적어 두었어요.'));
+    }
+    const d = st.difference;
+    return buddy('wink', `${amountLabelOf(st)} ${won(st.amount)}이에요.` + (d != null && d > 0 ? ` ${vendorLabelOf(st)}과 ${won(d)} 차이가 나요.` : ''));
+  }
   async function init() {
     let saved = false; try { saved = localStorage.getItem(DEV_KEY) === '1'; } catch { /* ignore */ }
     bindDevToggles(); setDev(saved);
+    $('callsToggle').addEventListener('click', () => setCalls(!$('sidePanel').classList.contains('calls-open')));
     $('useMyData').addEventListener('change', syncToggle); syncToggle();
     $('runBtn').addEventListener('click', runCase);
     $('situation').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runCase(); });
