@@ -37,16 +37,105 @@ export function ratioInText(ratio, text, tokens = []) {
   const s = String(text).normalize('NFKC').replace(/\s+/g, '');
   const n = r.num.toString();
   const d = r.den.toString();
+  // every number is matched whole: no digit, dot or slash may touch either end
+  const L = '(?:^|[^0-9./])';
+  const R = '(?![0-9]|[./][0-9])';
+  const esc = (x) => String(x).replace('.', '\\.');
+  const hit = (body) => new RegExp(L + body + R).test(s);
   if (r.kind === 'fraction') {
-    if (s.includes(`${n}/${d}`) || s.includes(`${d}분의${n}`)) return true;
+    if (hit(`${n}/${d}`) || hit(`${d}분의${n}`)) return true;
+    if (d === '100' && new RegExp(L + n + '%').test(s)) return true;
+    if (d === '10' && hit(`${n}할`)) return true;
     return tokens.includes(`${n}/${d}`);
   }
-  // percent: "40%" literally, or "100분의 40"
+  // percent: "40%" literally, or "100분의 40" / "40/100"
   const p = r.display.replace('%', '');
-  const re = new RegExp(`(^|[^0-9.])${p.replace('.', '\\.')}%`);
-  if (re.test(s)) return true;
-  if (s.includes(`100분의${p}`)) return true;
+  if (new RegExp(L + esc(p) + '%').test(s)) return true;
+  if (hit(`100분의${esc(p)}`) || hit(`${esc(p)}/100`)) return true;
   return false;
+}
+
+/** Ratio-like tokens literally written in a text ("40%", "1/10", "100분의 90"). */
+export function ratiosInText(text) {
+  const s = String(text ?? '').normalize('NFKC').replace(/\s+/g, '');
+  return s.match(/\d+(?:\.\d+)?%|\d+분의\d+|(?<![0-9./])\d+\/\d+(?![0-9./])/g) || [];
+}
+
+/** The condition cell of a table row (third column), split into its side prefix and its last segment. */
+export function conditionOf(lineText) {
+  const cols = String(lineText ?? '').split(' | ');
+  if (cols.length < 4) return null;
+  const segs = cols[2].split(' > ');
+  return { prefix: [cols[0], cols[1], ...segs.slice(0, -1)].join(' > ').normalize('NFKC').replace(/\s+/g, ''), cond: segs[segs.length - 1] };
+}
+
+/**
+ * Day bounds read from the condition text of a row (days before the event; 0 = the day itself).
+ * -> { far, near, kind } | null. far: null = open ("150일전까지"). kind: 'range' (both bounds written),
+ * 'until' ("N일 전까지": near = N, far comes from the sibling rows), 'from' ("N일전 이후": far = N),
+ * 'exact' ("N일전"), 'day' (당일). 0 is produced only from the word 당일 (or "이후", which runs to the day).
+ * Patterns are the ones that occur in the indexed tables; anything else is unreadable (null).
+ */
+export function parseDayCondition(cond) {
+  const s = String(cond ?? '').normalize('NFKC').replace(/\s+/g, '').replace(/[∼〜~–]/g, '~');
+  if (!s) return null;
+  let m = s.match(/\((\d+)~(\d+|당일)\)/);
+  if (m) return { far: Number(m[1]), near: m[2] === '당일' ? 0 : Number(m[2]), kind: 'range' };
+  m = s.match(/\(~(\d+)\)/);
+  if (m) return { far: null, near: Number(m[1]), kind: 'range' };
+  m = s.match(/(\d+)일?~(\d+)일전?/);
+  if (m && /전/.test(s)) return { far: Math.max(Number(m[1]), Number(m[2])), near: Math.min(Number(m[1]), Number(m[2])), kind: 'range' };
+  m = s.match(/(\d+)일전부터(\d+)일전까지/);
+  if (m) return { far: Number(m[1]), near: Number(m[2]), kind: 'range' };
+  const nums = [...s.matchAll(/(\d+)일전/g)].map((x) => Number(x[1]));
+  const hasDay = /당일/.test(s);
+  // "1일 전까지 또는 당일": everything nearer than the next sibling, down to the day itself (당일 is written)
+  if (nums.length === 1 && hasDay && /\d+일전까지(또는)?[^\d]*당일/.test(s)) return { far: null, near: 0, kind: 'until' };
+  if (nums.length > 1 || (nums.length === 1 && hasDay)) return null; // two conditions in one cell: not read
+  if (nums.length === 1) {
+    const n = nums[0];
+    const tail = s.slice(s.indexOf(`${n}일전`) + `${n}일전`.length);
+    if (/^(까지|이전)/.test(tail)) return { far: null, near: n, kind: 'until' };
+    if (/^(이후|부터)/.test(tail)) return { far: n, near: 0, kind: 'from' }; // "1일 전부터 출발시각 이전까지"
+    return { far: n, near: n, kind: 'exact' };
+  }
+  if (hasDay && !/\d/.test(s)) return { far: 0, near: 0, kind: 'day' };
+  return null;
+}
+
+/**
+ * Brackets of one side of a table, with bounds derived in code from each line's condition text.
+ * lines: [{ line, text }] -> { ok, brackets: [{ line, text, fromDay, toDay }], unreadable: [line] }
+ * "N일 전까지" rows get their far bound from the next farther sibling (its near bound − 1), else open.
+ * "N일전 이후" rows stop above the next nearer sibling.
+ */
+export function deriveBrackets(lines) {
+  const parsed = [];
+  const unreadable = [];
+  for (const l of lines || []) {
+    const c = conditionOf(l.text);
+    const p = c ? parseDayCondition(c.cond) : null;
+    if (!p) unreadable.push(l.line);
+    else parsed.push({ line: l.line, text: l.text, ...p });
+  }
+  const out = parsed.map((b) => {
+    let far = b.far;
+    let near = b.near;
+    if (b.kind === 'until') {
+      const farther = parsed.filter((o) => o !== b && o.near > b.near).map((o) => o.near);
+      far = farther.length ? Math.min(...farther) - 1 : null;
+    } else if (b.kind === 'from') {
+      const nearer = parsed.filter((o) => o !== b && (o.far ?? Infinity) < b.far).map((o) => o.far);
+      near = nearer.length ? Math.max(...nearer) + 1 : 0;
+    }
+    return { line: b.line, text: b.text, fromDay: far, toDay: near, kind: b.kind };
+  });
+  return { ok: unreadable.length === 0 && out.length > 0, brackets: out, unreadable };
+}
+
+/** All brackets containing `days` (more than one = the table is read ambiguously: withhold). */
+export function bracketsContaining(brackets, days) {
+  return (brackets || []).filter((b) => pickBracket([b], days));
 }
 
 function floorDiv(n, d) {

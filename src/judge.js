@@ -200,10 +200,13 @@ export function repairJSON(text) {
 
 const STATUSES = ['적용 가능', '적용 대상 아님', '정보·근거 부족'];
 const FRAMES = ['이용 비례 공제', '남은 날 구간표', '교습 경과 구간', '청약철회 전액 환급', '내용연수 감가'];
-const toInt = (v) => {
+export const toInt = (v) => {
   if (v == null || v === '') return null;
-  const n = typeof v === 'number' ? v : parseInt(String(v).replace(/[^\d-]/g, ''), 10);
-  return Number.isInteger(n) ? n : null;
+  // strict: a clean integer only ("12", "1,200,000"). "1.2" or "12행" is rejected, never repaired.
+  if (typeof v === 'number') return Number.isInteger(v) ? v : null;
+  const t = String(v).trim();
+  if (!/^-?(\d+|\d{1,3}(,\d{3})+)$/.test(t)) return null;
+  return Number(t.replace(/,/g, ''));
 };
 const s = (v) => (typeof v === 'string' ? v.trim() : '');
 

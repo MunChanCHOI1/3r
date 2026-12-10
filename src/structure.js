@@ -44,44 +44,103 @@ const int = (v) => {
   const n = typeof v === 'number' ? v : Number(String(v).replace(/[,\s원]/g, ''));
   return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
 };
-const date = (v) => (isDate(v) ? v.trim() : null);
 const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : '미상');
 const pick = (v, list) => (list.includes(v) ? v : '미상');
+
+const pad2 = (x) => String(x).padStart(2, '0');
+
+/**
+ * What the user wrote, by unit. amounts: numbers attached to 원 / 만 / 억 ("120만 원", "1,200,000원", "56만").
+ * days: digits right before 일 that are not the day of a date. counts: before 회/번. months: before 개월.
+ * dates: YYYY-MM-DD for every date whose year, month and day are all written (a month-day without a year
+ * takes the year only when the text writes exactly one year; relative expressions produce nothing).
+ */
+export function userUnits(text) {
+  const s = String(text ?? '').normalize('NFKC');
+  const amounts = new Set();
+  const NUM = '\\d[\\d,]*(?:\\.\\d+)?';
+  const expr = new RegExp(`((?:${NUM}\\s*(?:억|만|천|백)\\s*)*${NUM}\\s*(?:억|만|천|백)?)\\s*원`, 'g');
+  const big = new RegExp(`${NUM}\\s*(?:억|만)(?:\\s*${NUM}\\s*(?:만|천|백))*`, 'g');
+  for (const re of [expr, big]) {
+    let m;
+    while ((m = re.exec(s))) {
+      const vals = [...userNumbers(m[1] ?? m[0])];
+      if (vals.length) amounts.add(Math.max(...vals));
+    }
+  }
+  const days = new Set();
+  for (const m of s.matchAll(/(\d+)\s*일(?!\s*(?:부|자\s))/g)) {
+    const before = s.slice(Math.max(0, m.index - 4), m.index);
+    if (/[월./-]\s*$/.test(before)) continue; // the day of a date
+    days.add(Number(m[1]));
+  }
+  const counts = new Set([...s.matchAll(/(\d+)\s*(?:회|번)/g)].map((m) => Number(m[1])));
+  const months = new Set([...s.matchAll(/(\d+)\s*개월/g)].map((m) => Number(m[1])));
+  const dates = new Set();
+  const add = (y, mo, d) => {
+    const yy = Number(y) < 100 ? 2000 + Number(y) : Number(y);
+    const iso = `${yy}-${pad2(mo)}-${pad2(d)}`;
+    if (isDate(iso)) dates.add(iso);
+  };
+  const years = [...s.matchAll(/(\d{4})\s*(?:년|[-./]\s*\d{1,2}\s*[-./])|(?<!\d)(\d{2})\s*년/g)].map((m) => ({ at: m.index, y: m[1] ?? m[2] }));
+  for (const m of s.matchAll(/(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})/g)) add(m[1], m[2], m[3]);
+  for (const m of s.matchAll(/(?<!\d)(\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/g)) add(m[1], m[2], m[3]);
+  for (const m of s.matchAll(/(?<![\d년]\s?)(\d{1,2})\s*월\s*(\d{1,2})\s*일/g)) {
+    // a month-day without its own year takes a year only when the text writes exactly one year
+    const distinct = [...new Set(years.map((y) => (Number(y.y) < 100 ? 2000 + Number(y.y) : Number(y.y))))];
+    if (distinct.length === 1) add(distinct[0], m[1], m[2]);
+  }
+  const zeroOffer = /(환불|환급|반환)[^.。\n]{0,12}(불가|안\s*된|안\s*돼|안된|못|없|거부|거절)|한\s*푼도|(?<![\d,])0\s*원|못\s*돌려|돌려줄 수 없/.test(s);
+  return { amounts, days, counts, months, dates, zeroOffer };
+}
 
 /** Pure: model output + situation text -> CaseResult.structured (plus a few extra fields). */
 export function normalizeStructured(raw, situation) {
   const r = raw && typeof raw === 'object' ? raw : {};
-  const nums = userNumbers(situation);
-  // a number the model reports must be something the user wrote; otherwise it is dropped (not guessed)
-  const money = (v) => {
+  // a value the model reports must be written by the user WITH ITS UNIT; otherwise it is dropped (not guessed)
+  const U = userUnits(situation);
+  const dropped = [];
+  const keep = (set, label, v) => {
+    if (v == null || v === '') return null;
     const n = int(v);
-    return n != null && (nums.has(n) || n === 0) ? n : null;
+    if (n != null && set.has(n)) return n;
+    dropped.push(label);
+    return null;
   };
-  const count = (v) => {
-    const n = int(v);
-    return n != null && nums.has(n) ? n : null;
+  const money = (v, label = '금액') => {
+    if (int(v) === 0) return U.zeroOffer ? 0 : (dropped.push(label), null);
+    return keep(U.amounts, label, v);
+  };
+  const days = (v, label) => keep(U.days, label, v);
+  const times = (v, label) => keep(U.counts, label, v);
+  const months = (v, label) => keep(U.months, label, v);
+  const date = (v, label) => {
+    if (v == null || v === '') return null;
+    if (isDate(v) && U.dates.has(String(v).trim())) return String(v).trim();
+    dropped.push(label);
+    return null;
   };
   const s = {
     industryCandidates: (Array.isArray(r.industryCandidates) ? r.industryCandidates : []).filter((x) => typeof x === 'string' && x.trim()).slice(0, 3),
     paymentMethod: pick(r.paymentMethod, PAY),
-    amountPaid: money(r.amountPaid),
-    totalCost: money(r.totalCost),
-    deposit: money(r.deposit),
-    vendorOffer: money(r.vendorOffer),
-    vendorPenaltyClaim: money(r.vendorPenaltyClaim),
-    contractDate: date(r.contractDate),
-    startDate: date(r.startDate),
-    endDate: date(r.endDate),
-    cancelDate: date(r.cancelDate),
-    eventDate: date(r.eventDate),
+    amountPaid: money(r.amountPaid, '결제 금액'),
+    totalCost: money(r.totalCost, '계약 총액'),
+    deposit: money(r.deposit, '계약금'),
+    vendorOffer: money(r.vendorOffer, '업체 제시액'),
+    vendorPenaltyClaim: money(r.vendorPenaltyClaim, '업체 청구액'),
+    contractDate: date(r.contractDate, '계약일'),
+    startDate: date(r.startDate, '이용 개시일'),
+    endDate: date(r.endDate, '이용 종료일'),
+    cancelDate: date(r.cancelDate, '해지·취소 통보일'),
+    eventDate: date(r.eventDate, '예정일'),
     contractDays: null,
     elapsedDays: null,
     elapsedDaysAlt: null,
     daysUntilEvent: null,
-    totalCount: count(r.totalCount),
-    usedCount: count(r.usedCount),
+    totalCount: times(r.totalCount, '계약 횟수'),
+    usedCount: times(r.usedCount, '이용 횟수'),
     serviceStarted: typeof r.serviceStarted === 'boolean' ? r.serviceStarted : null,
-    installmentMonths: count(r.installmentMonths),
+    installmentMonths: months(r.installmentMonths, '할부 개월 수'),
     usage: str(r.usage),
     vendorClaim: str(r.vendorClaim),
     faultSide: pick(r.faultSide, FAULT),
@@ -98,7 +157,7 @@ export function normalizeStructured(raw, situation) {
     endDate: s.endDate,
     cancelDate: s.cancelDate,
     eventDate: s.eventDate,
-    stated: { contractDays: count(r.statedContractDays), elapsedDays: count(r.statedElapsedDays), daysUntilEvent: count(r.statedDaysUntilEvent) },
+    stated: { contractDays: days(r.statedContractDays, '계약 일수'), elapsedDays: days(r.statedElapsedDays, '경과 일수'), daysUntilEvent: days(r.statedDaysUntilEvent, '예정일까지 남은 일수') },
   });
   s.contractDays = d.contractDays;
   s.elapsedDays = d.elapsedDays;
@@ -112,6 +171,9 @@ export function normalizeStructured(raw, situation) {
     ['vendorOffer', '업체 제시액'],
   ];
   for (const [k, label] of labels) if (s[k] == null) s.missing.push(label);
+  // values the model gave that are not in the text with their unit (e.g. a date made from "두 달 뒤")
+  for (const label of dropped) if (!s.missing.includes(label)) s.missing.push(label);
+  s.droppedValues = dropped;
   if (s.paymentMethod === '미상') s.missing.push('결제 방식');
   if (s.counterpartyType === '미상') s.missing.push('상대방이 사업자인지');
   return s;

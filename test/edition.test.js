@@ -43,7 +43,7 @@ test('edition notice: straddle and needsCheck', () => {
   assert.equal(editionFromDates({ contractDate: null, cancelDate: '2026-01-05' }).contractBeforeRevision, null);
 });
 
-test('rowsDiffer compares outcomes first, then main-column text', () => {
+test('rowsDiffer compares the rule (row text, then type/ratio), never amounts', () => {
   const c = { hasRow: true, rowText: 'A | B | 40% 배상 | note1', outcome: { type: 'ratio', ratio: '40%', mode: 'penalty', amount: 4000000 } };
   const p = { hasRow: true, rowText: 'A | B | 35% 배상 | note1', outcome: { type: 'ratio', ratio: '35%', mode: 'penalty', amount: 3500000 } };
   assert.equal(rowsDiffer(c, p), true);

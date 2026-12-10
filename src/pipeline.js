@@ -6,10 +6,10 @@ import { retrieve, buildBlocks, initRetriever } from './retrieve.js';
 import { structureCase, fallbackStructured } from './structure.js';
 import { judgeCase } from './judge.js';
 import { makeVerifier, isUserNumber } from './verify.js';
-import { settleProrata, settleRatio, settleFull, settleZero, withhold, pickBracket, parseRatio } from './settle.js';
+import { settleProrata, settleRatio, settleFull, settleZero, withhold, parseRatio, ratiosInText, conditionOf, parseDayCondition, deriveBrackets, bracketsContaining } from './settle.js';
 import { REVISION_DATE, editionFromDates, finalizeNotice, rowsDiffer, buildSideBySide, mainColumns } from './edition.js';
 import { runLawChecks } from './lawcheck.js';
-import { writeMessage, fallbackMessage, DISCLAIMER } from './message.js';
+import { writeMessageChecked, fallbackMessage, DISCLAIMER } from './message.js';
 
 export const CHECKLIST = [
   { item: '계약 관련 근거자료(계약서, 영수증 등)', official: true },
@@ -96,17 +96,40 @@ function frameFor(judgeFrame, calc) {
 }
 
 /** calc spec from the judge + verified row -> Settlement. All numbers get a source or the amount is withheld. */
-function computeCalc(calc, row, ctx) {
+export function computeCalc(calc, row, ctx) {
   const { st, v, situation, judgeFrame } = ctx;
   const frame = frameFor(judgeFrame, calc);
   const U = { type: 'user' };
-  const moneyOf = (key) => {
-    if (['amountPaid', 'totalCost', 'deposit'].includes(key) && st[key] != null) return { value: st[key], key };
-    // one money figure in the text: 낸 돈 = 계약 총액
-    if (key === 'totalCost' && st.amountPaid != null && st.deposit == null) return { value: st.amountPaid, key: 'amountPaid' };
-    if (key === 'amountPaid' && st.totalCost != null && st.deposit == null) return { value: st.totalCost, key: 'totalCost' };
-    // "계약금 환급" rows when no separate deposit is written: what the user paid
-    if (key === 'deposit' && st.amountPaid != null) return { value: st.amountPaid, key: 'amountPaid' };
+  // E: 총비용 / 납부액 / 계약금 are never substituted for one another
+  const BASE_LABEL = { amountPaid: '낸 금액', totalCost: '계약 총액(총비용)', deposit: '계약금' };
+  const moneyOf = (key) => (Object.hasOwn(BASE_LABEL, key) && st[key] != null ? { value: st[key], key } : null);
+  const need = (labels, offer) => {
+    const w = withhold(frame, `필요한 값이 상황문에 없음: ${labels.join(', ')} (다른 금액·날짜로 대신하지 않음)`, offer);
+    w.missingInputs = labels;
+    return w;
+  };
+  const lineText = row.text ?? getLine(row.relPath, row.line) ?? '';
+  const cols = lineText.split(' | ');
+  const solution = cols.length >= 4 ? cols[3] : lineText; // 해결기준 칸 (statute lines: the whole line)
+  const isDayRow = (text) => {
+    const c = conditionOf(text);
+    return !!(c && parseDayCondition(c.cond));
+  };
+  // B: a ratio comes from the basis row's own line. Another line of the same file is accepted only as a
+  // definition line: the basis row itself states no ratio, neither line is a day-bracket row, and that
+  // line names the quantity (위약금/공제/환급/배상/반환).
+  const ratioSource = (value, hintLine, what) => {
+    const own = v.ratio(value, row.relPath, row.line, { count: false });
+    if (own) return own;
+    if (Number.isInteger(hintLine) && hintLine !== row.line) {
+      const other = getLine(row.relPath, hintLine);
+      if (other != null && !ratiosInText(mainColumns(lineText)).length && !isDayRow(lineText) && !isDayRow(other) && /위약금|공제|환급|배상|반환/.test(other)) {
+        const src = v.ratio(value, row.relPath, hintLine, { count: false });
+        if (src) return src;
+      }
+    }
+    v.discarded.numbers += 1;
+    v.note(`${what} 버림: ${value ?? '?'} 이(가) 기준 행 ${row.relPath}:${row.line} 에 없음${Number.isInteger(hintLine) && hintLine !== row.line ? ` (모델이 든 줄 ${hintLine}은 다른 행)` : ''}`);
     return null;
   };
   if (!calc || calc.type === 'none') return withhold(frame, calc?.why ? `금액을 정하는 줄이 아님: ${calc.why}` : '이 줄은 금액을 정하지 않음(원문 인용만 표시)', st.vendorOffer);
@@ -119,12 +142,15 @@ function computeCalc(calc, row, ctx) {
     if (st.amountPaid == null) missing.push('낸 금액');
     if (used == null) missing.push(byCount ? '이용 횟수' : '경과 일수(개시일·통보일)');
     if (total == null) missing.push(byCount ? '계약 횟수' : '계약 일수(이용 기간)');
-    if (missing.length) return withhold(frame, `필요한 값이 상황문에 없음: ${missing.join(', ')}`, st.vendorOffer);
+    if (missing.length) return need(missing, st.vendorOffer);
     const sign = calc.penaltySign === '+' ? 1 : calc.penaltySign === '0' ? 0 : -1;
-    let ratioSource = null;
+    // D: "no penalty" is not believed when the cited line itself states a penalty ratio
+    if (sign === 0 && /위약금/.test(lineText) && ratiosInText(lineText).length)
+      return withhold(frame, '인용한 줄에 위약금 비율이 적혀 있는데 판별 결과는 위약금 없음이어서 금액을 내지 않음', st.vendorOffer);
+    let penaltySource = null;
     if (sign !== 0) {
-      ratioSource = v.ratio(calc.penaltyRatio, row.relPath, calc.penaltyLine ?? row.line, { count: false }) || v.ratio(calc.penaltyRatio, row.relPath, row.line);
-      if (!ratioSource) return withhold(frame, `위약금 비율 ${calc.penaltyRatio ?? ''} 이(가) 인용한 줄에 없어 금액을 내지 않음`, st.vendorOffer);
+      penaltySource = ratioSource(calc.penaltyRatio, calc.penaltyLine, '위약금 비율');
+      if (!penaltySource) return withhold(frame, `위약금 비율 ${calc.penaltyRatio ?? ''} 이(가) 인용한 줄에 없어 금액을 내지 않음`, st.vendorOffer);
     }
     return settleProrata({
       base: st.amountPaid,
@@ -136,7 +162,7 @@ function computeCalc(calc, row, ctx) {
       penaltyRatio: calc.penaltyRatio,
       penaltySign: sign,
       vendorOffer: st.vendorOffer,
-      sources: { base: U, used: byCount ? U : st.daySources.elapsedDays, total: byCount ? U : st.daySources.contractDays, penaltyRatio: ratioSource },
+      sources: { base: U, used: byCount ? U : st.daySources.elapsedDays, total: byCount ? U : st.daySources.contractDays, penaltyRatio: penaltySource },
     });
   }
 
@@ -144,8 +170,8 @@ function computeCalc(calc, row, ctx) {
     const base = moneyOf(calc.base);
     const offer = calc.mode === 'penalty' ? st.vendorPenaltyClaim : st.vendorOffer;
     if (!calc.mode) return withhold(frame, '환급·공제·위약금 중 어느 비율인지 정해지지 않음', offer);
-    if (!base) return withhold(frame, `필요한 값이 상황문에 없음: ${calc.baseName}`, offer);
-    const src = v.ratio(calc.ratio, row.relPath, calc.ratioLine ?? row.line, { count: false }) || v.ratio(calc.ratio, row.relPath, row.line);
+    if (!base) return need([BASE_LABEL[calc.base] || calc.baseName], offer);
+    const src = ratioSource(calc.ratio, calc.ratioLine, '비율');
     if (!src) return withhold(frame, `비율 ${calc.ratio ?? ''} 이(가) 인용한 줄에 없어 금액을 내지 않음`, offer);
     // a penalty row when the consumer has already paid the whole base amount: 기준 환급액 = 낸 돈 − 위약금.
     // (when only a deposit was paid, e.g. a wedding hall, the penalty itself is shown as '기준 위약금')
@@ -158,8 +184,11 @@ function computeCalc(calc, row, ctx) {
   }
 
   if (calc.type === 'full') {
+    // D: 전액 환급 must be what the line says; a line that sets a penalty/deduction ratio is not a full refund
+    if (!/전액|전부|환급|반환|환불|돌려/.test(solution)) return withhold(frame, '인용한 줄에 전액 환급·반환 문구가 없어 금액을 내지 않음', st.vendorOffer);
+    if (cols.length >= 4 && !/전액|전부/.test(solution) && /위약금|공제|배상/.test(solution) && ratiosInText(solution).length) return withhold(frame, '인용한 줄에 위약금·공제·배상 비율이 적혀 있어 전액 환급으로 계산하지 않음', st.vendorOffer);
     const base = moneyOf(calc.base);
-    if (!base) return withhold(frame, `필요한 값이 상황문에 없음: ${calc.baseName}`, st.vendorOffer);
+    if (!base) return need([BASE_LABEL[calc.base] || calc.baseName], st.vendorOffer);
     const deductions = [];
     for (const d of calc.deductions || []) {
       if (!isUserNumber(d.value, situation)) {
@@ -174,12 +203,18 @@ function computeCalc(calc, row, ctx) {
     return s;
   }
 
-  if (calc.type === 'zero') return settleZero({ frame, vendorOffer: st.vendorOffer, source: { type: 'line', relPath: row.relPath, line: row.line } });
+  if (calc.type === 'zero') {
+    // D: 환급 없음 must be what the line says, and a line with a ratio is not a zero row
+    if (!/(환급|반환|환불)[^|]{0,20}(불가|없|아니|못|않)|위약금으로|청구할 수 없|환급\s*없음/.test(solution) || ratiosInText(solution).length)
+      return withhold(frame, '인용한 줄에 환급 불가 문구가 없거나 비율이 적혀 있어 0원으로 확정하지 않음', st.vendorOffer);
+    return settleZero({ frame, vendorOffer: st.vendorOffer, source: { type: 'line', relPath: row.relPath, line: row.line } });
+  }
+  if (calc.type === '__never__') return settleZero({ frame, vendorOffer: st.vendorOffer, source: { type: 'line', relPath: row.relPath, line: row.line } });
   return withhold(frame, '정산 틀에 맞지 않음', st.vendorOffer);
 }
 
 /** One edition's judged row -> verified row, verified brackets, settlement. */
-function resolveEdition(edKey, je, ctx) {
+export function resolveEdition(edKey, je, ctx) {
   const { st, v } = ctx;
   if (!je) return null;
   if (je.noRow) return { edition: edKey, hasRow: false, why: je.why, row: null, brackets: [], settlement: null, calc: null };
@@ -194,44 +229,78 @@ function resolveEdition(edKey, je, ctx) {
     v.note(`인용 버림: ${je.file} 은(는) ${edKey === 'previous' ? '직전판' : '현행판'} 파일이 아님`);
     return null;
   }
-  // bracket rows: the line must exist, its day bounds and ratio must literally be in that line
-  const brackets = [];
-  for (const b of je.brackets || []) {
-    if (!v.lineExists(f.relPath, b.line)) continue;
-    const bounds = [b.fromDay, b.toDay].filter((x) => x != null && x !== 0);
-    if (!v.integers(bounds, f.relPath, b.line, { what: '구간 경계' })) continue;
-    let ratio = null;
-    if (b.calc?.type === 'ratio') {
-      if (!v.ratio(b.calc.ratio, f.relPath, b.line, { what: '구간 비율' })) continue;
-      ratio = parseRatio(b.calc.ratio)?.display ?? null;
-    }
-    brackets.push({ line: b.line, text: getLine(f.relPath, b.line), fromDay: b.fromDay, toDay: b.toDay, ratio, calc: b.calc });
+  const frame = frameFor(ctx.judgeFrame, je.calc);
+  const baseQ = v.quote({ relPath: f.relPath, line: je.line, quote: je.quote }, { what: '기준 행 인용' });
+  const condAt = (n) => {
+    const text = getLine(f.relPath, n);
+    const c = text == null ? null : conditionOf(text);
+    return c && parseDayCondition(c.cond) ? c : null;
+  };
+  const modelBrackets = (je.brackets || []).filter((b) => v.lineExists(f.relPath, b.line));
+  const anchor = condAt(je.line) || modelBrackets.map((b) => condAt(b.line)).find(Boolean) || null;
+  if (!anchor && !modelBrackets.length) {
+    // not a day-bracket row: the cited row itself is the basis
+    if (!baseQ.ok) return null;
+    const row = { relPath: baseQ.relPath, line: baseQ.line, text: baseQ.text };
+    return { edition: edKey, hasRow: true, file: f, row, brackets: [], settlement: computeCalc(je.calc, row, ctx), calc: je.calc, pickedBy: 'model' };
   }
-  let row = null;
-  let calc = je.calc;
-  let pickedBy = 'model';
-  const mine = brackets.length && st.daysUntilEvent != null ? pickBracket(brackets, st.daysUntilEvent) : null;
-  if (mine) {
-    // code picks the row from daysUntilEvent; the model's own pick is ignored
-    row = { relPath: f.relPath, line: mine.line, text: mine.text };
-    // same row as the model's own pick: keep its fuller calc (e.g. deductions); numbers are verified either way
-    calc = mine.line === je.line && je.calc && je.calc.type !== 'none' ? je.calc : mine.calc;
-    pickedBy = 'code';
-  } else {
-    const q = v.quote({ relPath: f.relPath, line: je.line, quote: je.quote }, { what: '기준 행 인용' });
-    if (!q.ok) return null;
-    row = { relPath: q.relPath, line: q.line, text: q.text };
+  // 남은 날 구간표: the model only says which side of the table applies (the prefix of its line).
+  // Bounds are read in code from each line's condition text; the row is picked in code from daysUntilEvent.
+  // No fallback to the model's row: anything unread or missing withholds the amount.
+  const shown = baseQ.ok ? { relPath: baseQ.relPath, line: baseQ.line, text: baseQ.text } : null;
+  const held = (reason, missingInputs, brackets = []) => {
+    if (!shown) return null;
+    const settlement = withhold(frame, reason, st.vendorOffer);
+    if (missingInputs) settlement.missingInputs = missingInputs;
+    return { edition: edKey, hasRow: true, file: f, row: shown, brackets, settlement, calc: null, pickedBy: 'none' };
+  };
+  if (!anchor) return held('구간표의 날짜 조건을 원문 줄에서 읽지 못해 금액을 내지 않음');
+  const side = f.lines.map((text, i) => ({ line: i + 1, text })).filter((l) => l.line > 2 && conditionOf(l.text)?.prefix === anchor.prefix && /일\s*전|당일/.test(conditionOf(l.text).cond));
+  const derived = deriveBrackets(side);
+  if (!derived.ok) {
+    v.discarded.numbers += 1;
+    v.note(`구간 경계 버림: ${f.relPath} ${derived.unreadable.join(', ')}번째 줄의 날짜 조건을 읽지 못함`);
+    return held('구간표에 날짜 조건을 읽지 못한 줄이 있어 금액을 내지 않음');
+  }
+  const brackets = derived.brackets.map((b) => {
+    const mb = modelBrackets.find((x) => x.line === b.line);
+    const ratio = mb?.calc?.type === 'ratio' && v.ratio(mb.calc.ratio, f.relPath, b.line, { what: '구간 비율' }) ? parseRatio(mb.calc.ratio)?.display ?? null : null;
+    return { ...b, ratio, calc: mb?.calc ?? null };
+  });
+  if (st.daysUntilEvent == null) return held('예정일까지 남은 일수(통보일·예정일)가 상황문에 없어 구간을 고르지 않음', ['통보일과 예정일(또는 예정일까지 남은 일수)'], brackets);
+  const hits = bracketsContaining(brackets, st.daysUntilEvent);
+  if (hits.length !== 1) return held(hits.length ? '남은 일수가 원문 구간 두 곳에 걸려 금액을 내지 않음' : `남은 일수 ${st.daysUntilEvent}일에 맞는 구간이 원문 줄에 없어 금액을 내지 않음`, null, brackets);
+  const mine = hits[0];
+  const row = { relPath: f.relPath, line: mine.line, text: mine.text };
+  // the calc of the code-picked line: the model's entry for that same line (its numbers are checked against that line)
+  const calc = mine.line === je.line && je.calc && je.calc.type !== 'none' ? je.calc : mine.calc;
+  if (!calc || calc.type === 'none') {
+    const settlement = withhold(frame, `코드가 고른 줄(${mine.line}번째)의 계산 규칙을 확인하지 못해 금액을 내지 않음`, st.vendorOffer);
+    return { edition: edKey, hasRow: true, file: f, row, brackets, settlement, calc: null, pickedBy: 'code' };
   }
   const settlement = computeCalc(calc, row, ctx);
-  return { edition: edKey, hasRow: true, file: f, row, brackets, settlement, calc, pickedBy };
+  return { edition: edKey, hasRow: true, file: f, row, brackets, settlement, calc, pickedBy: 'code' };
+}
+
+/** J: the early judge is reused only when it read, and actually chose, the table that leads the final selection. */
+export function canReuseSpeculative(specTables, chosenRelPath, finalTables) {
+  const lead = finalTables?.[0];
+  const specLead = specTables?.[0];
+  if (!lead || !specLead) return false;
+  if ((specLead.current || specLead.previous) !== (lead.current || lead.previous)) return false;
+  return !!chosenRelPath && (chosenRelPath === lead.current || chosenRelPath === lead.previous);
 }
 
 function outcomeOf(side) {
   if (!side || !side.hasRow) return null;
-  const s = side.settlement;
-  if (s && !s.withheld) return { amount: s.amount, amountAlt: s.amountAlt, label: s.amountLabel };
   const c = side.calc;
-  if (c && c.type !== 'none') return { type: c.type, ratio: parseRatio(c.ratio ?? c.penaltyRatio)?.display ?? null, mode: c.mode ?? c.penaltySign ?? null };
+  if (c && c.type !== 'none') {
+    // the rule, in one written form: "90%" and "100분의 90" are the same ratio; "10% 공제" is "90% 환급"
+    const r = parseRatio(c.ratio ?? c.penaltyRatio);
+    const deduct = c.mode === 'deduct';
+    const ratio = r ? `${deduct ? r.den - r.num : r.num}/${r.den}` : null;
+    return { type: c.type, ratio, mode: deduct ? 'refund' : c.mode ?? c.penaltySign ?? null, extras: (c.deductions || []).length };
+  }
   return null;
 }
 
@@ -330,9 +399,12 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
   const allHits = lists.flatMap((l) => l.hits || []);
   const unsearched = lists.flatMap((l) => l.unsearched || []);
   if (!allHits.length) {
-    result.status = unsearched.length ? '검색 실패' : '정보·근거 부족';
-    result.statusReason = unsearched.length ? '검색이 실행되지 않은 구간이 있어 근거를 찾지 못했습니다. "근거 없음"이 아니라 검색 실패입니다. 잠시 뒤 다시 시도해 주세요.' : '색인된 고시·법령에서 이 상황에 맞는 줄을 찾지 못했습니다.';
-    endRetrieve(result.status, unsearched.length ? 'error' : 'done');
+    result.status = '검색 실패';
+    result.statusReason = unsearched.length
+      ? '검색이 실행되지 않은 구간이 있어 근거를 찾지 못했습니다. "근거 없음"이 아니라 검색 실패입니다. 잠시 뒤 다시 시도해 주세요.'
+      : `검색 ${lists.length}회가 모두 결과 0건으로 돌아왔습니다(실행되지 않은 구간 보고 없음). 색인·임베딩 연결 문제일 수 있어 "근거 없음"으로 단정하지 않습니다. 다시 시도해 주세요.`;
+    result.retrievalDiagnostic = { searches: lists.length, hits: 0, unsearched: unsearched.length };
+    endRetrieve(result.status, 'error');
     return finish();
   }
   const { blocks, tables } = selectBlocks(lists.map((l) => l.hits), st);
@@ -342,7 +414,7 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
   const endEdition = begin('edition');
   const editionBase = editionFromDates({ contractDate: st.contractDate, cancelDate: st.cancelDate, eventDate: st.eventDate });
   result.editionNotice = finalizeNotice(editionBase, null);
-  endEdition(editionBase.contractBeforeRevision == null ? '계약일 미상: 현행판 기준' : editionBase.straddle ? '계약일이 개정 전, 해지·예정일이 개정 뒤(걸침)' : editionBase.contractBeforeRevision ? '계약일이 개정 전' : '계약일이 개정 뒤: 현행판만');
+  endEdition(editionBase.contractBeforeRevision == null ? '계약일 미상: 현행판 기준' : editionBase.datesUnknown ? '계약일이 개정 전, 해지·예정일 미상: 날짜 확인 필요' : editionBase.straddle ? '계약일이 개정 전, 해지·예정일이 개정 뒤(걸침)' : editionBase.contractBeforeRevision ? '계약일이 개정 전' : '계약일이 개정 뒤: 현행판만');
 
   // ---- 4. lawcheck (code, time-boxed) ∥ 5. judge (Qwen)
   const endLaw = begin('lawcheck');
@@ -369,9 +441,15 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
   } else {
     try {
       const spec = await speculative;
-      const lead = tables[0];
-      const sameLead = !!spec && !!lead && spec.sel.tables.some((t) => (t.current || t.previous) === (lead.current || lead.previous));
-      const specOut = sameLead ? await spec.promise : null;
+      const keyOf = (x) => x && (x.current || x.previous);
+      let specOut = spec && keyOf(tables[0]) && keyOf(spec.sel.tables[0]) === keyOf(tables[0]) ? await spec.promise : null;
+      if (spec && !specOut) spec.promise.catch(() => {});
+      if (specOut?.ok) {
+        // the early judge ran on the user's text alone (no structured facts were handed to it), so the only
+        // thing that can go stale is the table: it must have chosen a row in the final leading table.
+        const chosen = getFile(specOut.j.editions?.current?.file)?.relPath ?? getFile(specOut.j.editions?.previous?.file)?.relPath ?? null;
+        if (!canReuseSpeculative(spec.sel.tables, chosen, tables)) specOut = null;
+      }
       if (specOut?.ok) {
         judged = specOut.j;
         result.judgeMode = 'speculative';
@@ -451,8 +529,9 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
     const counterpart = curIsGosi ? counterpartOf(cur.row.relPath) : null;
     if (!counterpart) differ = false; // no previous-edition file: that table did not change
     else {
-      if (!prev) {
-        // the model gave no usable previous-edition row: look for the identical row text in the previous file
+      if (!prev || !prev.hasRow) {
+        // no usable previous-edition row (or the model said noRow, which is not believed unchecked):
+        // look for the identical row text in the previous file
         const want = squash(mainColumns(cur.row.text));
         const pf = getFile(counterpart);
         const idx = pf.lines.findIndex((l, i) => i >= 2 && squash(mainColumns(l)) === want);
@@ -460,7 +539,7 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
           const row = { relPath: pf.relPath, line: idx + 1, text: pf.lines[idx] };
           prev = { edition: 'previous', hasRow: true, file: pf, row, brackets: [], calc: cur.calc, settlement: computeCalc(cur.calc, row, { ...ctx, v: makeVerifier({ getLine, locateQuote, findQuote, numbersInLine }) }), pickedBy: 'code-text' };
         } else {
-          prev = { edition: 'previous', hasRow: false, why: '직전판 파일에서 같은 문구의 줄을 찾지 못함', row: null, brackets: [], settlement: null, calc: null, file: pf };
+          prev = { edition: 'previous', hasRow: false, why: prev?.why || '직전판 파일에서 같은 문구의 줄을 찾지 못함', row: null, brackets: [], settlement: null, calc: null, file: pf };
         }
       }
       differ = rowsDiffer({ hasRow: true, rowText: cur.row.text, outcome: outcomeOf(cur) }, { hasRow: prev.hasRow, rowText: prev.row?.text, outcome: outcomeOf(prev) });
@@ -468,6 +547,9 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
   }
   result.editionNotice = finalizeNotice(editionBase, differ);
   const needsCheck = result.editionNotice.needsCheck && status === '적용 가능';
+  // contract before the revision, cancel/event date not in the text, and the two editions' rules differ:
+  // no edition is assumed. Both editions are shown and the dates are asked for.
+  const datesOpen = !!editionBase.datesUnknown && differ === true && status === '적용 가능';
   if (!needsCheck && result.editionNotice.needsCheck) result.editionNotice = { ...result.editionNotice }; // notice still shown with the cited rows
 
   const edEntry = (side, fallbackFile) => {
@@ -487,9 +569,16 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
       result.editionSettlements = [edEntry(cur), edEntry({ ...prev, edition: 'previous' }, getFile(counterpartOf(cur.row.relPath)))];
       if (prev?.hasRow) addRow(prev.row.relPath, prev.row.line, { verdict: '조건부', reason: '직전판(개정 전)의 해당 행. 어느 판을 적용할지 확인 필요', role: 'basis', force: true });
       statusReason = `계약일(${st.contractDate})이 ${REVISION_DATE} 개정 전이고 해지·예정일이 그 뒤이며, 두 판의 해당 행이 다릅니다. 고시에 경과 규정이 보이지 않아 어느 판을 적용할지 단정하지 않고 두 판의 행과 금액을 나란히 보여 드립니다.`;
+    } else if (datesOpen) {
+      result.settlement = null;
+      result.editionSettlements = [edEntry(cur), edEntry({ ...prev, edition: 'previous' }, getFile(counterpartOf(cur.row.relPath)))];
+      if (prev?.hasRow) addRow(prev.row.relPath, prev.row.line, { verdict: '조건부', reason: '직전판(개정 전)의 해당 행. 해지·예정일에 따라 적용 판이 달라짐', role: 'basis', force: true });
+      statusReason = `계약일(${st.contractDate})이 ${REVISION_DATE} 개정 전인데 해지·취소 통보일과 예정일이 상황문에 없습니다. 두 판의 해당 행이 달라 한 금액을 내지 않고, 날짜 확인을 요청합니다.`;
     } else {
       result.settlement = cur.settlement;
     }
+    result.basis = cur?.row ? { relPath: cur.row.relPath, line: cur.row.line, type: cur.file.edition === 'law' ? 'law' : 'gosi' } : null;
+    if (result.settlement) result.settlement.basisType = result.basis?.type ?? 'gosi';
   } else if (status === '정보·근거 부족' && judged) {
     for (const sc of judged.scenarios) {
       let settlement = null;
@@ -505,7 +594,12 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
   }
 
   // rows: after the revision (or identical rows) only the current edition is cited
-  let rows = verifiedRows.filter((r) => r.edition !== 'previous' || needsCheck);
+  // values the amount is waiting for
+  const confirm = new Set(result.toConfirm);
+  for (const sx of [result.settlement, ...result.editionSettlements.map((e) => e.settlement), status === '적용 가능' ? cur?.settlement : null]) for (const m of sx?.missingInputs || []) confirm.add(`${m}을(를) 알려 주세요`);
+  if (result.editionNotice.confirmDates && status !== '적용 대상 아님') confirm.add(result.editionNotice.confirmDates);
+  result.toConfirm = [...confirm];
+  let rows = verifiedRows.filter((r) => r.edition !== 'previous' || needsCheck || datesOpen);
   if (status === '적용 대상 아님') rows = [];
   result.rows = rows.map(({ ...r }) => r);
   result.status = status;
@@ -550,15 +644,18 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
   // ---- 8. message (Qwen; verified inputs only)
   const endMessage = begin('message');
   const sFinal = result.settlement;
-  const vendorNotWorse = !needsCheck && sFinal && !sFinal.withheld && sFinal.difference != null && sFinal.difference <= 0;
+  const vendorNotWorse = !needsCheck && !datesOpen && sFinal && !sFinal.withheld && sFinal.difference != null && sFinal.difference <= 0;
   if (vendorNotWorse) {
     // nothing to ask the vendor for: its figure is not less favourable to the consumer than the standard
     result.messageNote = sFinal.amountLabel === '기준 위약금' ? `업체 청구액이 기준 위약금(공정위 고시 기준)보다 많지 않아 보낼 메시지를 만들지 않았습니다.` : `업체 제시액이 기준 환급액(공정위 고시 기준)보다 적지 않아 보낼 메시지를 만들지 않았습니다.`;
     endMessage('생략(업체 제시가 기준보다 불리하지 않음)');
   } else if (status === '적용 가능' && result.rows.length) {
     try {
-      result.message = await writeMessage(result);
-      endMessage('검증 통과분만으로 작성');
+      const m = await writeMessageChecked(result);
+      result.message = m.message;
+      result.messageMode = m.mode; // 'model' | 'model-retry' | 'template'
+      result.messageProblems = m.problems;
+      endMessage(m.mode === 'template' ? `모델 문안이 코드 검사에 걸려 고정 문안으로 대체(${m.problems.slice(0, 2).join('; ')})` : m.mode === 'model-retry' ? '코드 검사 후 다시 작성해 통과' : '검증 통과분만으로 작성, 코드 검사 통과');
     } catch (e) {
       result.message = fallbackMessage(result);
       endMessage('모델 연결 실패: 고정 문안으로 대체', 'error');

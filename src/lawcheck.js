@@ -22,8 +22,12 @@ export function evaluateLawItems(structured, situation) {
     const files = ['law/law-전자상거래법.txt'];
     const anchors = [{ relPath: 'law/law-전자상거래법.txt', quote: '제17조(청약철회등) ①' }, { relPath: 'law/law-전자상거래법.txt', quote: '제17조(청약철회등) ②' }];
     const query = '전자상거래 통신판매 청약철회 7일 이내 용역 디지털콘텐츠 제공 개시';
-    if (s.paymentMethod === '현장') out.push({ item, result: NA, reason: '현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음', toConfirm: null });
-    else if (s.paymentMethod === '미상') out.push({ item, result: UNK, reason: '결제 방식(온라인 여부)이 상황문에 없음', toConfirm: '온라인(비대면)으로 계약·결제했는지, 계약일부터 며칠 지났는지', files, anchors, query });
+    // channel (online / on site) is read apart from the payment method: 할부 says nothing about the channel
+    const saysOnline = has(situation || '', /(온라인|인터넷|비대면|통신판매|홈페이지|웹사이트|사이트에서|쇼핑몰|앱에서|앱으로|어플|모바일로|전화로\s*(계약|결제|주문|가입))/);
+    const saysOnSite = has(situation || '', /(매장|현장|창구|방문해서|직접 가서|지점에서|대면)/);
+    const channel = s.paymentMethod === '온라인' ? '온라인' : s.paymentMethod === '현장' ? '현장' : saysOnline && !saysOnSite ? '온라인' : saysOnSite && !saysOnline ? '현장' : '미상';
+    if (channel === '현장') out.push({ item, result: NA, reason: '현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음', toConfirm: null });
+    else if (channel === '미상') out.push({ item, result: UNK, reason: '결제 방식(온라인 여부)이 상황문에 없음', toConfirm: '온라인(비대면)으로 계약·결제했는지, 계약일부터 며칠 지났는지', files, anchors, query });
     else if (sinceContract == null) out.push({ item, result: UNK, reason: '온라인 결제이나 계약일 또는 통보일이 없어 경과 일수를 셀 수 없음', toConfirm: '계약(또는 계약서 수령·공급 개시)일부터 7일 이내인지, 제공이 시작됐는지', files, anchors, query });
     else if (sinceContract <= 7)
       out.push({

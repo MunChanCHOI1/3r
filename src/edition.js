@@ -72,10 +72,10 @@ export function deriveDays({ startDate, endDate, cancelDate, eventDate, stated =
 
 /**
  * Dates only. straddle = contract before the revision and cancel/event on or after it.
- * When the contract is before the revision and no cancel/event date is given, the request is being
- * made now (after the revision), so `today` decides.
+ * When the contract is before the revision and no cancel/event date is given, nothing is assumed:
+ * straddle stays false, datesUnknown is true and the notice asks for the dates (today is never substituted).
  */
-export function editionFromDates({ contractDate, cancelDate, eventDate, today = new Date().toISOString().slice(0, 10) }) {
+export function editionFromDates({ contractDate, cancelDate, eventDate }) {
   const c = parseDate(contractDate);
   const rev = parseDate(REVISION_DATE);
   if (c == null) return { revisionDate: REVISION_DATE, contractBeforeRevision: null, straddle: false };
@@ -83,9 +83,10 @@ export function editionFromDates({ contractDate, cancelDate, eventDate, today = 
   let straddle = false;
   if (before) {
     const later = [cancelDate, eventDate].map(parseDate).filter((t) => t != null);
-    straddle = later.length ? later.some((t) => t >= rev) : parseDate(today) >= rev;
+    if (!later.length) return { revisionDate: REVISION_DATE, contractBeforeRevision: true, straddle: false, datesUnknown: true };
+    straddle = later.some((t) => t >= rev);
   }
-  return { revisionDate: REVISION_DATE, contractBeforeRevision: before, straddle };
+  return { revisionDate: REVISION_DATE, contractBeforeRevision: before, straddle, datesUnknown: false };
 }
 
 /** rowsDiffer: true | false | null (unknown). needsCheck only when straddle AND rows differ. */
@@ -98,6 +99,9 @@ export function finalizeNotice(base, rowsDiffer) {
     rowsDiffer: rowsDiffer ?? null,
     needsCheck,
     label: needsCheck ? NEEDS_CHECK_LABEL : null,
+    // contract before the revision but no cancel/event date in the text: the dates decide the edition
+    datesUnknown: !!base.datesUnknown,
+    confirmDates: base.datesUnknown ? '계약일이 개정(' + REVISION_DATE + ') 전입니다. 해지·취소 통보일 또는 예정일을 확인해 주세요. 그 날짜에 따라 적용 판이 달라질 수 있습니다.' : null,
   };
 }
 
@@ -123,13 +127,16 @@ export function rowsDiffer(current, previous, { previousFileExists = true } = {}
   const hasP = !!previous?.hasRow;
   if (!hasC && !hasP) return null;
   if (hasC !== hasP) return true;
+  // the applicable rule is compared (row text, then calculation type / ratio), never a computed amount
+  if (squash(mainColumns(current.rowText)) === squash(mainColumns(previous.rowText))) return false;
   const a = current.outcome;
   const b = previous.outcome;
   if (a && b) {
-    if (a.amount != null && b.amount != null) return a.amount !== b.amount || (a.amountAlt ?? null) !== (b.amountAlt ?? null) || (a.label ?? null) !== (b.label ?? null);
     if (a.type !== b.type) return true;
     if ((a.ratio ?? null) !== (b.ratio ?? null) || (a.mode ?? null) !== (b.mode ?? null)) return true;
-    return false;
+    // same ratio rule in both editions: the wording changed, the rule did not.
+    // Without a ratio (전액 환급, 환급 없음, 공제 항목) nothing shows the rules are equal: differing text decides.
+    return a.ratio == null || (a.extras ?? 0) !== (b.extras ?? 0);
   }
   if (!!a !== !!b) return true;
   return squash(mainColumns(current.rowText)) !== squash(mainColumns(previous.rowText));
