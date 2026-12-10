@@ -62,9 +62,63 @@ const percents = (s) => new Set([...String(s).normalize('NFKC').matchAll(/(\d+(?
  * Pure: what is wrong with a model-written message. Every KRW amount, percent and date in it must be one
  * that appears in the verified material (`facts`); no forbidden phrase; no Hanja or other non-Korean script.
  */
-export function messageProblems(text, facts) {
+/** Pure: verified amount per role, from the CaseResult. */
+export function messageRoles(result) {
+  const roles = { base: new Set(), offer: new Set(), diff: new Set() };
+  const add = (s) => {
+    if (!s || s.withheld) return;
+    if (s.amount != null) roles.base.add(s.amount);
+    if (s.vendorOffer != null) roles.offer.add(s.vendorOffer);
+    if (s.difference != null) roles.diff.add(Math.abs(s.difference));
+  };
+  if (result?.editionNotice?.needsCheck) for (const e of result.editionSettlements || []) add(e.settlement);
+  else add(result?.settlement);
+  return roles;
+}
+
+const ROLE_RES = [
+  ['base', /기준\s*(?:환급액|위약금)|반환\s*기준|환급\s*기준액/g],
+  ['offer', /업체\s*(?:제시액|청구액)|제시\s*(?:하신|한)?\s*금액|제시액|청구액/g],
+  ['diff', /차이/g],
+];
+const ANY_ROLE = /기준\s*(?:환급액|위약금)|반환\s*기준|환급\s*기준액|업체\s*(?:제시액|청구액)|제시\s*(?:하신|한)?\s*금액|제시액|청구액|차이/;
+const MONEY = /((?:\d[\d,]*(?:\.\d+)?\s*(?:억|만|천|백)\s*)*\d[\d,]*(?:\.\d+)?\s*(?:억|만|천|백)?)\s*원/;
+
+/**
+ * Pure: amount expressions code cannot normalise (Korean numerals, KRW/₩, bare 4+ digit numbers absent from the
+ * facts) and role words attached to a number other than the verified one for that role.
+ */
+export function amountRoleProblems(body, facts, roles) {
+  const problems = [];
+  const s = String(body ?? '').normalize('NFKC');
+  const kn = s.match(/(?<![\d,.])[일이삼사오육칠팔구십백천만억]*[십백천만억]\s*원/);
+  if (kn) problems.push(`정규화할 수 없는 금액 표현 "${kn[0]}"`);
+  if (/KRW|₩|\bwon\b/i.test(s)) problems.push('원화 기호·영문 금액 표현');
+  const factTokens = new Set((String(facts ?? '').normalize('NFKC').match(/\d[\d,]*/g) || []).map((t) => t.replace(/,/g, '')));
+  for (const t of s.match(/\d[\d,]*/g) || []) {
+    const n = t.replace(/,/g, '');
+    if (n.length >= 4 && !factTokens.has(n)) problems.push(`검증되지 않은 숫자 ${t}`);
+  }
+  if (roles) {
+    for (const [role, re] of ROLE_RES) {
+      for (const m of s.matchAll(new RegExp(re.source, 'g'))) {
+        let tail = s.slice(m.index + m[0].length, m.index + m[0].length + 30);
+        const next = tail.search(ANY_ROLE);
+        if (next >= 0) tail = tail.slice(0, next);
+        const a = tail.match(MONEY);
+        if (!a) continue;
+        const v = [...userUnits(a[0]).amounts][0];
+        if (v != null && !roles[role].has(v)) problems.push(`"${m[0]}"에 붙은 금액 ${won(v)}원이 검증된 값이 아님`);
+      }
+    }
+  }
+  return problems;
+}
+
+export function messageProblems(text, facts, roles = null) {
   const problems = [];
   const body = String(text || '').replace(/※\s*권고 기준 적용 결과이며 법률 자문이 아님\.?\s*$/u, '');
+  problems.push(...amountRoleProblems(body, facts, roles));
   const ok = userUnits(facts);
   const got = userUnits(body);
   for (const a of got.amounts) if (!ok.amounts.has(a)) problems.push(`검증되지 않은 금액 ${won(a)}원`);
@@ -130,7 +184,7 @@ export async function writeMessageChecked(result, { chat = chatText } = {}) {
       break;
     }
     // checked before any line is dropped: a forbidden phrase is a failure, not something to trim
-    problems = messageProblems(text, facts);
+    problems = messageProblems(text, facts, messageRoles(result));
     if (!problems.length) return { message: sanitizeMessage(text), mode: attempt ? 'model-retry' : 'model', problems: [] };
   }
   return { message: fallbackMessage(result), mode: 'template', problems };

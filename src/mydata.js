@@ -98,11 +98,24 @@ export function listMyFiles() {
   return out.sort((a, b) => a.relPath.localeCompare(b.relPath));
 }
 
+/** Folder boundary: realpath of both, then a path-segment comparison (a sibling 'my-files-backup' fails). */
+export function insideMyData(full, root = MY_DATA_DIR) {
+  let real, base;
+  try {
+    real = fs.realpathSync.native(full);
+    base = fs.realpathSync.native(root);
+  } catch {
+    return false;
+  }
+  const rel = path.relative(base, real);
+  return rel !== '' && !path.isAbsolute(rel) && rel.split(/[\\/]/)[0] !== '..';
+}
+
 /** -> { relPath, name, kind, lines } | null. 1-based line numbers = index + 1. */
 export function readMyFile(relPath) {
   const rel = fwd(String(relPath ?? '')).replace(/^\/+/, '').normalize('NFC');
   const full = path.resolve(MY_DATA_DIR, rel);
-  if (!full.startsWith(MY_DATA_DIR) || !fs.existsSync(full)) return null;
+  if (!insideMyData(full)) return null;
   const ext = path.extname(full).toLowerCase();
   let raw = null;
   if (TEXT_EXT.has(ext)) raw = fs.readFileSync(full, 'utf8');
@@ -305,6 +318,10 @@ function createMyAgent() {
     providerApiKeys: { [config.model.provider]: apiKey },
     jev: { ...base.jev, sllm: { model: modelFromRef(jevRef), apiKey: process.env[jevRef.apiKeyEnv || keyEnv] || apiKey } },
     permissionMode: 'readonly',
+    // no SDK session transcripts or ranking logs of personal text; only agent-memory.json (search memory:
+    // cited passages and evidence refs) stays, inside runs/my-workspace/
+    persistPiSessions: false,
+    rankingLog: false,
     webSearch: false,
     everything: false,
   });
@@ -334,21 +351,31 @@ export function locateInMyFile(relPath, quote) {
   return null;
 }
 
+/** Normalized lines that appear in two or more files of MY_DATA_DIR. */
+export function sharedLines() {
+  const seen = new Map();
+  for (const f of listMyFiles()) {
+    const doc = readMyFile(f.relPath);
+    for (const t of new Set((doc?.lines || []).map(normalizeText).filter((x) => x.length >= 4))) seen.set(t, (seen.get(t) || 0) + 1);
+  }
+  return new Set([...seen].filter(([, n]) => n > 1).map(([t]) => t));
+}
+export const isCommonLine = (text, shared = new Set()) => /^\s*\[\s*예시\s*자료/.test(String(text ?? '')) || shared.has(normalizeText(text));
+
 /** Source-check agent citations against MY_DATA_DIR. -> { files: [{ relPath, lines, quotes }], failedCount } */
 export function checkMyCitations(citations) {
   const byFile = new Map();
   let failedCount = 0;
-  const all = listMyFiles().map((f) => f.relPath);
+  const shared = sharedLines();
   for (const c of citations) {
+    // the cited file must exist in MY_DATA_DIR: no search in other files
     const named = c.file ? toMyRelPath(c.file) : null;
-    const cands = named ? [named] : all;
     let found = null;
-    for (const rel of cands) {
-      const line = locateInMyFile(rel, c.quote);
-      if (line) {
-        found = { rel, line };
-        break;
-      }
+    if (named) {
+      const line = locateInMyFile(named, c.quote);
+      const f = line ? readMyFile(named) : null;
+      // a header line common to several files ("[예시 자료: …]") never counts as a passing quote
+      if (line && f && !isCommonLine(f.lines[line - 1], shared)) found = { rel: named, line };
     }
     if (!found) {
       failedCount++;

@@ -6,7 +6,8 @@ import { retrieve, buildBlocks, initRetriever } from './retrieve.js';
 import { structureCase, fallbackStructured } from './structure.js';
 import { judgeCase } from './judge.js';
 import { makeVerifier, isUserNumber } from './verify.js';
-import { settleProrata, settleRatio, settleFull, settleZero, withhold, parseRatio, ratiosInText, conditionOf, parseDayCondition, deriveBrackets, bracketsContaining } from './settle.js';
+import { userUnits } from './structure.js';
+import { settleProrata, settleRatio, settleFull, settleZero, withhold, parseRatio, ratioInText, ratiosInText, conditionOf, parseDayCondition, deriveBrackets, bracketsContaining } from './settle.js';
 import { REVISION_DATE, editionFromDates, finalizeNotice, rowsDiffer, buildSideBySide, mainColumns } from './edition.js';
 import { runLawChecks } from './lawcheck.js';
 import { writeMessageChecked, fallbackMessage, DISCLAIMER } from './message.js';
@@ -97,6 +98,40 @@ function frameFor(judgeFrame, calc) {
 }
 
 /** calc spec from the judge + verified row -> Settlement. All numbers get a source or the amount is withheld. */
+/**
+ * Pure: may this ratio be used for the row's calculation? From the 해결기준 cell (4th, " | "-separated), or from
+ * another cell of the same line when that sentence defines a quantity the 해결기준 cell uses ("위약금은 이용료의 1/10").
+ * Statute lines (fewer than 4 cells): the whole line. -> 'solution' | 'definition' | 'line' | null
+ */
+export function ratioAllowedInLine(value, lineText) {
+  const r = parseRatio(value);
+  if (!r) return null;
+  const cols = String(lineText ?? '').split(' | ');
+  if (cols.length < 4) return ratioInText(r, lineText) ? 'line' : null;
+  const solution = cols[3];
+  if (ratioInText(r, solution)) return 'solution';
+  for (const [i, cell] of cols.entries()) {
+    if (i === 3) continue;
+    for (const sent of cell.split(/\s\*\s|\*|[.。]\s|ㆍ/)) {
+      if (!ratioInText(r, sent)) continue;
+      const m = sent.match(/(위약금|공제액|배상액|반환금액)\s*(?:은|는|이란|이라\s*함은)/);
+      if (m && solution.includes(m[1])) return 'definition';
+    }
+  }
+  return null;
+}
+
+/** Pure: the 이용 비례 formula written in the 해결기준 cell -> { unit, sign } | null (sign from the text, not the model). */
+export function prorataShape(lineText) {
+  const cols = String(lineText ?? '').split(' | ');
+  const cell = (cols.length >= 4 ? cols[3] : String(lineText ?? '')).normalize('NFKC');
+  const m = cell.match(/이용료\s*[-–−]\s*\(\s*이용료\s*[×x*]\s*이미\s*(경과한\s*기간|이용한\s*횟수)/);
+  if (!m) return null;
+  const after = cell.slice(m.index + m[0].length);
+  const s = after.match(/\]\s*([+\-–−])\s*위약금/);
+  return { unit: /횟수/.test(m[1]) ? '회' : '일', sign: s ? (s[1] === '+' ? '+' : '-') : '0' };
+}
+
 export function computeCalc(calc, row, ctx) {
   const { st, v, situation, judgeFrame } = ctx;
   const frame = frameFor(judgeFrame, calc);
@@ -123,7 +158,12 @@ export function computeCalc(calc, row, ctx) {
   // line names the quantity (위약금/공제/환급/배상/반환).
   const ratioSource = (value, hintLine, what) => {
     const own = v.ratio(value, row.relPath, row.line, { count: false });
-    if (own) return own;
+    if (own && ratioAllowedInLine(value, lineText)) return own;
+    if (own) {
+      v.discarded.numbers += 1;
+      v.note(`${what} 버림: ${value} 은(는) ${row.relPath}:${row.line} 의 해결기준 칸에도, 그 칸이 쓰는 항목의 정의 문장에도 없음(다른 유형의 비고)`);
+      return null;
+    }
     if (Number.isInteger(hintLine) && hintLine !== row.line) {
       const other = getLine(row.relPath, hintLine);
       if (other != null && !ratiosInText(mainColumns(lineText)).length && !isDayRow(lineText) && !isDayRow(other) && /위약금|공제|환급|배상|반환/.test(other)) {
@@ -136,6 +176,13 @@ export function computeCalc(calc, row, ctx) {
     return null;
   };
   if (!calc || calc.type === 'none') return withhold(frame, calc?.why ? `금액을 정하는 줄이 아님: ${calc.why}` : '이 줄은 금액을 정하지 않음(원문 인용만 표시)', st.vendorOffer);
+  // C: when the 해결기준 cell writes the 이용 비례 formula, its shape (type, unit, sign) is read from the text;
+  // the model's type and penaltySign are ignored
+  const shape = prorataShape(lineText);
+  if (shape) {
+    if (calc.type !== 'prorata' || calc.penaltySign !== shape.sign || (calc.unit && calc.unit !== shape.unit)) v.note(`계산 형태는 원문 식으로 고정: 모델 ${calc.type}/${calc.penaltySign ?? '-'} 무시`);
+    calc = { ...calc, type: 'prorata', unit: shape.unit, penaltySign: shape.sign };
+  }
 
   if (calc.type === 'prorata') {
     const byCount = calc.unit === '회';
@@ -188,13 +235,15 @@ export function computeCalc(calc, row, ctx) {
 
   if (calc.type === 'full') {
     // D: 전액 환급 must be what the line says; a line that sets a penalty/deduction ratio is not a full refund
-    if (!/전액|전부|환급|반환|환불|돌려/.test(solution)) return withhold(frame, '인용한 줄에 전액 환급·반환 문구가 없어 금액을 내지 않음', st.vendorOffer);
-    if (cols.length >= 4 && !/전액|전부/.test(solution) && /위약금|공제|배상/.test(solution) && ratiosInText(solution).length) return withhold(frame, '인용한 줄에 위약금·공제·배상 비율이 적혀 있어 전액 환급으로 계산하지 않음', st.vendorOffer);
+    // full only when the 해결기준 cell says 전액 and states no ratio and no 위약금
+    if (!/전액/.test(solution)) return withhold(frame, '인용한 줄의 해결기준에 전액 환급 문구가 없어 금액을 내지 않음', st.vendorOffer);
+    if (/위약금/.test(solution) || ratiosInText(solution).length) return withhold(frame, '인용한 줄의 해결기준에 위약금이나 비율이 적혀 있어 전액 환급으로 계산하지 않음', st.vendorOffer);
     const base = moneyOf(calc.base);
     if (!base) return need([BASE_LABEL[calc.base] || calc.baseName], st.vendorOffer);
     const deductions = [];
     for (const d of calc.deductions || []) {
-      if (!isUserNumber(d.value, situation)) {
+      // a fixed deduction must be written with the unit 원 ("15일" is not 15원)
+      if (!Number.isInteger(d.value) || !userUnits(situation).amounts.has(d.value)) {
         v.discarded.numbers += 1;
         v.note(`공제액 버림: ${d.name} ${d.value ?? '?'} 이(가) 상황문에 없음`);
         return withhold(frame, `공제액 ${d.name}의 금액이 상황문에 없어 금액을 내지 않음`, st.vendorOffer);
@@ -283,6 +332,20 @@ export function resolveEdition(edKey, je, ctx) {
   }
   const settlement = computeCalc(calc, row, ctx);
   return { edition: edKey, hasRow: true, file: f, row, brackets, settlement, calc, pickedBy: 'code' };
+}
+
+/**
+ * A scenario's amount goes through the same code row selection as the main path: on a day-bracket row the row is
+ * picked in code from daysUntilEvent (resolveEdition); when that cannot be done the cited row is shown with no amount.
+ */
+export function scenarioSettlement(sc, q, ctx) {
+  const c = conditionOf(q.text);
+  if (!(c && parseDayCondition(c.cond))) return computeCalc(sc.calc, { relPath: q.relPath, line: q.line, text: q.text }, ctx);
+  const r = resolveEdition(getFile(q.relPath)?.edition === 'previous' ? 'previous' : 'current', { file: q.relPath, line: q.line, quote: sc.quote, calc: sc.calc, brackets: [] }, ctx);
+  if (r?.settlement && r.row?.line === q.line) return r.settlement;
+  const frame = frameFor(ctx.judgeFrame, sc.calc);
+  const why = r?.row && r.row.line !== q.line ? `남은 일수로 코드가 고른 줄(${r.row.line}번째)이 시나리오가 든 줄(${q.line}번째)과 달라 금액을 내지 않음` : r?.settlement?.withheldReason || '시나리오의 구간을 코드로 확인하지 못해 금액을 내지 않음';
+  return withhold(frame, why, ctx.st.vendorOffer);
 }
 
 /** J: the early judge is reused only when it read, and actually chose, the table that leads the final selection. */
@@ -632,7 +695,7 @@ export async function runCase(situationText, { onStep, onPartial, useMyData = fa
         const q = v.quote({ relPath: sc.file, line: sc.line, quote: sc.quote }, { what: '시나리오 인용' });
         if (q.ok && getFile(q.relPath)?.edition !== 'previous') {
           addRow(q.relPath, q.line, { verdict: '조건부', reason: `${sc.label}: ${sc.condition}`, role: getFile(q.relPath)?.edition === 'law' ? 'law' : 'basis' });
-          settlement = computeCalc(sc.calc, { relPath: q.relPath, line: q.line, text: q.text }, ctx);
+          settlement = scenarioSettlement(sc, q, ctx);
         }
       }
       result.scenarios.push({ label: sc.label, condition: sc.condition, settlement });

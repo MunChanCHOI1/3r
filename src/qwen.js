@@ -118,7 +118,9 @@ export async function chatJSON({ purpose, system, user, temperature = 0, maxToke
     try {
       return parseJSONLoose(out.content);
     } catch (e) {
-      lastError = new QwenError(`JSON parse failed (${purpose || 'chatJSON'}): ${e.message}`);
+      // kind and position only: the engine's message can quote the response text (personal documents)
+      const pos = String(e?.message ?? '').match(/position\s+(\d+)/i)?.[1];
+      lastError = new QwenError(`JSON parse failed (${purpose || 'chatJSON'}): ${e?.name || 'Error'}${pos ? ` at position ${pos}` : ''}`);
       logCall({ kind: 'qwen', model: QWEN_MODEL, purpose, ms: 0, ok: false, error: lastError, meta: { parseFailure: true, try: i + 1 } });
     }
   }

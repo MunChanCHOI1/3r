@@ -81,7 +81,53 @@ export const FIELDS = {
   vendorClaim: { kind: 'text', label: '업체가 든 사유' },
 };
 const UNIT_OF = { money: '원', days: '일', count: '회', date: 'date' };
+export const INDUSTRY_VALUES = ['헬스장', '피트니스', '체육시설', '예식장', '웨딩홀', '예식', '학원', '여행', '항공', '숙박', '통신', '결혼준비'];
 const PAY_WORDS = { 현장: /현장|매장|방문|단말기|창구|카운터|프런트|데스크/, 온라인: /온라인|인터넷|앱|홈페이지|웹|모바일|비대면/, 할부: /할부|\d+\s*개월/ };
+
+// The role of a money field is read from the line itself: a role word right before the amount
+// (only non-digit filler between), the currency unit attached to that number.
+const ROLE_TOTAL = '총\\s*비용|총\\s*액|총\\s*금액|합계|결제\\s*금액|이용료|회원권(?:\\s*금액|\\s*가격)?|승인\\s*금액|수강료|운임\\s*합계';
+export const MONEY_ROLE = {
+  totalCost: new RegExp(ROLE_TOTAL, 'g'),
+  amountPaid: new RegExp(`${ROLE_TOTAL}|이체\\s*금액|납부|결제|승인`, 'g'),
+  deposit: /계약금|예약금/g,
+  vendorOffer: /환불|환급|돌려/g,
+  vendorPenaltyClaim: /위약금/g,
+};
+const UNDETERMINED = /^\s*(?:은|는|이|가|:|：)?\s*(?:미정|미확정|추후|확정\s*전|정해지지)/;
+const AMOUNT_HEAD = /^[^\d\n]{0,8}?((?:₩|KRW\s*)\d[\d,]*|(?:\d[\d,]*(?:\.\d+)?\s*(?:억|만|천|백)\s*)*\d[\d,]*(?:\.\d+)?\s*(?:억|만|천|백)?\s*원)/;
+const amountOf = (s) => {
+  const t = String(s).normalize('NFKC');
+  if (/^(?:₩|KRW)/.test(t)) return toInt(t.replace(/^(?:₩|KRW)\s*/, ''));
+  const a = [...userUnits(t).amounts];
+  return a.length ? Math.max(...a) : null;
+};
+
+/** Amounts in the line that carry this field's role word right before (or, for 위약금, right after) them. */
+export function roleAmounts(field, lineText) {
+  const text = String(lineText ?? '').normalize('NFKC');
+  const re = MONEY_ROLE[field];
+  const out = new Set();
+  if (!re) return out;
+  if (field === 'totalCost' && /총\s*(?:비용|액|금액)\s*(?:은|는|이|가|:|：)?\s*(?:미정|미확정|추후|확정\s*전|정해지지)/.test(text)) return out;
+  for (const m of text.matchAll(new RegExp(re.source, 'g'))) {
+    const tail = text.slice(m.index + m[0].length);
+    if (UNDETERMINED.test(tail)) continue;
+    const h = tail.match(AMOUNT_HEAD);
+    if (h) {
+      const v = amountOf(h[1]);
+      if (v != null) out.add(v);
+    }
+  }
+  if (field === 'vendorPenaltyClaim') {
+    const AMT = /((?:\d[\d,]*(?:\.\d+)?\s*(?:억|만|천|백)\s*)*\d[\d,]*(?:\.\d+)?\s*(?:억|만|천|백)?\s*원)\s*(?:을|를|은|는|이|가)?\s*위약금/g;
+    for (const m of text.matchAll(AMT)) {
+      const v = amountOf(m[1]);
+      if (v != null) out.add(v);
+    }
+  }
+  return out;
+}
 
 /** Does the value literally appear in this line with a compatible unit? -> normalized value | null */
 export function valueInLine(kind, value, lineText, field) {
@@ -89,13 +135,9 @@ export function valueInLine(kind, value, lineText, field) {
   if (kind === 'money') {
     const v = toInt(value);
     if (v == null || v < 0) return null;
-    const U = userUnits(text);
-    if (U.amounts.has(v)) return v;
-    // bare figure on a payment line ("승인금액 1,200,000", "₩1,200,000")
-    const toks = numbersInText(text);
-    if ((toks.includes(String(v)) || toks.includes(v.toLocaleString('en-US'))) && /원|₩|KRW|금액|대금|비용|합계|결제/.test(text) && v >= 1000) return v;
-    if (v === 0 && U.zeroOffer) return 0;
-    return null;
+    if (v === 0) return field === 'vendorOffer' && userUnits(text).zeroOffer ? 0 : null;
+    if (!MONEY_ROLE[field]) return userUnits(text).amounts.has(v) && /원/.test(text) ? v : null;
+    return roleAmounts(field, text).has(v) ? v : null;
   }
   if (kind === 'days') {
     const v = toInt(value);
@@ -116,8 +158,11 @@ export function valueInLine(kind, value, lineText, field) {
     return PAY_WORDS[v]?.test(text) ? v : null;
   }
   if (kind === 'text') {
+    // a fixed category word for 업종; otherwise the value must be written in the line itself
     const v = String(value ?? '').trim();
-    return v ? v.slice(0, 200) : null;
+    if (!v || v.length > 200) return null;
+    if (field === 'industry') return INDUSTRY_VALUES.includes(v) && normalizeText(text).includes(normalizeText(v)) ? v : null;
+    return normalizeText(text).includes(normalizeText(v)) ? v : null;
   }
   return null;
 }
@@ -134,7 +179,9 @@ export function verifyFact(evidence, f) {
   if (doc.allowed && !doc.allowed.has(line)) return { dropped: `${doc.name}:${line} 은(는) 탐색에서 확인된 줄이 아님` };
   const text = doc.lines[line - 1];
   // numbers and dates must be in the quote AND in the line: a value from another line does not pass
-  const inQuote = spec.kind === 'text' || valueInLine(spec.kind, f.value, f.quote, f.field) != null;
+  const inQuote =
+    spec.kind === 'text' ||
+    (spec.kind === 'money' ? toInt(f.value) === 0 || userUnits(f.quote).amounts.has(toInt(f.value)) || roleAmounts(f.field, f.quote).has(toInt(f.value)) : valueInLine(spec.kind, f.value, f.quote, f.field) != null);
   const value = inQuote ? valueInLine(spec.kind, f.value, text, f.field) : null;
   if (value == null) return { dropped: `${doc.name}:${line} 에 값 ${f.value} 이(가) 단위와 함께 적혀 있지 않음` };
   return {
@@ -162,6 +209,7 @@ export function verifyFacts(evidence, rawFacts) {
   const conflicts = [];
   const notes = [];
   let dropped = 0;
+  const all = [];
   for (const f of Array.isArray(rawFacts) ? rawFacts : []) {
     const v = verifyFact(evidence, f);
     if (v.dropped) {
@@ -169,13 +217,21 @@ export function verifyFacts(evidence, rawFacts) {
       notes.push(v.dropped);
       continue;
     }
+    all.push(v);
     const prev = kept.get(v.field);
     if (!prev) kept.set(v.field, v);
-    else if (!sameValue(prev.value, v.value) && FIELDS[v.field].kind !== 'text') {
-      const keep = pickPrefer(prev, v);
-      const other = keep === prev ? v : prev;
-      kept.set(v.field, keep);
-      conflicts.push({ field: v.field, label: FIELDS[v.field].label, type: '자료 간 다름', evidenceValue: keep.value, source: keep.source, otherValue: other.value, otherSource: other.source, note: '자료끼리 값이 다름: 확인 필요' });
+    else if (!sameValue(prev.value, v.value) && FIELDS[v.field].kind !== 'text') kept.set(v.field, pickPrefer(prev, v));
+  }
+  // conflicts against the FINAL chosen value, one entry per disagreeing document line
+  for (const [field, keep] of kept) {
+    if (FIELDS[field].kind === 'text') continue;
+    const seen = new Set();
+    for (const other of all) {
+      if (other.field !== field || sameValue(other.value, keep.value)) continue;
+      const key = `${other.source.doc}:${other.source.line}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      conflicts.push({ field, label: FIELDS[field].label, type: '자료 간 다름', evidenceValue: keep.value, source: keep.source, otherValue: other.value, otherSource: other.source, note: '자료끼리 값이 다름: 확인 필요' });
     }
   }
   return { facts: [...kept.values()], dropped, conflicts, notes };
@@ -308,11 +364,8 @@ export function mergeFacts(structured, facts) {
     sources[field] = evSrc(f);
   }
   const ind = byField.get('industry');
-  if (ind) {
-    const c = Array.isArray(st.industryCandidates) ? st.industryCandidates : [];
-    if (!c.includes(ind.value)) st.industryCandidates = [ind.value, ...c].slice(0, 3);
-    sources.industry = evSrc(ind);
-  }
+  // document text never enters retrieval queries: industryCandidates stay from the request's structuring
+  if (ind) sources.industry = evSrc(ind);
   if (byField.get('paymentChannel')) sources.paymentChannel = evSrc(byField.get('paymentChannel'));
   // a value from the situation text that no document gave
   for (const k of ['amountPaid', 'totalCost', 'deposit', 'vendorOffer', 'vendorPenaltyClaim', 'contractDate', 'startDate', 'endDate', 'cancelDate', 'eventDate', 'totalCount', 'usedCount', 'paymentMethod']) {
@@ -352,6 +405,12 @@ export function mergeFacts(structured, facts) {
   for (const k of ['contractDays', 'elapsedDays']) {
     const sv = structured?.daySources?.[k]?.type === 'user' ? structured[k] : null;
     if (sv != null && st[k] != null && sv !== st[k]) conflicts.push({ field: k, label: FIELDS[k].label, type: '입력과 자료 다름', situationValue: sv, evidenceValue: st[k], source: sources[k], note: CONFLICT_LABEL });
+    // the stated count kept as the value can still disagree with what the document dates give
+    else if (sv != null && st[k] === sv) {
+      const fromDates = deriveDays({ startDate: st.startDate, endDate: st.endDate, cancelDate: st.cancelDate, eventDate: st.eventDate, stated: {} })[k];
+      const datesFromDocs = (k === 'contractDays' ? ['startDate', 'endDate'] : ['startDate', 'cancelDate']).some((x) => sources[x]?.type === 'evidence');
+      if (fromDates != null && fromDates !== sv && datesFromDocs) conflicts.push({ field: k, label: FIELDS[k].label, type: '입력과 자료 다름', situationValue: sv, evidenceValue: fromDates, source: { type: 'derived', evidence: (k === 'contractDays' ? ['startDate', 'endDate'] : ['startDate', 'cancelDate']).map((x) => sources[x]).filter((x) => x?.type === 'evidence') }, note: CONFLICT_LABEL });
+    }
   }
 
   const LABELS = { amountPaid: '결제 금액', contractDate: '계약일', cancelDate: '해지·취소 통보일', vendorOffer: '업체 제시액', paymentMethod: '결제 방식' };
