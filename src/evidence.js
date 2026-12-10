@@ -3,7 +3,6 @@
 // and checked in code again (quote in that line, digits with their unit in that line).
 // Evidence text stays in memory. runs/calls.jsonl gets purposes, counts and file names only.
 import { chatJSON } from './qwen.js';
-import { logCall } from './calllog.js';
 import { normalizeText, numbersInText } from './corpus.js';
 import { userUnits } from './structure.js';
 import { deriveDays, isDate } from './edition.js';
@@ -189,6 +188,8 @@ export function verifyFacts(evidence, rawFacts) {
  * source-checked in code against MY_DATA_DIR (quote found in one line; the line comes from the string search).
  * -> { answer, found: [{ relPath, name, kind, line, text }], failedCount, ms, sessionId, how }
  */
+const KEY_LINE = /^\s*(계약일|계약\s*체결일|결제일|거래일시|이체일시|이용\s*기간|예식일|출발일|총비용|계약금|잔금|결제\s*금액|승인\s*금액|이체\s*금액|결제\s*방식|거래유형)\s*[:：]/;
+
 export async function exploreMyData({ request, onProgress, timeoutMs } = {}) {
   const r = await exploreWithAgent({ request, onProgress, timeoutMs });
   const found = [];
@@ -198,8 +199,12 @@ export async function exploreMyData({ request, onProgress, timeoutMs } = {}) {
     for (const n of f.lines) {
       const text = doc.lines[n - 1];
       if (text == null) continue;
-      found.push({ relPath: doc.relPath, name: doc.name, kind: doc.kind, line: n, text });
+      found.push({ relPath: doc.relPath, name: doc.name, kind: doc.kind, line: n, text, by: 'agent' });
     }
+    // in a file the agent found, the labelled key lines (계약일, 이용 기간, 결제 금액 …) are added by code
+    doc.lines.forEach((text, i) => {
+      if (KEY_LINE.test(text) && !found.some((x) => x.relPath === doc.relPath && x.line === i + 1)) found.push({ relPath: doc.relPath, name: doc.name, kind: doc.kind, line: i + 1, text, by: 'key-line' });
+    });
   }
   return { answer: r.answer, found, failedCount: r.failedCount, ms: r.ms, sessionId: r.sessionId ?? null, how: r.how || 'autorag-agent', sources: r.sources || [] };
 }
@@ -241,8 +246,7 @@ export async function factsFromFound({ request, found, structured = null }) {
   const t0 = performance.now();
   const block = evidence.docs
     .flatMap((d) => [...d.allowed].sort((a, b) => a - b).map((n) => `<line file="${d.relPath}" kind="${d.kind}" line="${n}">${d.lines[n - 1]}</line>`))
-    .join('
-');
+    .join('\n');
   const raw = await chatJSON({
     purpose: '내 자료에서 사실 추출',
     system: FACT_SYSTEM,
@@ -266,7 +270,6 @@ ${block}
   if (structured) out.conflicts.push(...situationConflicts(structured, out.facts));
   out.ms = Math.round(performance.now() - t0);
   out.evidence = evidence;
-  logCall({ kind: 'qwen-check', model: null, purpose: '내 자료 사실 원문 대조', ms: 0, ok: true, meta: { files: evidence.docs.map((d) => d.name), proposed: facts.length, kept: out.facts.length, dropped: out.dropped } });
   return out;
 }
 
@@ -297,7 +300,7 @@ export function mergeFacts(structured, facts) {
   const sources = {};
   const conflicts = situationConflicts(st, facts);
   const byField = new Map((facts || []).map((f) => [f.field, f]));
-  const evSrc = (f) => ({ type: 'evidence', doc: f.source.doc, docName: f.source.docName, kind: f.source.kind, line: f.source.line });
+  const evSrc = (f) => ({ type: 'evidence', doc: f.source.doc, relPath: f.source.relPath ?? f.source.doc, docName: f.source.docName, kind: f.source.kind, line: f.source.line });
 
   for (const [field, f] of byField) {
     if (field in STRUCT_KEY) continue;
@@ -334,6 +337,14 @@ export function mergeFacts(structured, facts) {
   st.daySources = { ...d.sources };
   if (cdF && st.contractDays === cdF.value) st.daySources.contractDays = evSrc(cdF);
   if (edF && st.elapsedDays === edF.value) st.daySources.elapsedDays = evSrc(edF);
+  // derived day counts name the document lines of the dates they were computed from
+  const dateRefs = { contractDays: ['startDate', 'endDate'], elapsedDays: ['startDate', 'cancelDate'], daysUntilEvent: ['cancelDate', 'eventDate'] };
+  for (const [k, ds] of Object.entries(dateRefs)) {
+    if (st.daySources[k]?.type === 'derived') {
+      const refs = ds.map((x) => sources[x]).filter((x) => x?.type === 'evidence');
+      if (refs.length) st.daySources[k] = { ...st.daySources[k], evidence: refs };
+    }
+  }
   for (const k of ['contractDays', 'elapsedDays', 'daysUntilEvent']) {
     if (st.daySources[k]) sources[k] = st.daySources[k].type === 'user' ? { type: 'user', label: NO_EVIDENCE_LABEL } : st.daySources[k];
   }

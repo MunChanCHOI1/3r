@@ -151,7 +151,7 @@ function bothRoundings(n, d) {
 }
 
 const isInt = (v) => Number.isInteger(v);
-const hasSource = (s) => !!s && (s.type === 'user' || s.type === 'derived' || (s.type === 'line' && s.relPath && isInt(s.line)));
+const hasSource = (s) => !!s && (s.type === 'user' || s.type === 'derived' || (s.type === 'line' && s.relPath && isInt(s.line)) || (s.type === 'evidence' && (s.relPath || s.docName) && isInt(s.line)));
 
 function withheld(frame, reason, inputs = [], vendorOffer = null) {
   return { frame, formulaText: null, inputs, amount: null, amountAlt: null, altNote: null, amountLabel: null, vendorOffer, difference: null, withheld: true, withheldReason: reason };

@@ -20,6 +20,7 @@ export const CHECKLIST = [
 ];
 
 const STEP_LABELS = {
+  mydata: '내 자료 탐색 (AutoRAG Agent) + 사실 대조 (Qwen + 코드)',
   structure: '상황 구조화 (Qwen)',
   retrieve: '원문 검색 (AutoRAG Lite)',
   edition: '판 가리기 (코드)',
@@ -100,6 +101,8 @@ export function computeCalc(calc, row, ctx) {
   const { st, v, situation, judgeFrame } = ctx;
   const frame = frameFor(judgeFrame, calc);
   const U = { type: 'user' };
+  // a value read from a verified line of the user's own documents carries that line as its source
+  const srcOf = (key) => (st.evidenceSources?.[key]?.type === 'evidence' ? st.evidenceSources[key] : U);
   // E: 총비용 / 납부액 / 계약금 are never substituted for one another
   const BASE_LABEL = { amountPaid: '낸 금액', totalCost: '계약 총액(총비용)', deposit: '계약금' };
   const moneyOf = (key) => (Object.hasOwn(BASE_LABEL, key) && st[key] != null ? { value: st[key], key } : null);
@@ -162,7 +165,7 @@ export function computeCalc(calc, row, ctx) {
       penaltyRatio: calc.penaltyRatio,
       penaltySign: sign,
       vendorOffer: st.vendorOffer,
-      sources: { base: U, used: byCount ? U : st.daySources.elapsedDays, total: byCount ? U : st.daySources.contractDays, penaltyRatio: penaltySource },
+      sources: { base: srcOf('amountPaid'), used: byCount ? srcOf('usedCount') : st.daySources.elapsedDays, total: byCount ? srcOf('totalCount') : st.daySources.contractDays, penaltyRatio: penaltySource },
     });
   }
 
@@ -176,11 +179,11 @@ export function computeCalc(calc, row, ctx) {
     // a penalty row when the consumer has already paid the whole base amount: 기준 환급액 = 낸 돈 − 위약금.
     // (when only a deposit was paid, e.g. a wedding hall, the penalty itself is shown as '기준 위약금')
     if (calc.mode === 'penalty' && st.amountPaid != null && st.amountPaid === base.value && (st.deposit == null || st.deposit === st.amountPaid)) {
-      const r = settleRatio({ frame, base: base.value, baseName: calc.baseName, ratio: calc.ratio, mode: 'deduct', vendorOffer: st.vendorOffer, sources: { base: U, ratio: src } });
+      const r = settleRatio({ frame, base: base.value, baseName: calc.baseName, ratio: calc.ratio, mode: 'deduct', vendorOffer: st.vendorOffer, sources: { base: srcOf(base.key), ratio: src } });
       if (!r.withheld) r.altNote = [r.altNote, '낸 돈 전액에서 원문 행의 위약금 비율을 뺀 금액'].filter(Boolean).join(' / ');
       return r;
     }
-    return settleRatio({ frame, base: base.value, baseName: calc.baseName, ratio: calc.ratio, mode: calc.mode, vendorOffer: offer, sources: { base: U, ratio: src } });
+    return settleRatio({ frame, base: base.value, baseName: calc.baseName, ratio: calc.ratio, mode: calc.mode, vendorOffer: offer, sources: { base: srcOf(base.key), ratio: src } });
   }
 
   if (calc.type === 'full') {
@@ -198,7 +201,7 @@ export function computeCalc(calc, row, ctx) {
       }
       deductions.push({ name: d.name, value: d.value, source: U });
     }
-    const s = settleFull({ frame, base: base.value, baseName: calc.baseName, deductions, vendorOffer: st.vendorOffer, sources: { base: U } });
+    const s = settleFull({ frame, base: base.value, baseName: calc.baseName, deductions, vendorOffer: st.vendorOffer, sources: { base: srcOf(base.key) } });
     if (!s.withheld) s.inputs.push({ name: '전액 환급(원문 행)', value: '전액', source: { type: 'line', relPath: row.relPath, line: row.line } });
     return s;
   }
@@ -306,7 +309,7 @@ function outcomeOf(side) {
 
 const withTimeout = (p, ms, onTimeout) => Promise.race([p, new Promise((resolve) => setTimeout(() => resolve(onTimeout), ms))]);
 
-export async function runCase(situationText, { onStep, onPartial } = {}) {
+export async function runCase(situationText, { onStep, onPartial, useMyData = false, onMyDataProgress } = {}) {
   const situation = String(situationText ?? '').trim();
   const t0 = performance.now();
   const startedAt = new Date().toISOString();
@@ -369,7 +372,11 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
     .catch((e) => ({ hits: [], unsearched: [{ reason: String(e?.message || e) }], ms: 0 }));
   // speculative judge: starts as soon as the first retrieval is back, in parallel with structuring.
   // It is kept only if the final block selection (after the formal query) still leads with the same table.
-  const speculative = process.env.REFUND_SPECULATIVE === '0'
+  // my data: AutoRAGAgent explores the connected personal folder while the request is structured
+  const myDataPromise = useMyData
+    ? import('./evidence.js').then((ev) => ev.exploreMyData({ request: situation, onProgress: (p) => { try { onMyDataProgress?.(p); } catch { /* ignore */ } } }).then((r) => ({ ev, r }), (e) => ({ ev, e })))
+    : null;
+  const speculative = process.env.REFUND_SPECULATIVE === '0' || useMyData
     ? Promise.resolve(null)
     : earlyRetrieve.then((r) => {
         if (!r.hits?.length) return null;
@@ -387,6 +394,45 @@ export async function runCase(situationText, { onStep, onPartial } = {}) {
     modelDown = true;
     st = fallbackStructured(situation);
     endStructure('모델 연결 실패: 구조화 없이 검색만 진행', 'error');
+  }
+  if (myDataPromise) {
+    const endMy = begin('mydata');
+    const { ev, r, e } = await myDataPromise;
+    const evidence = { how: 'autorag-agent', found: [], facts: [], conflicts: [], dropped: 0, failedCount: 0, ms: 0, sessionId: null, note: null };
+    if (e || !r) {
+      evidence.note = `내 자료 탐색 실패: 입력 문장만 사용 (${String(e?.message || e).slice(0, 120)})`;
+      endMy(evidence.note, 'error');
+    } else {
+      Object.assign(evidence, { found: r.found, failedCount: r.failedCount, ms: r.ms, sessionId: r.sessionId });
+      if (!r.found.length) {
+        evidence.note = ev.NOT_FOUND_NOTE;
+        endMy(`${evidence.note} (원문 대조 실패 ${r.failedCount}개)`);
+      } else {
+        try {
+          const ff = await ev.factsFromFound({ request: situation, found: r.found, structured: st });
+          const merged = ev.mergeFacts(st, ff.facts);
+          st = merged.structured;
+          const seen = new Set();
+          evidence.conflicts = [...ff.conflicts, ...merged.conflicts].filter((c) => {
+            const k = `${c.type}|${c.field}`;
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          });
+          evidence.facts = ff.facts;
+          evidence.dropped = ff.dropped;
+          evidence.docs = ff.evidence.docs.map((d) => ({ relPath: d.relPath, name: d.name, kind: d.kind, lineCount: d.lines.length, matchedLines: [...d.allowed].sort((a, b) => a - b) }));
+          evidence.note = `내 자료 ${evidence.docs.length}개 파일의 ${r.found.length}줄에서 사실 ${ff.facts.length}개 확인${ff.dropped ? `, 원문 대조 실패 ${ff.dropped}개 버림` : ''}${evidence.conflicts.length ? `, 입력과 다른 값 ${evidence.conflicts.length}개(확인 필요)` : ''}`;
+          endMy(`탐색 ${Math.round(r.ms / 1000)}초, ${evidence.note}`);
+        } catch (e2) {
+          evidence.note = `내 자료 사실 추출 실패: 입력 문장만 사용 (${String(e2?.message || e2).slice(0, 120)})`;
+          endMy(evidence.note, 'error');
+        }
+      }
+    }
+    result.evidence = evidence;
+  } else {
+    result.evidence = null;
   }
   result.structured = st;
 
