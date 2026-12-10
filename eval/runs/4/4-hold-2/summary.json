@@ -1,0 +1,138 @@
+{
+  "row": "4",
+  "runId": "4-hold-2",
+  "startedAt": "2026-12-10T07:10:43.617Z",
+  "input": "situation text only (runCase)",
+  "model": "qwen4-max",
+  "questionFiles": [
+    "questions_holdout.jsonl",
+    "questions_holdout_edition.jsonl"
+  ],
+  "concurrency": 5,
+  "timeoutMs": 600000,
+  "items": {
+    "hold-05": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 44425,
+      "attempt": 1
+    },
+    "hold-02": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 47155,
+      "attempt": 1
+    },
+    "hold-03": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 47195,
+      "attempt": 1
+    },
+    "hold-04": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 53336,
+      "attempt": 1
+    },
+    "hold-01": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 57129,
+      "attempt": 1
+    },
+    "hold-06": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 39201,
+      "attempt": 1
+    },
+    "hold-07": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 47077,
+      "attempt": 1
+    },
+    "hold-08": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 51198,
+      "attempt": 1
+    },
+    "hold-10": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 48055,
+      "attempt": 1
+    },
+    "hold-09": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 60617,
+      "attempt": 1
+    },
+    "hold-11": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 46391,
+      "attempt": 1
+    },
+    "hold-12": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 45747,
+      "attempt": 1
+    },
+    "hold-13": {
+      "ok": true,
+      "set": "questions_holdout",
+      "ms": 42432,
+      "attempt": 1
+    },
+    "hold-e01": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 45380,
+      "attempt": 1
+    },
+    "hold-e02": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 42104,
+      "attempt": 1
+    },
+    "hold-e03": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 50849,
+      "attempt": 1
+    },
+    "hold-e04": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 44707,
+      "attempt": 1
+    },
+    "hold-e05": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 50423,
+      "attempt": 1
+    },
+    "hold-e06": {
+      "ok": true,
+      "set": "questions_holdout_edition",
+      "ms": 56097,
+      "attempt": 1
+    }
+  },
+  "finishedAt": "2026-12-10T07:14:10.297Z",
+  "lastInvocationMs": 206680,
+  "lastInvocationTokens": {
+    "calls": 137,
+    "qwenCalls": 59,
+    "prompt_tokens": 249067,
+    "completion_tokens": 28962,
+    "total_tokens": 278029
+  }
+}
