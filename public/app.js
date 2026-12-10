@@ -1,4 +1,4 @@
-// 환불방패 front end. No framework, no build step. All server data is placed with textContent.
+// 3R front end. No framework, no build step. All server data is placed with textContent.
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -19,37 +19,47 @@
   const msText = (ms) => (ms == null ? '' : ms >= 10000 ? (ms / 1000).toFixed(1) + 's' : Math.round(ms).toLocaleString('ko-KR') + 'ms');
   const clock = (ms) => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const EDITION = { current: '현행판', previous: '직전판', law: '법령', continuing: '계속거래 고시' };
-  const srcChip = (relPath, line) => h('span', { class: 'src', title: '원문 파일과 줄 번호' }, String(relPath || ''), h('span', { class: 'ln-no', text: ':' + line }));
+  const srcChip = (relPath, line) => h('span', { class: 'src', title: '고시·법령 원문 파일과 줄 번호' }, String(relPath || ''), h('span', { class: 'ln-no', text: ':' + line }));
+  const baseName = (p) => String(p || '').split('/').pop();
+  const myChip = (src) => h('span', { class: 'src src-my', title: '내 자료' + (src.kind ? ' · ' + src.kind : '') + ' · ' + (src.relPath || '') }, src.docName || baseName(src.relPath || src.doc), h('span', { class: 'ln-no', text: ':' + src.line }));
+  // thousands separators for display only (years, dates and file names are left alone)
+  const fmtNums = (t) => String(t ?? '').replace(/(?<![\w.,\-:/#])\d{4,}(?![\w\-.:/년])/g, (m) => Number(m).toLocaleString('ko-KR'));
+  const PURPOSE = { 'cross-check': '함께 확인할 조항 찾기', retrieve: '고시·법령 검색', recordReport: '결과 저장', ask: '후속 질문', 'follow-up': '후속 질문' };
+  const purposeText = (p) => (p == null || p === '' ? '(용도 미기재)' : PURPOSE[p] || String(p));
   const gosiText = (noticeNo, effectiveDate) => [noticeNo, effectiveDate ? '시행 ' + effectiveDate : null].filter(Boolean).join(' · ');
 
   // Display guard for model-written text: flag CJK ideographs, never alter the text.
   const HANJA = /[\u4E00-\u9FFF]/;
   const hanjaNote = (...texts) => (texts.some((t) => t && HANJA.test(String(t))) ? h('span', { class: 'hanja-note', role: 'note', text: '모델 출력에 한글 외 문자가 섞여 있어 그대로 보내기 전에 확인이 필요합니다' }) : null);
   const isPenalty = (st) => !!st && st.amountLabel === '기준 위약금';
-  const amountLabelOf = (st) => (isPenalty(st) ? '기준 위약금(공정위 고시 기준)' : '기준 환급액(공정위 고시 기준)');
+  const isLawBasis = (st) => !!st && st.basisType === 'law';
+  const amountLabelOf = (st) => (isLawBasis(st) ? '법령상 반환 기준' : isPenalty(st) ? '기준 위약금(공정위 고시 기준)' : '기준 환급액(공정위 고시 기준)');
+  const amountShortOf = (st) => (isLawBasis(st) ? '법령상 반환 기준' : isPenalty(st) ? '기준 위약금' : '기준 환급액');
   const pending = (text) => h('p', { class: 'pending', role: 'status' }, h('span', { class: 'chip chip-warn', text: '작성 중' }), text);
 
   // ---------- steps ----------
+  const MY_STEP = ['mydata', '내 자료 탐색', 'AutoRAG Agent', 'violet'];
   const STEPS = [
-    ['structure', '상황 구조화', 'Qwen', 'accent'],
+    ['structure', '질문 구조화', 'Qwen', 'accent'],
     ['retrieve', '기준 행 검색', 'AutoRAG 검색', 'teal'],
     ['edition', '적용 판 확인', '코드', ''],
-    ['lawcheck', '법령 점검', '코드 + AutoRAG 검색', 'teal'],
+    ['lawcheck', '법령 점검', '코드', ''],
     ['judge', '행 판별·숫자 추출', 'Qwen', 'accent'],
     ['verify', '원문 대조', '코드', ''],
     ['settle', '정산', '코드', ''],
     ['message', '메시지 작성', 'Qwen', 'accent'],
-    ['report', '결과 저장', 'AutoRAG 저장', 'teal'],
+    ['report', '결과 저장', 'AutoRAG 검색', 'teal'],
   ];
   const stepEls = new Map();
   let stepStart = new Map();
   let runStart = 0, ticker = null;
-  function buildSteps() {
+  function buildSteps(useMy) {
     const ol = $('steps'); ol.textContent = ''; stepEls.clear(); stepStart = new Map();
-    STEPS.forEach(([key, label, who, tone], i) => {
+    (useMy ? [MY_STEP, ...STEPS] : STEPS).forEach(([key, label, who, tone], i) => {
       const st = h('span', { class: 'st', text: '대기' });
       const li = h('li', { 'data-state': 'idle' }, h('span', { class: 'no', text: String(i + 1) }), h('span', { class: 'lb', text: label }),
         h('span', { class: 'chip' + (tone ? ' chip-' + tone : ''), text: who }), st);
+      if (key === 'mydata') li.append(h('span', { class: 'live', id: 'myLive', text: '실행하면 AutoRAG Agent가 연결된 폴더의 파일을 직접 열어 봅니다.' }));
       ol.append(li); stepEls.set(key, { li, st });
     });
     $('totalMs').textContent = '';
@@ -61,10 +71,20 @@
       const li = h('li', {}, h('span', { class: 'no', text: String(stepEls.size + 1) }), h('span', { class: 'lb', text: s.label || s.step }), h('span', { class: 'chip', text: '코드' }), st);
       $('steps').append(li); e = { li, st }; stepEls.set(s.step, e);
     }
+    const already = s.state === 'start' && e.li.dataset.state === 'start' && stepStart.has(s.step); // started on the page (mydata)
     e.li.dataset.state = s.state;
+    if (already) return;
     if (s.state === 'start') { stepStart.set(s.step, performance.now()); e.st.textContent = '진행 중'; }
     else { stepStart.delete(s.step); e.st.textContent = s.state === 'error' ? '오류' : msText(s.ms) || '완료'; }
-    if (s.summary) { let sm = e.li.querySelector('.sum'); if (!sm) { sm = h('span', { class: 'sum' }); e.li.append(sm); } sm.textContent = s.summary; sm.title = s.summary; }
+    if (s.summary) { let sm = e.li.querySelector('.sum'); if (!sm) { sm = h('span', { class: 'sum' }); e.li.append(sm); } sm.textContent = fmtNums(s.summary); sm.title = fmtNums(s.summary); }
+    if (s.step === 'mydata' && s.state !== 'start') { const lv = $('myLive'); if (lv) lv.remove(); endAgentPending(); }
+  }
+  // live line of the exploration step: the latest progress text replaces the previous one
+  let myLiveText = '';
+  function onMyData(m) {
+    const lv = $('myLive'); if (!lv) return;
+    if (m && typeof m.text === 'string' && m.text.trim()) myLiveText = m.text.replace(/\s+/g, ' ').trim();
+    lv.textContent = myLiveText ? myLiveText.slice(-150) : 'AutoRAG Agent가 폴더의 파일 목록을 보고 관련 문서를 여는 중입니다. 보통 1~2분 걸립니다.';
   }
   function startTicker() {
     runStart = performance.now(); stopTicker();
@@ -84,6 +104,18 @@
   const seen = new Set();
   const counts = {};
   let lastSeq = 0;
+  let agentPending = null;
+  function startAgentPending(purpose) {
+    endAgentPending();
+    const t0 = performance.now();
+    const el = h('span', { class: 'mono', text: '0:00' });
+    const li = h('li', { class: 'pending-call' },
+      h('div', { class: 'call-top' }, h('span', { class: 'seq', text: '…' }), h('span', { class: 'chip chip-violet', text: 'AutoRAG Agent' }), h('span', { class: 'res chip chip-warn', text: '진행 중' })),
+      h('div', { class: 'call-purpose', text: purpose }), h('div', { class: 'call-meta' }, '경과 ', el, ' · 끝나면 소요 시간과 토큰이 기록됩니다'));
+    $('callsPinned').prepend(li); $('callsEmpty').hidden = true; $('pinnedHead').hidden = false;
+    agentPending = { li, timer: setInterval(() => { el.textContent = clock(performance.now() - t0); }, 500) };
+  }
+  function endAgentPending() { if (!agentPending) return; clearInterval(agentPending.timer); agentPending.li.remove(); agentPending = null; }
   function addCall(c) {
     if (!c || seen.has(c.seq)) return;
     seen.add(c.seq); lastSeq = Math.max(lastSeq, c.seq || 0);
@@ -98,10 +130,13 @@
         c.model ? h('span', { class: 'call-model', text: c.model }) : null,
         c.meta && c.meta.mock ? h('span', { class: 'chip chip-missing', text: '모의' }) : null,
         h('span', { class: 'res chip ' + (c.ok ? 'chip-ok' : 'chip-err'), text: c.ok ? '성공' : '실패' })),
-      h('div', { class: 'call-purpose', text: c.purpose || '(용도 미기재)' }),
+      h('div', { class: 'call-purpose', text: purposeText(c.purpose) }),
       meta ? h('div', { class: 'call-meta', text: meta }) : null,
       !c.ok && c.error ? h('div', { class: 'call-err', text: String(c.error).slice(0, 200) }) : null);
-    $('calls').prepend(li);
+    // AutoRAG Agent calls stay pinned above the scrolling list
+    if (c.kind === 'autorag-agent') { if (c.purpose === '내 자료 탐색') endAgentPending(); $('callsPinned').prepend(li); $('pinnedHead').hidden = false;
+      const pin = $('callsPinned'); while (pin.children.length > 2) $('calls').prepend(pin.lastElementChild); } // keep the two latest pinned
+    else $('calls').prepend(li);
     $('callsEmpty').hidden = true;
     const cc = $('callCounts'); cc.textContent = '';
     for (const [k, [lab, t]] of Object.entries(KIND)) if (counts[lab]) cc.append(h('span', { class: 'chip' + (t ? ' chip-' + t : ''), text: `${lab} ${counts[lab]}` }));
@@ -177,15 +212,21 @@
     const [cls] = map[r.status] || ['banner-none'];
     const extra = r.status === '검색 실패' ? '검색이 끝나지 않았습니다. 근거가 없다는 뜻이 아닙니다. 잠시 뒤 다시 실행해 주세요.'
       : r.status === '적용 대상 아님' ? '금액을 내지 않습니다.' : null;
+    const rd = r.status === '검색 실패' ? r.retrievalDiagnostic : null;
+    const diag = rd ? `검색 ${num(rd.searches ?? 0)}회 · 찾은 줄 ${num(rd.hits ?? 0)}건 · 검색하지 못한 범위 ${num(rd.unsearched ?? 0)}개` : null;
     const tc = Array.isArray(r.toConfirm) ? r.toConfirm.filter(Boolean) : [];
     return h('div', { class: 'banner ' + cls, role: 'status' },
       h('div', { class: 'b-title' }, h('span', { class: 'muted', text: '판정' }), r.status || '상태 없음'),
-      r.statusReason ? h('div', { class: 'b-body' }, r.statusReason, hanjaNote(r.statusReason)) : null, extra ? h('div', { class: 'b-body', text: extra }) : null,
+      r.statusReason ? h('div', { class: 'b-body' }, r.statusReason, hanjaNote(r.statusReason)) : null, extra ? h('div', { class: 'b-body', text: extra }) : null, diag ? h('div', { class: 'b-body mono', text: diag }) : null,
       tc.length ? h('div', { class: 'b-confirm' }, h('strong', { text: '확인할 것' }),
         h('ul', {}, tc.map((x) => h('li', { text: typeof x === 'string' ? x : x.text || x.item || JSON.stringify(x) }))), hanjaNote(...tc.map((x) => (typeof x === 'string' ? x : '')))) : null);
   }
   function editionBanner(r) {
-    const n = r.editionNotice; if (!n || !n.needsCheck) return null;
+    const n = r.editionNotice; if (!n) return null;
+    if (n.datesUnknown && n.confirmDates && r.status !== '적용 대상 아님') return h('div', { class: 'banner banner-edition', role: 'alert' },
+      h('div', { class: 'b-title', text: '날짜 확인 필요' }), h('div', { class: 'b-body', text: n.confirmDates }),
+      (r.editionSettlements || []).length ? h('div', { class: 'b-body', text: '어느 판을 적용할지는 이 도구가 정하지 않으며, 하나의 금액 대신 두 판의 행과 금액을 나란히 보여 드립니다.' }) : null);
+    if (!n.needsCheck) return null;
     const s = r.structured || {};
     const parts = [];
     if (s.contractDate) parts.push(`계약일 ${s.contractDate}은 개정 시행일 ${n.revisionDate} 이전이고`);
@@ -209,7 +250,7 @@
       if (v == null || v === '' || v === '미상') missing.add(k);
       else known.push(h('div', { class: String(v).length > (wide ? 16 : 22) ? 'wide' : null }, h('dt', { text: k }), h('dd', { text: v })));
     }
-    return section(null, '구조화 카드', '상황문에서 뽑은 값 (Qwen). 문장에 없는 값은 추측하지 않습니다.',
+    return section(null, '구조화 카드', r.evidence && (r.evidence.facts || []).length ? '입력 문장(Qwen)과 내 자료에서 대조된 값을 합친 것. 어디에도 없는 값은 추측하지 않습니다.' : '입력 문장에서 뽑은 값 (Qwen). 문장에 없는 값은 추측하지 않습니다.',
       h('dl', { class: 'kv' }, known),
       missing.size ? h('div', { class: 'missing-row' }, h('strong', { text: '미상' }), [...missing].map((m) => h('span', { class: 'chip chip-missing', text: m }))) : null);
   }
@@ -227,11 +268,12 @@
       : [h('p', { class: 'empty', text: r.status === '검색 실패' ? '검색 실패로 원문 행을 가져오지 못했습니다.' : '원문 대조를 통과한 행이 없습니다.' })];
     const d = r.discarded;
     const dis = d && (d.quotes || d.numbers) ? h('p', { class: 'discard note', text: `원문 대조에서 제외: 인용 ${d.quotes || 0}건, 숫자 ${d.numbers || 0}건. ` + (d.notes || []).join(' ') }) : null;
-    return section('①', '기준 대조표', '원문 행 그대로. 파일의 그 줄에서 확인된 인용만 표시합니다.', ...body, dis);
+    return section('①', '기준 대조표', 'AutoRAG 검색이 찾은 고시·법령 행. 파일의 그 줄에서 확인된 인용만 표시합니다.', ...body, dis);
   }
   function sourceCell(src) {
     if (!src) return h('span', { class: 'chip chip-err', text: '출처 없음' });
-    if (src.type === 'user') return h('span', { class: 'src src-user', text: '사용자 입력' });
+    if (src.type === 'user') return h('span', { class: 'src src-user', title: '내 자료에서 확인되지 않아 입력 문장의 값을 그대로 썼습니다', text: '입력 문장(자료 없음)' });
+    if (src.type === 'evidence') return myChip(src);
     if (src.type === 'line') return srcChip(src.relPath, src.line);
     return h('span', { class: 'src src-derived', text: '계산: ' + (src.from || '') });
   }
@@ -247,14 +289,15 @@
       h('thead', {}, h('tr', {}, h('th', { text: '식에 쓴 값' }), h('th', { class: 'val', text: '값' }), h('th', { text: '출처' }))),
       h('tbody', {}, st.inputs.map((i) => h('tr', {}, h('td', { text: i.name }), h('td', { class: 'val', text: num(i.value) }), h('td', {}, sourceCell(i.source)))))));
     if (st.withheld || st.amount == null) {
-      out.push(h('div', { class: 'withheld', style: 'margin-top:12px' }, h('strong', { text: '금액을 내지 않았습니다' }), st.withheldReason || '식의 숫자 중 출처를 확인하지 못한 값이 있습니다.'));
+      out.push(h('div', { class: 'withheld', style: 'margin-top:12px' }, h('strong', { text: '금액을 내지 않았습니다' }), st.withheldReason || '식의 숫자 중 출처를 확인하지 못한 값이 있습니다.',
+        (st.missingInputs || []).length ? h('div', { class: 'missing-row' }, h('strong', { text: '필요한 값' }), st.missingInputs.map((m) => h('span', { class: 'chip chip-missing', text: m }))) : null));
     } else if (compact) {
       out.push(h('div', { class: 'total' }, h('div', { class: 't-l', text: label }), h('div', { class: 't-v', text: won(st.amount) })));
     } else {
       out.push(h('div', { class: 'totals' },
         h('div', { class: 'total main' }, h('div', { class: 't-l', text: label }), h('div', { class: 't-v', text: won(st.amount) })),
-        h('div', { class: 'total' }, h('div', { class: 't-l', text: vendorLabel }), h('div', { class: 't-v', text: won(st.vendorOffer) || '미상' }), h('div', { class: 't-s', text: '사용자 입력' })),
-        h('div', { class: 'total' }, h('div', { class: 't-l', text: pen ? '차이 (업체 청구액 − 기준 위약금)' : '차이 (기준 환급액 − 업체 제시액)' }), h('div', { class: 't-v', text: won(st.difference) || '–' }))));
+        h('div', { class: 'total' }, h('div', { class: 't-l', text: vendorLabel }), h('div', { class: 't-v', text: won(st.vendorOffer) || '미상' }), h('div', { class: 't-s', text: st.vendorOfferSource && st.vendorOfferSource.type === 'evidence' ? '내 자료' : '' })),
+        h('div', { class: 'total' }, h('div', { class: 't-l', text: pen ? `차이 (업체 청구액 − ${amountShortOf(st)})` : `차이 (${amountShortOf(st)} − 업체 제시액)` }), h('div', { class: 't-v', text: won(st.difference) || '–' }))));
     }
     if (compact && !st.withheld && st.amount != null && st.vendorOffer != null) out.push(h('p', { class: 'note', text: `${vendorLabel} ${won(st.vendorOffer)}` + (st.difference != null ? ` · 차이 ${won(st.difference)}` : '') }));
     if (!st.withheld && st.amount != null) {
@@ -269,12 +312,12 @@
   function calcCard(r) {
     const n = r.editionNotice || {};
     let body;
-    if (n.needsCheck && (r.editionSettlements || []).length) {
+    if ((r.editionSettlements || []).length) {
       body = [h('div', { class: 'cols2' }, r.editionSettlements.map((e) => h('div', { class: 'col' },
         h('div', { class: 'col-head' }, h('span', { class: 'chip ' + (e.edition === 'current' ? 'chip-accent' : 'chip-line'), text: EDITION[e.edition] || e.edition }), gosiText(e.noticeNo, e.effectiveDate)),
         e.row ? h('div', { style: 'margin-bottom:8px' }, srcChip(e.row.relPath, e.row.line)) : null,
         ...settlementBody(e.settlement, { prefix: `${EDITION[e.edition] || ''} 행을 적용한 `, compact: true })))),
-      h('p', { class: 'note', text: '적용 판이 확인되기 전에는 하나의 금액을 제시하지 않습니다. 두 값 모두 각 판의 원문 행에 적힌 숫자로 계산했습니다.' })];
+      h('p', { class: 'note', text: (n.datesUnknown ? '해지·취소 통보일이나 예정일이 확인되기 전에는' : '적용 판이 확인되기 전에는') + ' 하나의 금액을 제시하지 않습니다. 두 값 모두 각 판의 원문 행에 적힌 숫자로 계산했습니다.' })];
     } else if ((r.scenarios || []).length) {
       body = [];
       if (r.settlement && r.settlement.withheld) body.push(h('div', { class: 'withheld', style: 'margin-bottom:12px' }, h('strong', { text: '확인 필요: 조건에 따라 달라집니다' }), r.settlement.withheldReason || ''));
@@ -283,7 +326,11 @@
         ...settlementBody(s.settlement, { compact: true })))));
     } else if (r.settlement) body = settlementBody(r.settlement);
     else body = [h('div', { class: 'withheld' }, h('strong', { text: '금액을 내지 않았습니다' }), r.statusReason || '')];
-    return section('②', '계산 내역', '계산은 코드가 합니다. 숫자마다 출처가 붙습니다.', ...body);
+    const legend = h('div', { class: 'legend', role: 'note', 'aria-label': '출처 표시 안내' }, h('span', { class: 'muted', text: '출처' }),
+      h('span', { class: 'lg' }, h('span', { class: 'src src-my', text: '내 자료 파일:줄' }), 'AutoRAG Agent가 찾고 코드가 대조'),
+      h('span', { class: 'lg' }, h('span', { class: 'src', text: '고시·법령 파일:줄' }), 'AutoRAG 검색이 찾고 코드가 대조'),
+      h('span', { class: 'lg' }, h('span', { class: 'src src-user', text: '입력 문장(자료 없음)' }), '자료에서 확인되지 않은 값'));
+    return section('②', '계산 내역', '계산은 코드가 합니다. 숫자마다 출처가 붙습니다.', legend, ...body);
   }
   function sideBySideCard(r) {
     const sb = r.sideBySide; if (!sb || !sb.current) return null;
@@ -331,7 +378,8 @@
     if (r.partial) return section('④', '업체에 보낼 메시지', null, pending('메시지를 작성하고 있습니다. 원문 대조를 통과한 근거와 위 계산 값만 넣습니다.'));
     if (!r.message) return section('④', '업체에 보낼 메시지', null, h('p', { class: 'empty', text: r.messageNote || '금액이나 근거를 주장하지 않는 상태라 메시지를 만들지 않았습니다.' }));
     const btn = h('button', { class: 'btn', type: 'button', text: '메시지 복사' }); btn.addEventListener('click', () => copyText(r.message, btn));
-    const sec = section('④', '업체에 보낼 메시지', '원문 대조를 통과한 근거만 넣었습니다.', hanjaNote(r.message), h('div', { class: 'msg', text: r.message }));
+    const sec = section('④', '업체에 보낼 메시지', '원문 대조를 통과한 근거만 넣었습니다.', hanjaNote(r.message),
+      r.messageMode === 'template' ? h('p', { class: 'tpl-note', role: 'note', text: '모델 문안이 검증을 통과하지 못해 고정 문안을 사용함' }) : null, h('div', { class: 'msg', text: r.message }));
     sec.querySelector('.sec-head').append(h('span', { class: 'right' }, btn));
     return sec;
   }
@@ -339,6 +387,61 @@
     const list = r.checklist || []; if (!list.length) return null;
     return section('⑤', '접수 준비표', '1372 소비자상담센터·소비자24 접수 전에 준비할 것',
       h('ul', { class: 'check' }, list.map((c) => h('li', {}, h('span', { class: 'box', 'aria-hidden': 'true' }), h('span', { text: c.item }), h('span', { class: 'chip ' + (c.official ? 'chip-line' : 'chip-missing'), text: c.official ? '증빙' : '참고' })))));
+  }
+
+  // ---------- my data: what AutoRAG Agent brought back ----------
+  const factValue = (f) => (typeof f.value === 'number' ? num(f.value) + (f.unit || '') : String(f.value ?? ''));
+  function evidenceCard(r) {
+    const ev = r.evidence; if (!ev) return null;
+    const found = ev.found || [];
+    const head = (note) => h('div', { class: 'sec-head' }, h('span', { class: 'chip chip-violet', text: 'AutoRAG Agent' }), h('h2', { text: 'AutoRAG Agent가 내 자료에서 찾은 것' }), note ? h('span', { class: 'sec-note', text: note }) : null);
+    if (!found.length) return h('section', { class: 'card ev-card' }, head(null), h('p', { class: 'ev-none', role: 'status', text: ev.note || '내 자료에서 관련 문서를 찾지 못함: 입력 문장만 사용' }),
+      ev.failedCount ? h('p', { class: 'note mono-note', text: `원문 대조 실패 ${num(ev.failedCount)}건 (쓰지 않음)` }) : null);
+    const byFile = new Map();
+    for (const x of found) { if (!byFile.has(x.relPath)) byFile.set(x.relPath, { name: x.name || baseName(x.relPath), kind: x.kind, relPath: x.relPath, lines: [] }); byFile.get(x.relPath).lines.push(x); }
+    const files = [...byFile.values()];
+    const lineRow = (x) => h('li', {}, h('span', { class: 'ln', text: String(x.line) }), h('span', { class: 'tx' }, x.text, x.by === 'key-line' ? h('span', { class: 'chip chip-line tag', title: 'Agent가 연 파일에서 코드가 날짜·금액 줄을 더 읽었습니다', text: '코드가 추가로 읽은 줄' }) : null));
+    const fileBlock = (d) => {
+      const ls = d.lines.slice().sort((a, b) => a.line - b.line);
+      const first = ls.slice(0, 5), rest = ls.slice(5);
+      return h('article', { class: 'ev-file' },
+        h('div', { class: 'ev-file-head' }, h('span', { class: 'chip chip-violet', text: d.kind || '문서' }), h('span', { class: 'ev-name', title: d.relPath, text: d.name }), h('span', { class: 'muted mono', text: ls.length + '줄' })),
+        h('ol', { class: 'ev-lines' }, first.map(lineRow)),
+        rest.length ? h('details', {}, h('summary', { text: `나머지 ${rest.length}줄 보기` }), h('ol', { class: 'ev-lines' }, rest.map(lineRow))) : null);
+    };
+    const facts = ev.facts || [], conflicts = ev.conflicts || [];
+    const val = (v) => (typeof v === 'number' ? num(v) : String(v ?? '미상'));
+    return h('section', { class: 'card ev-card' },
+      head(`파일 ${files.length}개 · ${found.length}줄` + (ev.ms ? ` · 탐색 ${Math.round(ev.ms / 1000)}초` : '')),
+      h('div', { class: 'ev-files' }, files.map(fileBlock)),
+      h('p', { class: 'ev-check' }, h('span', { class: 'chip', text: '코드' }), `원문 대조 통과 ${num(found.length)}줄 · 실패 ${num(ev.failedCount || 0)}건 · 버린 사실 ${num(ev.dropped || 0)}건`),
+      h('h3', { class: 'ev-h' }, '자료에서 읽은 사실', h('span', { class: 'sec-note', text: 'Qwen이 읽고, 코드가 그 줄에 값이 적혀 있는지 대조했습니다.' })),
+      facts.length ? h('dl', { class: 'ev-facts' }, facts.map((f) => h('div', {}, h('dt', { text: f.label || f.field }), h('dd', {}, h('span', { class: 'fv', text: factValue(f) }), f.source ? myChip(f.source) : null))))
+        : h('p', { class: 'empty', text: ev.note || '원문 대조를 통과한 사실이 없습니다. 입력 문장만 사용합니다.' }),
+      conflicts.length ? h('div', { class: 'ev-conf', role: 'alert' }, h('strong', { text: '내 자료와 입력이 다름: 확인 필요' }),
+        h('ul', {}, conflicts.map((c) => h('li', {}, h('span', { class: 'cf-l', text: c.label || c.field }),
+          c.type === '자료 간 다름' ? `자료끼리 값이 다름: ${val(c.evidenceValue)} / ${val(c.otherValue)} ` : `입력 ${val(c.situationValue)} / 내 자료 ${val(c.evidenceValue)} `,
+          c.source && c.source.line != null ? myChip(c.source) : null, c.otherSource && c.otherSource.line != null ? myChip(c.otherSource) : null)))) : null);
+  }
+  // what a chatbot does not show: how much was checked and how much was thrown away
+  function verifyStrip(r) {
+    const ev = r.evidence, d = r.discarded || {};
+    const rowsOk = (r.rows || []).length, myOk = ev ? (ev.found || []).length : 0;
+    const badQ = (d.quotes || 0) + (ev ? ev.failedCount || 0 : 0);
+    const st = r.settlement;
+    let reason = null;
+    if (st && (st.withheld || st.amount == null)) reason = st.withheldReason || '식의 숫자 중 출처를 확인하지 못한 값이 있음';
+    else if (!st && (r.editionSettlements || []).length) reason = (r.editionNotice || {}).datesUnknown ? '해지·취소 통보일 또는 예정일이 확인되지 않아 하나의 금액을 내지 않음' : '적용 판이 확인되지 않아 하나의 금액을 내지 않음';
+    else if (!st && r.status === '검색 실패') reason = '검색이 끝나지 않아 금액을 내지 않음';
+    else if (!st && r.status === '정보·근거 부족') reason = '필요한 값이나 근거 줄이 확인되지 않아 금액을 내지 않음';
+    const cell = (label, n, sub, bad) => h('div', { class: 'vs' + (bad && n ? ' vs-bad' : '') }, h('span', { class: 'vs-n', text: num(n) }), h('span', { class: 'vs-l', text: label }), sub ? h('span', { class: 'vs-s', text: sub }) : null);
+    return h('section', { class: 'verify-strip', 'aria-label': '검증 내역' },
+      h('div', { class: 'vs-head' }, h('strong', { text: '검증 내역' }), h('span', { class: 'chip', text: '코드' })),
+      cell('통과한 인용', rowsOk + myOk, ev ? `고시·법령 ${rowsOk}줄 · 내 자료 ${myOk}줄` : `고시·법령 ${rowsOk}줄`),
+      cell('버린 인용', badQ, '원문 그 줄에 없어 제외', true),
+      cell('버린 숫자', d.numbers || 0, '출처 줄에 없어 제외', true),
+      ev ? cell('버린 사실', ev.dropped || 0, '자료의 그 줄에 값이 없음', true) : null,
+      reason ? h('div', { class: 'vs-reason' }, h('strong', { text: '금액을 내지 않은 이유' }), reason) : null);
   }
 
   // ---------- agent panel ----------
@@ -396,7 +499,8 @@
     const info = r.indexInfo || {};
     const parts = [
       r.partial ? h('div', { class: 'partial-note', role: 'status' }, h('span', { class: 'chip chip-warn', text: '작성 중' }), '금액 계산까지 끝났습니다. 법령 점검표와 업체에 보낼 메시지는 아직 작성 중입니다.') : null,
-      editionBanner(r), statusBanner(r), structuredCard(r), rowsCard(r), r.status === '적용 대상 아님' ? null : calcCard(r), sideBySideCard(r), lawCard(r), messageCard(r), checklistCard(r), r.partial ? null : agentCard(r),
+      r.streamError ? h('div', { class: 'errbox', role: 'alert', text: r.streamError + ' 아래는 끊기기 전까지 받은 결과입니다.' }) : null,
+      editionBanner(r), statusBanner(r), verifyStrip(r), evidenceCard(r), structuredCard(r), rowsCard(r), r.status === '적용 대상 아님' ? null : calcCard(r), sideBySideCard(r), lawCard(r), messageCard(r), checklistCard(r), r.partial || r.streamError ? null : agentCard(r),
       h('p', { class: 'note', style: 'margin:0 4px' }, `색인 기준: 고시 ${info.noticeNo || '제2025-14호'}, 시행 ${info.effectiveDate || '2025-12-18'}` + (info.collectedAt ? `, 원문 수집 ${info.collectedAt}` : '') + '. ',
         h('strong', { text: r.disclaimer || '권고 기준 적용 결과이며 법률 자문이 아님' }), '. 개별 약정과 사실관계에 따라 달라질 수 있습니다.'),
     ];
@@ -410,51 +514,91 @@
     if (running) return;
     const situation = $('situation').value.trim();
     const note = $('runNote');
-    if (!situation) { note.className = 'run-note err'; note.textContent = '상황을 한 줄 이상 적어 주세요.'; $('situation').focus(); return; }
+    if (!situation) { note.className = 'run-note err'; note.textContent = '질문을 한 줄 이상 적어 주세요.'; $('situation').focus(); return; }
+    const useMyData = $('useMyData').checked && !$('useMyData').disabled;
     running = true; $('runBtn').disabled = true; $('runBtn').textContent = '실행 중';
     note.className = 'run-note'; note.textContent = '단계별 진행 상황은 오른쪽(모바일은 아래) 진행 단계에 표시됩니다.';
-    buildSteps(); startTicker();
+    buildSteps(useMyData); startTicker();
+    myLiveText = '';
+    if (useMyData) { onStep({ step: 'mydata', state: 'start' }); onMyData(null); startAgentPending('내 자료 탐색'); }
     const root = $('result'); root.textContent = '';
-    root.append(h('div', { class: 'card placeholder' }, h('p', { class: 'ph-title', text: '기준 행을 찾고 있습니다' }), h('p', { text: '검색은 AutoRAG가, 해석은 Qwen이, 원문 대조와 계산은 코드가 합니다.' })));
-    let finished = false, shown = false;
-    const show = (r) => { render(r); window.__lastResult = r; if (!shown && window.matchMedia('(max-width: 1100px)').matches) $('result').scrollIntoView({ block: 'start' }); shown = true; };
+    root.append(h('div', { class: 'card placeholder' }, h('p', { class: 'ph-title', text: useMyData ? 'AutoRAG Agent가 내 자료를 탐색하고 있습니다' : '기준 행을 찾고 있습니다' }),
+      h('p', { text: useMyData ? '파일을 여는 것은 AutoRAG Agent가, 고시·법령 검색은 AutoRAG 검색이, 읽기는 Qwen이, 원문 대조와 계산은 코드가 합니다. 탐색은 보통 1~2분 걸립니다.' : '검색은 AutoRAG가, 해석은 Qwen이, 원문 대조와 계산은 코드가 합니다.' })));
+    let finished = false, shown = false, last = null;
+    const show = (r) => { last = r; render(r); window.__lastResult = r; if (!shown && window.matchMedia('(max-width: 1100px)').matches) $('result').scrollIntoView({ block: 'start' }); shown = true; };
     const fail = (msg) => {
       finished = true; stopTicker(performance.now() - runStart);
-      for (const [k] of stepStart) onStep({ step: k, state: 'error' });
-      root.textContent = ''; root.append(h('div', { class: 'errbox', role: 'alert', text: msg }));
+      for (const [k] of [...stepStart]) onStep({ step: k, state: 'error' });
+      endAgentPending();
+      // keep what already arrived: the partial result stays on screen with the error beside it
+      if (last) render({ ...last, partial: false, streamError: msg, messageNote: last.message ? last.messageNote : '연결이 끊겨 메시지를 받지 못했습니다.' });
+      else { root.textContent = ''; root.append(h('div', { class: 'errbox', role: 'alert', text: msg })); }
       note.className = 'run-note err'; note.textContent = '끝내지 못했습니다.';
     };
     try {
-      await postSSE('/api/case', { situation }, {
-        mode: (m) => setMode(m.mode), step: onStep, call: addCall,
+      await postSSE('/api/case', { situation, useMyData }, {
+        mode: (m) => setMode(m.mode), step: onStep, call: addCall, mydata: onMyData,
         error: (e) => fail(e.message || '분석을 끝내지 못했습니다.'),
         partial: (r) => { if (finished) return; note.textContent = `금액 계산 완료(${((performance.now() - runStart) / 1000).toFixed(1)}s). 법령 점검표와 메시지를 작성 중입니다.`; show({ ...r, partial: true }); },
         result: (r) => { finished = true; stopTicker(r.ms ?? performance.now() - runStart); note.textContent = '완료'; show({ ...r, partial: false }); },
-      }, 120000);
+      }, 240000);
       if (!finished) fail('서버 응답이 중간에 끊겼습니다. 네트워크를 확인하고 다시 실행해 주세요.');
     } catch (e) { fail(e.message && e.message !== 'Failed to fetch' ? e.message : '서버에 연결하지 못했습니다. 서버가 켜져 있는지 확인해 주세요.'); }
-    finally { stopTicker(); running = false; $('runBtn').disabled = false; $('runBtn').textContent = '기준 대조 실행'; pollCalls(); }
+    finally { stopTicker(); running = false; $('runBtn').disabled = false; $('runBtn').textContent = '질문 실행'; endAgentPending(); pollCalls(); }
   }
 
   // ---------- init ----------
-  const FALLBACK_EXAMPLES = [{ id: 'gym', label: '헬스장 해지', situation: '헬스장 1년권을 2026년 10월 10일에 120만 원에 현장 결제했고(이용 기간 2026-10-10~2027-10-09, 365일) 61일 이용 후 2026년 12월 10일에 해지를 통보했습니다. 업체는 할인가 계약이라 정가로 빼고 위약금 20%를 떼면 56만 원이라고 합니다.' }];
+  const FALLBACK_EXAMPLES = [{ id: 'gym', label: '헬스장 해지', group: 'long', useMyData: false, situation: '헬스장 1년권을 2026년 10월 10일에 120만 원에 현장 결제했고(이용 기간 2026-10-10~2027-10-09, 365일) 61일 이용 후 2026년 12월 10일에 해지를 통보했습니다. 업체는 할인가 계약이라 정가로 빼고 위약금 20%를 떼면 56만 원이라고 합니다.' }];
   function buildExamples(list) {
     const box = $('examples'); box.textContent = '';
-    box.append(h('span', { class: 'muted', style: 'font-size:13px;align-self:center', text: '예시' }));
-    list.forEach((ex) => {
-      const b = h('button', { class: 'btn', type: 'button', 'aria-pressed': 'false', text: ex.label });
-      b.addEventListener('click', () => {
-        $('situation').value = ex.situation;
-        box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-        $('situation').focus();
+    const group = (title, items) => {
+      if (!items.length) return;
+      const row = h('div', { class: 'ex-row' }, h('span', { class: 'ex-title', text: title }));
+      items.forEach((ex) => {
+        const b = h('button', { class: 'btn', type: 'button', 'aria-pressed': 'false', text: ex.label });
+        b.addEventListener('click', () => {
+          $('situation').value = ex.situation;
+          const t = $('useMyData'); if (!t.disabled && typeof ex.useMyData === 'boolean') { t.checked = ex.useMyData; syncToggle(); }
+          box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+          $('situation').focus();
+        });
+        row.append(b);
       });
-      box.append(b);
-    });
+      box.append(row);
+    };
+    group('짧은 질문 · 내 자료에서 찾기', list.filter((e) => e.group === 'short'));
+    group('입력 문장만 · 자료 없이', list.filter((e) => e.group !== 'short'));
+  }
+  function syncToggle() {
+    const on = $('useMyData').checked && !$('useMyData').disabled;
+    $('toggleNote').textContent = on ? '날짜·금액을 적지 않아도 됩니다. AutoRAG Agent가 계약서·영수증·대화 기록·약관에서 찾아 옵니다(1~2분).' : '내 자료를 열지 않습니다. 입력 문장에 적힌 날짜와 금액만 씁니다.';
+    buildSteps(on);
+  }
+  const INDEX_TEXT = { preparing: ['내 자료 색인 준비 중', 'chip-warn'], ready: ['내 자료 색인 준비 완료', 'chip-ok'], error: ['내 자료 색인 준비 실패', 'chip-err'], off: ['모의 모드: 내 자료 탐색 없음', 'chip-missing'] };
+  async function loadMyData(tries = 0) {
+    let j = null;
+    try { j = await (await fetch('/api/mydata')).json(); } catch { /* shown below */ }
+    const chip = $('folderChip'), list = $('folderList'), ix = $('indexState'), t = $('useMyData');
+    if (!j || !j.connected) {
+      chip.textContent = '연결된 내 자료 폴더 없음'; ix.hidden = true; list.textContent = '';
+      t.checked = false; t.disabled = true; syncToggle(); return;
+    }
+    chip.textContent = ''; chip.append('연결된 내 자료 폴더 · ', h('strong', { text: num(j.fileCount) + '개 파일' }), h('span', { class: 'fp mono', text: j.pathLabel }));
+    list.textContent = '';
+    (j.folders || []).forEach((g) => list.append(h('div', { class: 'fl-group' }, h('div', { class: 'fl-folder', text: g.folder + ' (' + g.files.length + ')' }),
+      h('ul', {}, g.files.map((x) => h('li', {}, h('span', { class: 'fl-name', text: x.name }), x.kind ? h('span', { class: 'muted', text: x.kind }) : null))))));
+    list.append(h('p', { class: 'note', text: '파일 이름만 보여 줍니다. 내용은 질문을 실행할 때 AutoRAG Agent가 필요한 파일만 엽니다.' }));
+    const st = (j.index || {}).state || 'off';
+    const [txt, cls] = INDEX_TEXT[st] || INDEX_TEXT.off;
+    ix.hidden = false; ix.className = 'chip ' + cls; ix.textContent = txt; ix.title = (j.index || {}).error || '';
+    if (st === 'off') { t.checked = false; t.disabled = true; syncToggle(); }
+    if (st === 'preparing' && tries < 120) setTimeout(() => loadMyData(tries + 1), 1500);
   }
   async function init() {
-    buildSteps();
+    $('useMyData').addEventListener('change', syncToggle); syncToggle();
     $('runBtn').addEventListener('click', runCase);
     $('situation').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runCase(); });
+    await loadMyData();
     try { const j = await (await fetch('/api/examples')).json(); buildExamples(j.examples || FALLBACK_EXAMPLES); } catch { buildExamples(FALLBACK_EXAMPLES); }
     try { const j = await (await fetch('/api/health')).json(); setMode(j.mode); } catch { /* badge stays hidden */ }
     pollCalls(); setInterval(pollCalls, 5000);

@@ -1,4 +1,4 @@
-// 환불방패 HTTP server (node:http, static files + SSE API).
+// 3R HTTP server (node:http, static files + SSE API).
 // Written so it starts under either module type: only dynamic import() is used.
 // Modes: USE_MOCK=1 replays fixtures; USE_MOCK=0 forces the real pipeline;
 // unset = real pipeline when src/pipeline.js imports, otherwise fixtures (the UI shows a badge).
@@ -60,6 +60,55 @@
     { id: 'private', label: '개인 간 중고거래',
       situation: '중고거래 앱에서 개인 판매자에게 중고 노트북을 45만 원에 직거래로 샀습니다. 집에 와서 보니 마음이 바뀌어 환불해 달라고 했는데 거절당했습니다.' },
   ];
+
+  // short requests (the connected folder supplies the facts) come from examples/index.json
+  function loadExamples() {
+    const long = EXAMPLES.filter((e) => e.id === 'private' || e.id === 'gym').map((e) => ({ ...e, group: 'long', useMyData: false, label: e.id === 'gym' ? '헬스장 (날짜·금액을 모두 적은 글)' : e.label }));
+    let short = [];
+    try {
+      const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'examples', 'index.json'), 'utf8'));
+      const LABEL = { gym: '헬스장 환급', wedding: '웨딩홀 취소 위약금' };
+      short = (j.requests || []).filter((r) => r && r.request).map((r) => ({ id: 'short-' + r.id, label: LABEL[r.id] || r.id, situation: String(r.request), group: 'short', useMyData: true }));
+    } catch { /* index.json missing: long examples only */ }
+    return [...short, ...long];
+  }
+
+  // ---------- connected personal folder (names only, never contents) ----------
+  const myIndex = { state: 'off', files: null, how: null, ms: null, error: null };
+  async function prepareMyData() {
+    if (FORCE === 'mock') return;
+    myIndex.state = 'preparing';
+    try {
+      const m = await importSrc('mydata.js');
+      const out = await m.ensureMyWorkspace();
+      myIndex.state = out && out.ok ? 'ready' : 'error';
+      myIndex.how = out ? out.how : null; myIndex.ms = out ? out.ms : null; myIndex.files = out ? out.files ?? null : null;
+      myIndex.error = out && !out.ok ? plain(out.error || '색인을 준비하지 못했습니다') : null;
+      console.log('[mydata] 내 자료 색인 ' + (myIndex.state === 'ready' ? '준비 완료' : '준비 실패') + (myIndex.how ? ' (' + myIndex.how + ')' : ''));
+    } catch (e) {
+      myIndex.state = 'error'; myIndex.error = plain(e);
+      console.error('[mydata] 내 자료 색인 준비 실패:', plain(e));
+    }
+  }
+  async function handleMyData(res) {
+    let files = [], label = 'examples/my-files', error = null;
+    try {
+      const m = await importSrc('mydata.js');
+      files = m.listMyFiles();
+      const rel = path.relative(ROOT, m.MY_DATA_DIR).split(path.sep).join('/');
+      label = rel && !rel.startsWith('..') ? rel : path.basename(m.MY_DATA_DIR);
+    } catch (e) { error = plain(e); }
+    const groups = new Map();
+    for (const x of files) {
+      const parts = String(x.relPath).split('/');
+      const folder = parts.length > 1 ? parts.slice(0, -1).join('/') : '(폴더 바로 아래)';
+      if (!groups.has(folder)) groups.set(folder, []);
+      groups.get(folder).push({ name: x.name, kind: x.kind || null });
+    }
+    sendJSON(res, 200, { connected: files.length > 0, pathLabel: label, fileCount: files.length,
+      folders: [...groups].map(([folder, list]) => ({ folder, files: list })),
+      index: { state: myIndex.state, how: myIndex.how, error: myIndex.error }, error });
+  }
 
   // ---------- mock fixtures (row text is read from data/ so it is verbatim) ----------
   const fileCache = new Map();
@@ -229,7 +278,7 @@
 
   const pickMock = (s) => (/예식|웨딩|결혼식/.test(s) ? mockWedding : /강의|수강|인강/.test(s) ? mockCourse : /중고|직거래|개인 판매/.test(s) ? mockPrivate : mockGym);
 
-  const STEP_LABEL = { structure: '상황 구조화', retrieve: '기준 행 검색', edition: '적용 판 확인', lawcheck: '법령 점검', judge: '행 판별·숫자 추출', verify: '원문 대조', settle: '정산', message: '메시지 작성', report: '결과 저장' };
+  const STEP_LABEL = { mydata: '내 자료 탐색', structure: '상황 구조화', retrieve: '기준 행 검색', edition: '적용 판 확인', lawcheck: '법령 점검', judge: '행 판별·숫자 추출', verify: '원문 대조', settle: '정산', message: '메시지 작성', report: '결과 저장' };
   // [step, ms, mock calls made in that step]
   const MOCK_PLAN = [
     ['structure', 2100, [['qwen', '상황 구조화', { prompt_tokens: 812, completion_tokens: 264, total_tokens: 1076 }]]],
@@ -331,7 +380,25 @@
     const sse = openSSE(req, res);
     sse.send('mode', { mode });
     await subscribeCalls(sse, mode);
-    const onStep = (s) => sse.send('step', { ...s, label: s.label || STEP_LABEL[s.step] || s.step });
+    const useMyData = body.useMyData === true && mode !== 'mock';
+    const onStep = (s) => sse.send('step', { ...s, label: STEP_LABEL[s.step] || s.label || s.step });
+    // Agent progress text is cumulative: forward only the latest text, at most ~4 times a second.
+    // It goes to the browser only; it is never written to the server log.
+    let myText = null, myTimer = null, myLast = 0, myDone = false;
+    const t0My = Date.now();
+    const flushMy = () => { myTimer = null; if (myDone || myText == null) return; myLast = Date.now(); sse.send('mydata', { text: myText.slice(-600), elapsedMs: Date.now() - t0My }); };
+    const onMyDataProgress = (p) => {
+      const t = p && typeof p.text === 'string' ? p.text : '';
+      if (!t.trim()) return;
+      myText = t;
+      if (myTimer) return;
+      myTimer = setTimeout(flushMy, Math.max(0, 250 - (Date.now() - myLast)));
+    };
+    // while the exploration runs (70-135 s) an event every 5 s keeps the page's idle timer honest
+    const myBeat = useMyData ? setInterval(() => { if (!myDone) sse.send('mydata', { elapsedMs: Date.now() - t0My }); }, 5000) : null;
+    const stopMy = () => { myDone = true; clearTimeout(myTimer); clearInterval(myBeat); };
+    sse.onClose(stopMy);
+    const onStepMy = (s) => { if (s.step === 'mydata' && s.state !== 'start') stopMy(); onStep(s); };
     try {
       let result;
       const onPartial = (r) => sse.send('partial', r);
@@ -339,7 +406,7 @@
       else {
         const p = await loadPipeline();
         if (!p) throw new Error('분석 모듈(src/pipeline.js)을 불러오지 못했습니다: ' + plain(pipelineErr));
-        result = await p.runCase(situation, { onStep, onPartial });
+        result = await p.runCase(situation, { onStep: onStepMy, onPartial, useMyData, onMyDataProgress });
       }
       remember(result);
       if (mode === 'mock') mockIds.add(result.id);
@@ -348,6 +415,7 @@
       console.error('[case]', plain(e));
       sse.send('error', { message: '분석을 끝내지 못했습니다. ' + plain(e) });
     }
+    stopMy();
     sse.end();
   }
 
@@ -407,7 +475,8 @@
       if (req.method === 'POST' && p === '/api/agent/check') return await handleAgent(req, res, 'check');
       if (req.method === 'POST' && p === '/api/agent/ask') return await handleAgent(req, res, 'ask');
       if (req.method === 'GET' && p === '/api/calls') return await handleCalls(url, res);
-      if (req.method === 'GET' && p === '/api/examples') return sendJSON(res, 200, { examples: EXAMPLES });
+      if (req.method === 'GET' && p === '/api/examples') return sendJSON(res, 200, { examples: loadExamples() });
+      if (req.method === 'GET' && p === '/api/mydata') return await handleMyData(res);
       if (req.method === 'GET' && p === '/api/health') {
         const mode = await currentMode();
         return sendJSON(res, 200, { ok: true, mode, model: process.env.QWEN_MODEL || 'qwen4-max', pipelineError: mode === 'real' || !pipelineErr ? null : plain(pipelineErr) });
@@ -434,6 +503,7 @@
   }
   server.on('error', (e) => { console.error('서버를 시작하지 못했습니다: ' + plain(e)); process.exit(1); });
   server.listen(PORT, HOST, async () => {
-    console.log(`환불방패  http://${HOST}:${PORT}  (mode: ${await currentMode()})`);
+    console.log(`3R  http://${HOST}:${PORT}  (mode: ${await currentMode()})`);
+    prepareMyData(); // non-blocking: /api/mydata reports 준비 중 / 완료
   });
 })();

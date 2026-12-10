@@ -1,4 +1,4 @@
-# DESIGN.md: 환불방패 screen
+# DESIGN.md: 3R screen
 
 Scope: `public/index.html`, `public/styles.css`, `public/app.js`. Static files, no build step, no CDN, no web fonts (venue Wi-Fi drops).
 
@@ -65,3 +65,21 @@ Colour never carries meaning alone: every chip has a text label.
 ## Wording
 
 "기준 환급액(공정위 고시 기준)". Never "법정 환급액", "불법", "돌려받을 수 있습니다", "유리한 조항". Footer always carries "권고 기준 적용 결과이며 법률 자문이 아님" and 색인 기준(고시 제2025-14호, 시행 2025-12-18). No timing or count appears in UI copy unless it was measured in that run.
+
+## 내 자료 (added 2026-12-10, 3R direction)
+
+The screen shows who did what. Ownership colours are fixed and used for chips, step rows, call rows and source chips alike:
+
+| Owner | Token | Used for |
+| --- | --- | --- |
+| AutoRAG Agent | `--violet` / `--violet-bg` | exploring the connected folder, pinned call rows, `내 자료 파일:줄` source chips, the evidence card's left rule |
+| AutoRAG 검색 | `--teal` / `--teal-bg` | retrieval over the 고시·법령 index, result saving |
+| Qwen | `--accent` / `--accent-bg` (chip) | structuring, reading, message |
+| 코드 | neutral chip (`--mute-bg`) | verification, edition, settlement, the 검증 내역 strip |
+
+- Input: a two-row question box, the connected-folder chip (`연결된 내 자료 폴더 · N개 파일`, expandable, file names only), and the toggle `내 자료에서 찾기 (AutoRAG Agent)` (default on). Examples are two groups: short questions (toggle on) and input-only texts (toggle off).
+- Progress: step 1 `내 자료 탐색 · AutoRAG Agent` starts on the page at submit, shows elapsed seconds and a two-line live progress line (latest text replaces the previous). No spinner; the ticking time and the changing line are the liveness signal.
+- Result order: edition notice, status banner, 검증 내역 strip (통과한 인용 / 버린 인용 / 버린 숫자 / 버린 사실 + withheld reason), `AutoRAG Agent가 내 자료에서 찾은 것`, 구조화 카드, ① to ⑤, Agent follow-up.
+- Source chips, three kinds: `.src-my` violet (내 자료 `파일:줄`), `.src` blue (고시·법령 `파일:줄`), `.src-user` dashed neutral (`입력 문장(자료 없음)`). A legend sits at the top of ② 계산 내역.
+- 호출 기록: AutoRAG Agent calls are pinned above the scrolling list; a pending row with elapsed time is shown while the exploration runs. English purposes are mapped to Korean on display only.
+- No new motion was added; `prefers-reduced-motion` behaviour is unchanged.

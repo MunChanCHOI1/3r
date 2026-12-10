@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>환불방패 · 소비자 분쟁 기준 원문 대조</title>
+  <title>3R · 소비자 분쟁 기준 원문 대조</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#situation">상황 입력으로 건너뛰기</a>
+  <a class="skip" href="#situation">질문 입력으로 건너뛰기</a>
   <header class="top">
     <div class="top-in">
       <div class="brand">
-        <span class="brand-name">환불방패</span>
-        <span class="brand-sub">소비자 분쟁 기준 원문 대조·환급액 산출 도구</span>
+        <span class="brand-name">3R</span>
+        <span class="brand-sub">Reference · Refund · Referee</span>
+        <span class="brand-roles"><span class="chip chip-violet">AutoRAG Agent</span> 내 자료 탐색 <span class="sep">→</span> <span class="chip">코드</span> 원문 대조·판 결정·계산</span>
       </div>
       <div class="top-meta">
         <span id="modeBadge" class="chip" hidden></span>
@@ -23,15 +24,21 @@
 
   <div class="layout">
     <section class="card input-card" aria-labelledby="inputTitle">
-      <h1 id="inputTitle" class="h-input">환불 상황을 평소 말로 적어 주세요</h1>
-      <p class="hint">날짜, 결제 금액, 업체가 제시한 금액을 적으면 그 숫자로 계산합니다. 적지 않은 값은 추측하지 않고 "미상"으로 둡니다.</p>
-      <div id="examples" class="examples" role="group" aria-label="예시 상황"></div>
-      <label class="sr" for="situation">환불 상황</label>
-      <textarea id="situation" rows="4" placeholder="예) 10월 10일에 헬스장 1년권을 120만 원에 결제했고 12월 10일에 해지를 통보했습니다. 업체는 56만 원만 준다고 합니다."></textarea>
+      <h1 id="inputTitle" class="h-input">내 자료에 대해 짧게 물어보세요</h1>
+      <p class="hint">폴더는 한 번만 연결합니다. 날짜와 금액은 AutoRAG Agent가 내 자료에서 찾아 오고, 3R은 찾아 온 줄을 원문과 대조한 뒤 코드로 계산합니다.</p>
+      <details class="folder">
+        <summary><span id="folderChip" class="folder-chip">연결된 내 자료 폴더 확인 중</span><span id="indexState" class="chip" hidden></span><span class="folder-more">파일 목록</span></summary>
+        <div id="folderList" class="folder-list"></div>
+      </details>
+      <div id="examples" class="examples" role="group" aria-label="예시 질문"></div>
+      <label class="sr" for="situation">질문</label>
+      <textarea id="situation" rows="2" placeholder="예) 헬스장 1년권을 중간에 그만두려는데 업체가 56만 원만 돌려준대요. 기준대로면 얼마예요?"></textarea>
       <div class="input-actions">
-        <button id="runBtn" class="btn btn-primary" type="button">기준 대조 실행</button>
-        <span id="runNote" class="run-note" role="status" aria-live="polite"></span>
+        <button id="runBtn" class="btn btn-primary" type="button">질문 실행</button>
+        <label class="toggle" for="useMyData"><input id="useMyData" type="checkbox" checked><span class="tg-box" aria-hidden="true"></span><span class="tg-label">내 자료에서 찾기 (AutoRAG Agent)</span></label>
+        <span id="toggleNote" class="toggle-note"></span>
       </div>
+      <span id="runNote" class="run-note" role="status" aria-live="polite"></span>
     </section>
 
     <aside class="side" aria-label="처리 과정과 호출 기록">
@@ -47,8 +54,10 @@
           <h2 id="callsTitle">호출 기록</h2>
           <span id="callCounts" class="call-counts"></span>
         </div>
+        <p id="pinnedHead" class="pinned-head" hidden>AutoRAG Agent 호출 (고정)</p>
+        <ol id="callsPinned" class="calls calls-pinned" aria-live="off"></ol>
         <ol id="calls" class="calls" aria-live="off"></ol>
-        <p id="callsEmpty" class="empty">아직 호출이 없습니다. 실행하면 Qwen API, AutoRAG 검색, AutoRAG Agent 호출이 여기에 쌓입니다.</p>
+        <p id="callsEmpty" class="empty">아직 호출이 없습니다. 실행하면 AutoRAG Agent, AutoRAG 검색, Qwen API 호출이 여기에 쌓입니다.</p>
       </section>
     </aside>
 
@@ -56,11 +65,10 @@
       <div class="placeholder card">
         <p class="ph-title">결과는 한 장으로 나옵니다</p>
         <ol class="ph-list">
-          <li>기준 대조표: 고시·법령 원문 행, 파일과 줄 번호, 고시 번호와 시행일</li>
-          <li>계산 내역: 식의 숫자마다 출처(사용자 입력 또는 원문 줄)</li>
-          <li>법령 점검표: 여섯 항목의 적용 조건</li>
-          <li>업체에 보낼 메시지</li>
-          <li>접수 준비표</li>
+          <li>AutoRAG Agent가 내 자료에서 찾은 것: 파일, 인용 줄과 줄 번호, 원문 대조 결과</li>
+          <li>기준 대조표: AutoRAG 검색이 찾은 고시·법령 원문 행, 파일과 줄 번호</li>
+          <li>계산 내역: 식의 숫자마다 출처(내 자료 줄, 고시·법령 줄, 입력 문장)</li>
+          <li>법령 점검표, 업체에 보낼 메시지, 접수 준비표</li>
         </ol>
       </div>
     </main>
