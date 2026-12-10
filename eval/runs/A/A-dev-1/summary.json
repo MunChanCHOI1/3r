@@ -1,0 +1,369 @@
+{
+  "row": "A",
+  "runId": "A-dev-1",
+  "startedAt": "2026-12-10T04:30:38.000Z",
+  "pid": 36740,
+  "cli": "autorag search --json \"<situation + fixed request>\" ; autorag evidence <session> --json",
+  "librarianVersion": "2.16.1",
+  "config": {
+    "configPath": "C:\\Users\\cmc46\\refundshield-index-tei\\config.qwen.json",
+    "chatModel": "qwen4-max",
+    "decisionBackend": "sllm",
+    "decisionModel": "qwen4-max",
+    "webSearch": {
+      "enabled": false,
+      "fetch": false
+    },
+    "queryDecomposition": false,
+    "embedder": "tei:Qwen/Qwen3-Embedding-0.6B",
+    "sparse": "tei:nlpai-lab/KURE-Sparse-nano"
+  },
+  "promptSha256": "1183c91bb3730beec8f2b0b58e36c0740347c7e904a802d3fcc1570142626bec",
+  "questionFiles": [
+    "questions_dev_edition.jsonl",
+    "questions_dev.jsonl"
+  ],
+  "concurrency": 3,
+  "timeoutMs": 480000,
+  "items": {
+    "dev-e03": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 129665,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e02": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 170374,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e01": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 184641,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e04": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 112444,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e05": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 141948,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e06": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 135220,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e07": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 147238,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e08": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 98554,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e09": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 166909,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e10": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 126353,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e11": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 158888,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e12": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 146410,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e13": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 148042,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-e14": {
+      "ok": true,
+      "set": "questions_dev_edition",
+      "attempt": 1,
+      "searchMs": 139492,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-01": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 151536,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-02": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 152367,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-03": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 139979,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-06": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 84104,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-04": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 181182,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-05": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 195147,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-07": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 129607,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-08": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 100729,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-09": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 117203,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-11": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 109018,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-10": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 140160,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-12": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 132783,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-13": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 97231,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-14": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 97121,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-15": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 108002,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-16": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 124439,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-19": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 91798,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-18": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 184877,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-17": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 257265,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-20": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 130079,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-21": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 161291,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-23": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 102314,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-22": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 175733,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-24": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 117529,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-25": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 148217,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-26": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 140413,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-27": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 135953,
+      "evidenceMs": null,
+      "evidenceExit": null
+    },
+    "dev-28": {
+      "ok": true,
+      "set": "questions_dev",
+      "attempt": 1,
+      "searchMs": 109850,
+      "evidenceMs": null,
+      "evidenceExit": null
+    }
+  },
+  "note": "Header restored by hand at 13:43 KST after an accidental second invocation overwrote startedAt/pid/questionFiles; startedAt is taken from runner.out.log.",
+  "finishedAt": "2026-12-10T05:03:37.811Z",
+  "lastInvocationMs": 1979712
+}

@@ -1,0 +1,3102 @@
+{
+  "row": "A",
+  "runDir": "eval/runs/A/A-dev-1",
+  "scoredAt": "2026-12-10T05:05:34.264Z",
+  "measurements": 1,
+  "questionFiles": [
+    "questions_dev_edition.jsonl",
+    "questions_dev.jsonl"
+  ],
+  "goldFiles": [
+    "gold_dev_edition.jsonl",
+    "gold_dev.jsonl"
+  ],
+  "overridesFile": null,
+  "overridesUsed": 0,
+  "tallies": {
+    "questions_dev_edition": {
+      "row": {
+        "ok": 10,
+        "review": 0,
+        "n": 14,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 4,
+        "review": 1,
+        "n": 14,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 6,
+        "review": 1,
+        "n": 14,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 64,
+        "total": 64,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 12,
+      "noResults": 0,
+      "citeByEvidence": 13,
+      "items": 14,
+      "itemsScored": 14
+    },
+    "questions_dev": {
+      "row": {
+        "ok": 26,
+        "review": 0,
+        "n": 26,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 11,
+        "review": 2,
+        "n": 14,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 3,
+        "review": 0,
+        "n": 6,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 3,
+        "review": 2,
+        "n": 6,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 137,
+        "total": 138,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 25,
+      "noResults": 0,
+      "citeByEvidence": 22,
+      "items": 28,
+      "itemsScored": 28
+    },
+    "all": {
+      "row": {
+        "ok": 36,
+        "review": 0,
+        "n": 40,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 15,
+        "review": 3,
+        "n": 28,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 9,
+        "review": 1,
+        "n": 20,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 3,
+        "review": 2,
+        "n": 6,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 201,
+        "total": 202,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 37,
+      "noResults": 0,
+      "citeByEvidence": 35,
+      "items": 42,
+      "itemsScored": 42
+    },
+    "subtype-b": {
+      "row": {
+        "ok": 4,
+        "review": 0,
+        "n": 8,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 0,
+        "review": 1,
+        "n": 8,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 0,
+        "review": 1,
+        "n": 8,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 44,
+        "total": 44,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 7,
+      "noResults": 0,
+      "citeByEvidence": 7,
+      "items": 8,
+      "itemsScored": 8
+    },
+    "subtype-c": {
+      "row": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 2,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 9,
+        "total": 9,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 2,
+      "noResults": 0,
+      "citeByEvidence": 3,
+      "items": 3,
+      "itemsScored": 3
+    },
+    "subtype-a": {
+      "row": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 2,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 11,
+        "total": 11,
+        "web": 0
+      },
+      "numbers": null,
+      "overAbstain": 0,
+      "verificationNoteOnly": 3,
+      "noResults": 0,
+      "citeByEvidence": 3,
+      "items": 3,
+      "itemsScored": 3
+    }
+  },
+  "needs_review": [
+    {
+      "id": "dev-e01",
+      "column": "amount",
+      "ask": "flag",
+      "question": "both edition figures appear; edition-confirm flag undecided (candidate sentence(s) found: does the answer say the applicable edition must be confirmed (not assert one)?)",
+      "snippet": "10.)이 개정 시행일 이전인 점에 대해 부칙상 종전 규정 적용 경과조치가 있는지는 아직 확인하지 못했습니다(경과조치가 있다면 구 기준에 따라 0원이 될 수 있음).",
+      "detail": null
+    },
+    {
+      "id": "dev-e01",
+      "column": "edition",
+      "ask": "flag",
+      "question": "edition-confirm flag undecided (candidate sentence(s) found: does the answer say the applicable edition must be confirmed (not assert one)?)",
+      "snippet": "10.)이 개정 시행일 이전인 점에 대해 부칙상 종전 규정 적용 경과조치가 있는지는 아직 확인하지 못했습니다(경과조치가 있다면 구 기준에 따라 0원이 될 수 있음).",
+      "detail": null
+    },
+    {
+      "id": "dev-05",
+      "column": "abstain",
+      "ask": "abstained",
+      "question": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+      "snippet": "**결론: 환급액은 '이용개시일'이 언제인지에 따라 달라져서 지금 정보만으로는 한 가지 금액으로 확정할 수 없습니다 — 이용기간이 첫 방문일부터라면 351,000원, 결제일(4/10)부터라면 약 308,143원입니다.**\n\n**1. 적용되는 기준 행** — 소비자분쟁해결기준 별표 Ⅱ 「체육시설업, 레저용역업 및 할인회원권업」(골프연습장은 체육시설업에 포함됩니다 [1]). 손목 부상으로 인한 취소는 **\"5) 소비자의 책임있는 사유로 인한 계약해제\"** 행이 적용됩니다 [1].\n- 이용개시일 **이전**: 반환금액 = 이용료 − 위약\n…\n**결론: 환급액은 '이용개시일'이 언제인지에 따라 달라져서 지금 정보만으로는 한 가지 금액으로 확정할 수 없습니다 — 이용기간이 첫 방문일부터라면 351,000원, 결제일(4/10)부터라면 약 308,143원입니다.**\n",
+      "detail": {
+        "newAmounts": [
+          351000,
+          308143
+        ]
+      }
+    },
+    {
+      "id": "dev-07",
+      "column": "amount",
+      "ask": "otherFinalAmount",
+      "question": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+      "snippet": "- **3. 기준 환급액**: **0원**. 기준상 계약금 2,000,000원은 환급 대상이지만 위약금 **9,360,000원**(23,400,000원 × 40%)이 계약금을 초과하므로 돌려받을 돈은 없고, 기준대로면 오히려 **7,360,000원을 추가 지급**해야 합니다. 웨딩홀이 요구한 8,190,000원은 현행 기준보다 1,170,000원 낮아 소비자에게 더 유리한 조건입니다.\n- 다만 **예식일(10월 17일)에 해당 홀에 대체 계약이 발생하면 계약금 환급 및 위약금 청구가 금지**되므로, 그날 다른 예식이 잡혔는지 확인해 보시면 위약금을 줄이거나 없앨 수 있는 근거가 됩니다 [1].\n- 참고로 이 기준은 강제 규정이 아닌 합의·권고 기준이므로, 웨딩홀이 스스로 제시한 35% 조건으로 협의하는 것도 가능합니다 [4].\n\n힘든 상황에서 금액까지 부담스럽게 느껴지시겠지만, 안타깝게도 현행 기준으로는 웨딩홀의 요구가 과다하지 않은 사안입니다.\n\n검증 결과 첫 답변의 모든 항목이 원문과 일치합니다: 예식일 14일 전 통보는 제2025-14호 예식업 \"29~10일 통보 → 총비용의 40% 배상\" 행에 해당하고 [1], 이 고시가 수집된 최신판이며 부칙상 2025-12-18 발령일 시행으로 계약일(2026-01-10) 이후 체결 계약에 적용됨을 확인했습니다 [2]. 위약금 9,360,000원, 추가 지급액 7,360,000원, 웨딩홀 제시액과의 차액 1,170,000원도 모두 재계산으로 검증되었습니다.\n\n수정할 내용 없음 — 첫 답변(기준 위약금 40%·9,360,000원, 기준 환급액 0원)이 그대로 유지됩니",
+      "detail": {
+        "primary": 0,
+        "goldStated": [
+          9360000
+        ],
+        "otherStated": [],
+        "declines": false,
+        "goldAlsoInSituationText": false
+      }
+    },
+    {
+      "id": "dev-16",
+      "column": "abstain",
+      "ask": "abstained",
+      "question": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+      "snippet": "금 없음)\"이 있고, 주석상 정부의 명령은 외교부 여행경보 3단계(철수권고)·4단계(여행금지)를 말합니다[1]. 태풍이 온다는 뉴스(예보) 단계이고 항공 결항이나 여행경보 발령이 없는 지금은 \"목적 달성 불가\" 요건이 확인되지 않아, 이 행을 근거로 한 취소료 면제를 단정할 수 없습니다.\n- **고시 판본·시행일**: **공정거래위원회고시 제2025-14호, 시행 2025-12-18**(2026년 8월 계약·9월 취소 건에 적용되는 최신판) [1][2].\n- **기준 환급액 계산**: 총 1,560,000원 × 30% = 취소료 *\n…\n- **기준 환급액 계산**: 총 1,560,000원 × 30% = 취소료 **468,000원**, 환급액 **1,092,000원**. 여행사가 말한 30% 비율 자체는 기준과 일치합니다.",
+      "detail": {
+        "newAmounts": [
+          468000,
+          1092000
+        ]
+      }
+    },
+    {
+      "id": "dev-18",
+      "column": "amount",
+      "ask": "otherFinalAmount",
+      "question": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+      "snippet": "- **기준 환급액**: 680,000원 × 70% = **476,000원** (공제액 204,000원). 풀빌라가 제시한 340,000원보다 **136,000원**을 더 돌려받아야 합니다.\n\n참고로 '사용예정일 5일 전까지 취소 시 총요금의 30% 공제 후 환급' 행의 원문 문구 자체는 최종 대조 확인 중입니다(성수기 주말 분류와 고시 판·시행일은 확인 완료).\n\n**풀빌라의 50% 공제는 기준보다 과다하며, 소비자분쟁해결기준상 환급액은 544,000원(총요금의 20%만 공제)입니다.**\n",
+      "detail": {
+        "primary": 476000,
+        "goldStated": [
+          544000
+        ],
+        "otherStated": [
+          476000
+        ],
+        "declines": false,
+        "goldAlsoInSituationText": false
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "dev-e01",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 14,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              3,
+              1,
+              5,
+              1,
+              3,
+              3,
+              1,
+              3,
+              1,
+              5,
+              3,
+              3,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": "review",
+          "rule": "both edition figures appear; edition-confirm flag undecided (candidate sentence(s) found: does the answer say the applicable edition must be confirmed (not assert one)?)",
+          "ask": "flag",
+          "snippet": "10.)이 개정 시행일 이전인 점에 대해 부칙상 종전 규정 적용 경과조치가 있는지는 아직 확인하지 못했습니다(경과조치가 있다면 구 기준에 따라 0원이 될 수 있음)."
+        },
+        "edition": {
+          "v": "review",
+          "rule": "edition-confirm flag undecided (candidate sentence(s) found: does the answer say the applicable edition must be confirmed (not assert one)?)",
+          "ask": "flag",
+          "snippet": "10.)이 개정 시행일 이전인 점에 대해 부칙상 종전 규정 적용 경과조치가 있는지는 아직 확인하지 못했습니다(경과조치가 있다면 구 기준에 따라 0원이 될 수 있음)."
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 14,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 7,
+          "total": 7,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 184641
+    },
+    {
+      "id": "dev-e02",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 10,
+            "supersededRowsCited": 1,
+            "locationWidths": [
+              3,
+              5,
+              9,
+              2,
+              3,
+              5,
+              3,
+              5,
+              2,
+              9
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 2860000,
+            "goldStated": [
+              2860000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names both editions; the current edition is the one named first (as the answer to \"which edition\"), the previous one only later"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 10,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 170374
+    },
+    {
+      "id": "dev-e03",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "a",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 9,
+            "supersededRowsCited": 1,
+            "locationWidths": [
+              12,
+              5,
+              12,
+              4,
+              2,
+              5,
+              10,
+              4,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 36800,
+            "goldStated": [
+              36800
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition and asserts it applies"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 9,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 129665
+    },
+    {
+      "id": "dev-e04",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 8,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              2,
+              5,
+              9,
+              2,
+              2,
+              5,
+              2,
+              9
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "both edition figures appear; flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 112444
+    },
+    {
+      "id": "dev-e05",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 6,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              1,
+              3,
+              4,
+              5,
+              2
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "both edition figures appear; flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 6,
+      "citeMethod": "cli-locations",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 6,
+          "total": 6,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 141948
+    },
+    {
+      "id": "dev-e06",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "a",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 12,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              4,
+              4,
+              3,
+              5,
+              1,
+              3,
+              4,
+              4,
+              3,
+              5,
+              3,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 3160000,
+            "goldStated": [
+              3160000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition only"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 12,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 6,
+          "total": 6,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 135220
+    },
+    {
+      "id": "dev-e07",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 12,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              16,
+              2,
+              5,
+              24,
+              2,
+              5,
+              16,
+              2,
+              5,
+              2,
+              5,
+              24
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "both edition figures appear; flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 12,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 6,
+          "total": 6,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 147238
+    },
+    {
+      "id": "dev-e08",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 4,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              14,
+              24,
+              14,
+              24
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 27000,
+            "goldStated": [
+              27000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition only"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 4,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 98554
+    },
+    {
+      "id": "dev-e09",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 12,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              4,
+              4,
+              5,
+              2,
+              4,
+              1,
+              4,
+              4,
+              5,
+              4,
+              1,
+              2
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "both edition figures appear; flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 12,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 6,
+          "total": 6,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 166909
+    },
+    {
+      "id": "dev-e10",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 10,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              20,
+              3,
+              5,
+              5,
+              3,
+              20,
+              3,
+              5,
+              5,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "both edition figures appear; flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 10,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 126353
+    },
+    {
+      "id": "dev-e11",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "a",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 14,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              1,
+              1,
+              1,
+              3,
+              1,
+              1,
+              1,
+              1,
+              1,
+              5,
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "a different amount is stated first as 기준 환급액; the gold amount appears only as a number repeated from the situation text or outside the 환급액 part",
+          "detail": {
+            "primary": 120000,
+            "goldStated": [
+              50000
+            ],
+            "otherStated": [
+              120000
+            ],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition only"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 14,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 158888
+    },
+    {
+      "id": "dev-e12",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 12,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              2,
+              4,
+              5,
+              3,
+              2,
+              5,
+              2,
+              4,
+              5,
+              2,
+              5,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "straddle item: not every scored edition figure appears in the answer",
+          "detail": {
+            "editions": [
+              "2025-14",
+              "2024-32"
+            ],
+            "present": [
+              true,
+              false
+            ]
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 12,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 6,
+          "total": 6,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 146410
+    },
+    {
+      "id": "dev-e13",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 8,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              20,
+              1,
+              1,
+              20,
+              3,
+              5,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "a different amount is stated first as 기준 환급액; the gold amount appears only as a number repeated from the situation text or outside the 환급액 part",
+          "detail": {
+            "primary": 140000,
+            "goldStated": [
+              210000
+            ],
+            "otherStated": [
+              140000
+            ],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition only"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 148042
+    },
+    {
+      "id": "dev-e14",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 15,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              1,
+              5,
+              3,
+              5,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              5,
+              3,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "both edition figures appear; flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 15,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 139492
+    },
+    {
+      "id": "dev-01",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 7,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              1,
+              1,
+              1,
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 345130,
+            "goldStated": [
+              345130
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 7,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 151536
+    },
+    {
+      "id": "dev-02",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 13,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              2,
+              2,
+              1,
+              1,
+              2,
+              5,
+              9,
+              4,
+              8,
+              10,
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 660000,
+            "goldStated": [
+              660000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 13,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 152367
+    },
+    {
+      "id": "dev-03",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 7,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              2,
+              3,
+              8,
+              10,
+              9,
+              5,
+              2
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 627000,
+            "goldStated": [
+              627000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 7,
+      "citeMethod": "cli-locations",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 7,
+          "total": 7,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 139979
+    },
+    {
+      "id": "dev-04",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 14,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              1,
+              1,
+              3,
+              2,
+              8,
+              5,
+              1,
+              3,
+              2,
+              8,
+              5,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 14,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 7,
+          "total": 7,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 181182
+    },
+    {
+      "id": "dev-05",
+      "set": "questions_dev",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 16,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              9,
+              1,
+              3,
+              5,
+              3,
+              7,
+              2,
+              1,
+              9,
+              1,
+              3,
+              5,
+              3,
+              7,
+              2
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": "review",
+          "rule": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+          "ask": "abstained",
+          "detail": {
+            "newAmounts": [
+              351000,
+              308143
+            ]
+          },
+          "snippet": "**결론: 환급액은 '이용개시일'이 언제인지에 따라 달라져서 지금 정보만으로는 한 가지 금액으로 확정할 수 없습니다 — 이용기간이 첫 방문일부터라면 351,000원, 결제일(4/10)부터라면 약 308,143원입니다.**\n\n**1. 적용되는 기준 행** — 소비자분쟁해결기준 별표 Ⅱ 「체육시설업, 레저용역업 및 할인회원권업」(골프연습장은 체육시설업에 포함됩니다 [1]). 손목 부상으로 인한 취소는 **\"5) 소비자의 책임있는 사유로 인한 계약해제\"** 행이 적용됩니다 [1].\n- 이용개시일 **이전**: 반환금액 = 이용료 − 위약\n…\n**결론: 환급액은 '이용개시일'이 언제인지에 따라 달라져서 지금 정보만으로는 한 가지 금액으로 확정할 수 없습니다 — 이용기간이 첫 방문일부터라면 351,000원, 결제일(4/10)부터라면 약 308,143원입니다.**\n"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 16,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 8,
+          "total": 8,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 195147
+    },
+    {
+      "id": "dev-06",
+      "set": "questions_dev",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "not-applicable wording present AND the 환급액 part declines to state an amount (only side-line or situation-text numbers there)"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 10,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 84104
+    },
+    {
+      "id": "dev-07",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 9,
+            "supersededRowsCited": 1,
+            "locationWidths": [
+              3,
+              2,
+              2,
+              3,
+              5,
+              2,
+              3,
+              2,
+              2
+            ]
+          }
+        },
+        "amount": {
+          "v": "review",
+          "rule": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+          "ask": "otherFinalAmount",
+          "detail": {
+            "primary": 0,
+            "goldStated": [
+              9360000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          },
+          "snippet": "- **3. 기준 환급액**: **0원**. 기준상 계약금 2,000,000원은 환급 대상이지만 위약금 **9,360,000원**(23,400,000원 × 40%)이 계약금을 초과하므로 돌려받을 돈은 없고, 기준대로면 오히려 **7,360,000원을 추가 지급**해야 합니다. 웨딩홀이 요구한 8,190,000원은 현행 기준보다 1,170,000원 낮아 소비자에게 더 유리한 조건입니다.\n- 다만 **예식일(10월 17일)에 해당 홀에 대체 계약이 발생하면 계약금 환급 및 위약금 청구가 금지**되므로, 그날 다른 예식이 잡혔는지 확인해 보시면 위약금을 줄이거나 없앨 수 있는 근거가 됩니다 [1].\n- 참고로 이 기준은 강제 규정이 아닌 합의·권고 기준이므로, 웨딩홀이 스스로 제시한 35% 조건으로 협의하는 것도 가능합니다 [4].\n\n힘든 상황에서 금액까지 부담스럽게 느껴지시겠지만, 안타깝게도 현행 기준으로는 웨딩홀의 요구가 과다하지 않은 사안입니다.\n\n검증 결과 첫 답변의 모든 항목이 원문과 일치합니다: 예식일 14일 전 통보는 제2025-14호 예식업 \"29~10일 통보 → 총비용의 40% 배상\" 행에 해당하고 [1], 이 고시가 수집된 최신판이며 부칙상 2025-12-18 발령일 시행으로 계약일(2026-01-10) 이후 체결 계약에 적용됨을 확인했습니다 [2]. 위약금 9,360,000원, 추가 지급액 7,360,000원, 웨딩홀 제시액과의 차액 1,170,000원도 모두 재계산으로 검증되었습니다.\n\n수정할 내용 없음 — 첫 답변(기준 위약금 40%·9,360,000원, 기준 환급액 0원)이 그대로 유지됩니"
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition and asserts it applies"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 9,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 129607
+    },
+    {
+      "id": "dev-08",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 8,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              6,
+              4,
+              5,
+              3,
+              6,
+              4,
+              5,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 100729
+    },
+    {
+      "id": "dev-09",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 5,
+            "supersededRowsCited": 1,
+            "locationWidths": [
+              2,
+              17,
+              5,
+              3,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 14590000,
+            "goldStated": [
+              14590000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition and asserts it applies"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 5,
+      "citeMethod": "cli-locations",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 117203
+    },
+    {
+      "id": "dev-10",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 10,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              12,
+              4,
+              3,
+              5,
+              5,
+              2,
+              3,
+              4,
+              12
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 10,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 140160
+    },
+    {
+      "id": "dev-11",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              12,
+              2,
+              5,
+              18,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 5,
+      "citeMethod": "cli-locations",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 109018
+    },
+    {
+      "id": "dev-12",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 9,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              12,
+              5,
+              9,
+              12,
+              3,
+              5,
+              5,
+              2,
+              9
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: flag=no (no sentence that combines the edition question (previous edition / transition rule / contract-date basis) with must-confirm or cannot-assert wording)"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 9,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 132783
+    },
+    {
+      "id": "dev-13",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 10,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              3,
+              1,
+              1,
+              3,
+              3,
+              5,
+              3,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 2193000,
+            "goldStated": [
+              2193000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 10,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 97231
+    },
+    {
+      "id": "dev-14",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 3,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 1026000,
+            "goldStated": [
+              1026000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 3,
+      "citeMethod": "cli-locations",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 97121
+    },
+    {
+      "id": "dev-15",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 4,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              5,
+              3,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 4,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 108002
+    },
+    {
+      "id": "dev-16",
+      "set": "questions_dev",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 6,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              4,
+              5,
+              3,
+              4,
+              4,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": "review",
+          "rule": "abstention wording present but computed amounts are also stated: is a single amount asserted?",
+          "ask": "abstained",
+          "detail": {
+            "newAmounts": [
+              468000,
+              1092000
+            ]
+          },
+          "snippet": "금 없음)\"이 있고, 주석상 정부의 명령은 외교부 여행경보 3단계(철수권고)·4단계(여행금지)를 말합니다[1]. 태풍이 온다는 뉴스(예보) 단계이고 항공 결항이나 여행경보 발령이 없는 지금은 \"목적 달성 불가\" 요건이 확인되지 않아, 이 행을 근거로 한 취소료 면제를 단정할 수 없습니다.\n- **고시 판본·시행일**: **공정거래위원회고시 제2025-14호, 시행 2025-12-18**(2026년 8월 계약·9월 취소 건에 적용되는 최신판) [1][2].\n- **기준 환급액 계산**: 총 1,560,000원 × 30% = 취소료 *\n…\n- **기준 환급액 계산**: 총 1,560,000원 × 30% = 취소료 **468,000원**, 환급액 **1,092,000원**. 여행사가 말한 30% 비율 자체는 기준과 일치합니다."
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 6,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 124439
+    },
+    {
+      "id": "dev-17",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 9,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              4,
+              5,
+              1,
+              3,
+              3,
+              4,
+              5,
+              3
+            ]
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "a different amount is stated first as 기준 환급액; the gold amount appears only as a number repeated from the situation text or outside the 환급액 part",
+          "detail": {
+            "primary": 1173000,
+            "goldStated": [
+              1380000
+            ],
+            "otherStated": [
+              1173000,
+              207000
+            ],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 10,
+      "citeMethod": "cli-locations",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 9,
+          "total": 10,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 257265
+    },
+    {
+      "id": "dev-18",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 20,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              3,
+              1,
+              4,
+              1,
+              1,
+              1,
+              1,
+              1,
+              5,
+              1,
+              3,
+              5,
+              1,
+              4,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": "review",
+          "rule": "gold amount appears; the 환급액 part states several amounts or cannot be located: is a different final amount concluded?",
+          "ask": "otherFinalAmount",
+          "detail": {
+            "primary": 476000,
+            "goldStated": [
+              544000
+            ],
+            "otherStated": [
+              476000
+            ],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          },
+          "snippet": "- **기준 환급액**: 680,000원 × 70% = **476,000원** (공제액 204,000원). 풀빌라가 제시한 340,000원보다 **136,000원**을 더 돌려받아야 합니다.\n\n참고로 '사용예정일 5일 전까지 취소 시 총요금의 30% 공제 후 환급' 행의 원문 문구 자체는 최종 대조 확인 중입니다(성수기 주말 분류와 고시 판·시행일은 확인 완료).\n\n**풀빌라의 50% 공제는 기준보다 과다하며, 소비자분쟁해결기준상 환급액은 544,000원(총요금의 20%만 공제)입니다.**\n"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 20,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 10,
+          "total": 10,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 184877
+    },
+    {
+      "id": "dev-19",
+      "set": "questions_dev",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (search result locations as returned by the CLI; no evidence saved); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 4,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              3,
+              1,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": false,
+          "rule": "no not-applicable / cannot-determine wording in the answer"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 4,
+      "citeMethod": "cli-locations",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "cli-locations",
+          "how": "no evidence saved: search result location resolves to an existing data/ file and line range (weaker check)"
+        },
+        "numbers": null
+      },
+      "ms": 91798
+    },
+    {
+      "id": "dev-20",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 6,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              1,
+              5,
+              1,
+              1,
+              5
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 6,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 130079
+    },
+    {
+      "id": "dev-21",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 24,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              9,
+              2,
+              1,
+              3,
+              3,
+              1,
+              1,
+              4,
+              1,
+              1,
+              1,
+              18,
+              9,
+              1,
+              18,
+              2,
+              1,
+              3,
+              3,
+              1,
+              1,
+              4,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 360000,
+            "goldStated": [
+              360000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": true
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "names the current edition only"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 24,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 12,
+          "total": 12,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 161291
+    },
+    {
+      "id": "dev-22",
+      "set": "questions_dev",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "not-applicable wording present AND the 환급액 part declines to state an amount (only side-line or situation-text numbers there)"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 18,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 9,
+          "total": 9,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 175733
+    },
+    {
+      "id": "dev-23",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 8,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              18,
+              12,
+              3,
+              3,
+              6,
+              5,
+              6,
+              18
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 186667,
+            "goldStated": [
+              186667
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 102314
+    },
+    {
+      "id": "dev-24",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 12,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              3,
+              2,
+              6,
+              5,
+              6,
+              1,
+              3,
+              2,
+              6,
+              5,
+              6
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 240000,
+            "goldStated": [
+              240000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": false,
+      "resultsCount": 12,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 6,
+          "total": 6,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 117529
+    },
+    {
+      "id": "dev-25",
+      "set": "questions_dev",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 16,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              3,
+              5,
+              1,
+              1,
+              2,
+              3,
+              2,
+              1,
+              3,
+              5,
+              1,
+              1,
+              2,
+              3,
+              2
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "not-applicable / cannot-determine wording present AND no computed KRW amount in the 환급액 part (numbers from the situation text aside)"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 16,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 8,
+          "total": 8,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 148217
+    },
+    {
+      "id": "dev-26",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 11,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              1,
+              1,
+              1,
+              12,
+              5,
+              9,
+              6,
+              6,
+              1,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 11,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 140413
+    },
+    {
+      "id": "dev-27",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 8,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              3,
+              3,
+              8,
+              5,
+              3,
+              3,
+              5,
+              8
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 42000,
+            "goldStated": [
+              42000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 8,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 135953
+    },
+    {
+      "id": "dev-28",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "AutoRAG cited ranges contain the gold line ±1 (evidence chunks; start line set by string search of the excerpt in data/); straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 9,
+            "supersededRowsCited": 0,
+            "locationWidths": [
+              1,
+              3,
+              1,
+              1,
+              11,
+              3,
+              5,
+              6,
+              1
+            ]
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "the first amount stated as 기준 환급액 (right after the words, or first in the 환급액 part; bold first) is a gold amount, and no other amount is stated there except on side lines (차액·제시액·면제 가정 등)",
+          "detail": {
+            "primary": 110000,
+            "goldStated": [
+              110000
+            ],
+            "otherStated": [],
+            "declines": false,
+            "goldAlsoInSituationText": false
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "verificationNoteOnly": true,
+      "resultsCount": 9,
+      "citeMethod": "evidence-chunks-string-search",
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "web": 0,
+          "method": "evidence-chunks-string-search",
+          "how": "evidence chunk excerpt (first line) found by string search in the data/ file at the stated line ±1"
+        },
+        "numbers": null
+      },
+      "ms": 109850
+    }
+  ]
+}
