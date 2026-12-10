@@ -119,72 +119,63 @@ function normLines(f) {
   return f.norm;
 }
 
-const MIN_QUOTE = 6;
+const MIN_QUOTE = 6; // unanchored search (findQuote): the longest fragment must be at least this long
+const MIN_ANCHORED = 2; // anchored search (locateQuote): the whole quote must be at least this long
 
-/** A quote may contain an ellipsis; each part must then appear, in order of length, in the same line. */
+/**
+ * A quote may contain an ellipsis. Every fragment is kept (short ones too) in its original order;
+ * only empty fragments (a leading or trailing ellipsis) carry no text and are skipped.
+ */
 function quoteParts(quote) {
-  const parts = String(quote ?? '')
+  return String(quote ?? '')
     .split(/…+|\.{3,}|\(중략\)|\[중략\]/)
     .map(normalizeText)
-    .filter((p) => p.length >= MIN_QUOTE);
-  if (parts.length) return parts;
-  const whole = normalizeText(quote);
-  return whole.length >= MIN_QUOTE ? [whole] : [];
+    .filter((p) => p.length > 0);
 }
 
+/** Every fragment occurs in this ONE line, in the original order, without overlapping. */
 function lineHas(normLine, parts) {
-  return parts.every((p) => normLine.includes(p));
+  let from = 0;
+  for (const p of parts) {
+    const at = normLine.indexOf(p, from);
+    if (at < 0) return false;
+    from = at + p.length;
+  }
+  return true;
 }
 
-/** Line number where the quote is found within nearLine±tol (nearest first), else null. */
+const totalLen = (parts) => parts.reduce((n, p) => n + p.length, 0);
+
+/**
+ * Line number where the quote is found within nearLine±tol (nearest first), else null.
+ * Each line is tested on its own: a quote never matches across adjacent lines.
+ */
 export function locateQuote(relPath, quote, nearLine, tol = 1) {
   const f = rec(relPath);
   if (!f || !Number.isInteger(nearLine)) return null;
   const parts = quoteParts(quote);
-  if (!parts.length) return null;
+  if (!parts.length || totalLen(parts) < MIN_ANCHORED) return null;
   const nl = normLines(f);
   const order = [nearLine];
   for (let d = 1; d <= tol; d++) order.push(nearLine - d, nearLine + d);
   for (const n of order) {
     if (n >= 1 && n <= nl.length && lineHas(nl[n - 1], parts)) return n;
   }
-  // a quote that runs across adjacent lines: check the joined window
-  const from = Math.max(1, nearLine - tol);
-  const to = Math.min(nl.length, nearLine + tol);
-  if (from <= to) {
-    const joined = nl.slice(from - 1, to).join('');
-    if (lineHas(joined, parts)) {
-      const first = parts[0];
-      for (let n = from; n <= to; n++) {
-        if (nl[n - 1].includes(first.slice(0, Math.min(first.length, MIN_QUOTE)))) return n;
-      }
-      return from;
-    }
-  }
   return null;
 }
 
-/** Line number of the first line containing the quote anywhere in the file, else null. */
+/**
+ * Line number of the first single line containing the quote anywhere in the file, else null.
+ * Unanchored, so the longest fragment must have at least MIN_QUOTE characters.
+ */
 export function findQuote(relPath, quote) {
   const f = rec(relPath);
   if (!f) return null;
   const parts = quoteParts(quote);
-  if (!parts.length) return null;
+  if (!parts.length || Math.max(...parts.map((p) => p.length)) < MIN_QUOTE) return null;
   const nl = normLines(f);
   for (let i = 0; i < nl.length; i++) {
     if (lineHas(nl[i], parts)) return i + 1;
-  }
-  // quote spanning several lines: search the joined text and map the offset back to a line
-  if (parts.length === 1) {
-    const joined = nl.join('');
-    const at = joined.indexOf(parts[0]);
-    if (at >= 0) {
-      let acc = 0;
-      for (let i = 0; i < nl.length; i++) {
-        acc += nl[i].length;
-        if (at < acc) return i + 1;
-      }
-    }
   }
   return null;
 }

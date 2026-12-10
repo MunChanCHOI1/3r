@@ -263,6 +263,16 @@ function resolveFileCandidates(name) {
   return out;
 }
 
+const DATA_DIRS = ['gosi-2025-14', 'gosi-2024-32', 'gosi-continuing', 'law'];
+
+/** Files a citation's file name stands for. A folder in the name pins the folder (so never the other edition). */
+function namedFiles(name) {
+  const cands = resolveFileCandidates(name);
+  const n = String(name).replace(/\\/g, '/').normalize('NFC');
+  const dir = DATA_DIRS.find((d) => n.includes(d + '/'));
+  return dir ? cands.filter((rel) => rel.startsWith(dir + '/')) : cands;
+}
+
 function editionOrder(appliedEdition) {
   const prevFirst = appliedEdition === 'previous' || appliedEdition?.edition === 'previous';
   const rank = prevFirst ? { previous: 0, current: 1, continuing: 2, law: 3 } : { current: 0, previous: 1, continuing: 2, law: 3 };
@@ -303,9 +313,10 @@ export function checkCitations(citations, { appliedEdition, sources = [], rows =
       failedCount++;
       continue;
     }
-    const named = resolveFileCandidates(c.file).sort(order);
-    // named file first, then the files the agent's results point at, then the rest of the corpus
-    const tiers = [named, sources.filter((s) => !named.includes(s)), all];
+    // A citation that names a file is verified only inside that file: no other file, no other edition.
+    // Only a citation without a file name is searched across the corpus (the card carries the file found).
+    const namesFile = !!(c.file && String(c.file).trim());
+    const tiers = namesFile ? [namedFiles(c.file).sort(order)] : [sources, all];
     let found = null;
     const tried = new Set();
     for (const tier of tiers) {
@@ -317,6 +328,7 @@ export function checkCitations(citations, { appliedEdition, sources = [], rows =
           line = locateQuote(rel, c.quote, n, 0);
           if (line) break;
         }
+        // the agent's line number is untrusted: stated line ±1 first, then the rest of the same file
         if (!line && c.hintLine) line = locateQuote(rel, c.quote, c.hintLine, 1);
         if (!line) line = findQuote(rel, c.quote);
         if (line) {
@@ -338,6 +350,32 @@ export function checkCitations(citations, { appliedEdition, sources = [], rows =
   return { cards: cards.slice(0, MAX_CARDS), failedCount };
 }
 
+const NO_CHANGE_RE = /(수정|정정|변경|보완|추가|고칠|바꿀)[^.\n]{0,20}(없|불필요|필요\s*(?:가|는)?\s*없)|그대로\s*(유지|입니다|둡니다|확정)|(변동|이상|문제)\s*(이|은|는)?\s*없|no\s+(changes?|corrections?|revisions?)|nothing\s+to\s+(correct|revise|change|add)/i;
+const RETRACT_RE = /제외|적용되지\s*않|해당하지\s*않|잘못|틀렸|틀린|오류가\s*있|삭제|철회|취소|정정합니다|수정합니다|바로잡/;
+
+/** True when the final answer is empty or only a short "nothing to correct" verification note. */
+export function isBlankOrNoChangeNote(answer) {
+  const t = String(answer ?? '').replace(/\s*\[\d+\]/g, '').trim();
+  if (!t) return true;
+  if (hasStructured(t)) return false;
+  return t.length <= 300 && NO_CHANGE_RE.test(t) && !RETRACT_RE.test(t);
+}
+
+/**
+ * Which answer the cards come from. Two-phase search: when verification changes nothing, the final
+ * answer can be empty or a short "nothing to revise" note; only then are the preliminary citations used.
+ * A final answer with real content is used as it is, even with no citation lines (zero cards):
+ * it may have withdrawn the preliminary citations.
+ */
+export function pickAnswer(resp, preliminary) {
+  const finalIsBlank = isBlankOrNoChangeNote(resp?.answer);
+  if (finalIsBlank && preliminary && preliminary !== resp) {
+    const pre = parseAgentAnswer(preliminary.answer);
+    if (pre.citations.length > 0) return { parsed: pre, usedPreliminary: true, finalIsBlank };
+  }
+  return { parsed: parseAgentAnswer(resp?.answer), usedPreliminary: false, finalIsBlank };
+}
+
 function finish(resp, preliminary, ms, modelId, purpose, appliedEdition, question, rows) {
   const sources = [];
   const allResults = [...(resp.results || []), ...(preliminary && preliminary !== resp ? preliminary.results || [] : [])];
@@ -345,23 +383,12 @@ function finish(resp, preliminary, ms, modelId, purpose, appliedEdition, questio
     const rel = sourceToRelPath(r.source);
     if (rel && !sources.includes(rel)) sources.push(rel);
   }
-  let parsed = parseAgentAnswer(resp.answer);
-  let usedPreliminary = false;
-  // Two-phase search: when verification changes nothing, the final answer can be only a short
-  // "nothing to revise" note. The citation lines are then in the preliminary answer.
-  if (preliminary && preliminary !== resp && !hasStructured(resp.answer)) {
-    const pre = parseAgentAnswer(preliminary.answer);
-    if (pre.citations.length > 0 && hasStructured(preliminary.answer)) {
-      parsed = pre;
-      usedPreliminary = true;
-    } else if (parsed.citations.length === 0 && pre.citations.length > 0) {
-      parsed = pre;
-      usedPreliminary = true;
-    }
-  }
+  const picked = pickAnswer(resp, preliminary);
+  const parsed = picked.parsed;
+  const usedPreliminary = picked.usedPreliminary;
   let citations = parsed.citations;
-  if (citations.length === 0) {
-    // Last resort: the harness-measured evidence excerpts (index chunk text prefixed with the mirror path).
+  if (citations.length === 0 && picked.finalIsBlank) {
+    // Last resort (only when the final answer says nothing of its own): the harness-measured evidence excerpts (index chunk text prefixed with the mirror path).
     for (const r of allResults) {
       const rel = sourceToRelPath(r.source);
       for (const ev of r.evidence || []) {
