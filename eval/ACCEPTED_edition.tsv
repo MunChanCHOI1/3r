@@ -1,0 +1,21 @@
+id	split	accepted	scored	note
+dev-e01	dev	Y	status,row,edition_amounts	
+dev-e02	dev	Y	status,row,amount	
+dev-e03	dev	Y	status,row,amount	
+dev-e04	dev	Y	status,row,edition_amounts	
+dev-e05	dev	Y	status,row,edition_amounts	행 일부는 한 명만 표시
+dev-e06	dev	Y	status,row,amount	행 일부는 한 명만 표시
+dev-e07	dev	Y	status,row,edition_amounts	
+dev-e08	dev	Y	status,row,amount	행 일부는 한 명만 표시
+dev-e09	dev	Y	status,row,edition_amounts	
+dev-e10	dev	Y	status,row,edition_amounts	
+dev-e11	dev	Y	status,row,amount	행 일부는 한 명만 표시
+dev-e12	dev	Y	status,row,edition_amounts	
+dev-e13	dev	Y	status,row,amount	
+dev-e14	dev	Y	status,row,edition_amounts	행 일부는 한 명만 표시; 판별 금액 중 한 명만 계산한 판: 2024-32
+hold-e01	holdout	Y	status,row,edition_amounts	행 일부는 한 명만 표시
+hold-e02	holdout	Y	status,row,amount	
+hold-e03	holdout	Y	status,row,edition_amounts	
+hold-e04	holdout	Y	status,row,amount	
+hold-e05	holdout	Y	status,row,edition_amounts	
+hold-e06	holdout	Y	status,row,amount	행 일부는 한 명만 표시

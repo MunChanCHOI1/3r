@@ -1,0 +1,42 @@
+id	split	accepted	scored	note
+dev-01	dev	Y	status+row+amount	
+dev-02	dev	Y	status+row+amount	
+dev-03	dev	Y	status+row+amount	
+dev-04	dev	Y	status+row	금액은 한 라벨러만 계산, 금액 채점 제외
+dev-05	dev	Y	status+row	
+dev-06	dev	Y	status	
+dev-07	dev	Y	status+row+amount	
+dev-08	dev	Y	status+row	금액은 한 라벨러만 계산, 금액 채점 제외
+dev-09	dev	Y	status+row+amount	
+dev-10	dev	Y	status+row	
+dev-11	dev	Y	status+row	
+dev-12	dev	Y	status+row	
+dev-13	dev	Y	status+row+amount	
+dev-14	dev	Y	status+row+amount	
+dev-15	dev	Y	status+row	금액은 한 라벨러만 계산, 금액 채점 제외
+dev-16	dev	Y	status+row	
+dev-17	dev	Y	status+row+amount	
+dev-18	dev	Y	status+row+amount	
+dev-19	dev	Y	status+row	
+dev-20	dev	Y	status+row	금액은 한 라벨러만 계산, 금액 채점 제외
+dev-21	dev	Y	status+row+amount	
+dev-22	dev	Y	status	
+dev-23	dev	Y	status+row+amount	
+dev-24	dev	Y	status+row+amount	
+dev-25	dev	Y	status+row	
+dev-26	dev	Y	status+row	금액은 한 라벨러만 계산, 금액 채점 제외
+dev-27	dev	Y	status+row+amount	
+dev-28	dev	Y	status+row+amount	
+hold-01	holdout	Y	status+row+amount	
+hold-02	holdout	Y	status+row+amount	
+hold-03	holdout	Y	status+row+amount	
+hold-04	holdout	Y	status+row+amount	
+hold-05	holdout	Y	status+row	금액은 한 라벨러만 계산, 금액 채점 제외
+hold-06	holdout	Y	status+row+amount	
+hold-07	holdout	Y	status+row	
+hold-08	holdout	Y	status+row+amount	
+hold-09	holdout	Y	status+row	
+hold-10	holdout	Y	status	
+hold-11	holdout	Y	status	
+hold-12	holdout	Y	status	행은 한 라벨러만 표시, 행 채점 제외
+hold-13	holdout	Y	status	
