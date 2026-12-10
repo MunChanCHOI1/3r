@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>환불방패 · 소비자 분쟁 기준 원문 대조</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#situation">상황 입력으로 건너뛰기</a>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">
+        <span class="brand-name">환불방패</span>
+        <span class="brand-sub">소비자 분쟁 기준 원문 대조·환급액 산출 도구</span>
+      </div>
+      <div class="top-meta">
+        <span id="modeBadge" class="chip" hidden></span>
+        <span class="chip chip-line">색인 기준 고시 제2025-14호 · 시행 2025-12-18</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="card input-card" aria-labelledby="inputTitle">
+      <h1 id="inputTitle" class="h-input">환불 상황을 평소 말로 적어 주세요</h1>
+      <p class="hint">날짜, 결제 금액, 업체가 제시한 금액을 적으면 그 숫자로 계산합니다. 적지 않은 값은 추측하지 않고 "미상"으로 둡니다.</p>
+      <div id="examples" class="examples" role="group" aria-label="예시 상황"></div>
+      <label class="sr" for="situation">환불 상황</label>
+      <textarea id="situation" rows="4" placeholder="예) 10월 10일에 헬스장 1년권을 120만 원에 결제했고 12월 10일에 해지를 통보했습니다. 업체는 56만 원만 준다고 합니다."></textarea>
+      <div class="input-actions">
+        <button id="runBtn" class="btn btn-primary" type="button">기준 대조 실행</button>
+        <span id="runNote" class="run-note" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <aside class="side" aria-label="처리 과정과 호출 기록">
+      <section class="card side-card" aria-labelledby="stepsTitle">
+        <div class="side-head">
+          <h2 id="stepsTitle">진행 단계</h2>
+          <span id="totalMs" class="mono muted"></span>
+        </div>
+        <ol id="steps" class="steps"></ol>
+      </section>
+      <section class="card side-card calls-card" aria-labelledby="callsTitle">
+        <div class="side-head">
+          <h2 id="callsTitle">호출 기록</h2>
+          <span id="callCounts" class="call-counts"></span>
+        </div>
+        <ol id="calls" class="calls" aria-live="off"></ol>
+        <p id="callsEmpty" class="empty">아직 호출이 없습니다. 실행하면 Qwen API, AutoRAG 검색, AutoRAG Agent 호출이 여기에 쌓입니다.</p>
+      </section>
+    </aside>
+
+    <main id="result" class="result" aria-live="polite">
+      <div class="placeholder card">
+        <p class="ph-title">결과는 한 장으로 나옵니다</p>
+        <ol class="ph-list">
+          <li>기준 대조표: 고시·법령 원문 행, 파일과 줄 번호, 고시 번호와 시행일</li>
+          <li>계산 내역: 식의 숫자마다 출처(사용자 입력 또는 원문 줄)</li>
+          <li>법령 점검표: 여섯 항목의 적용 조건</li>
+          <li>업체에 보낼 메시지</li>
+          <li>접수 준비표</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <span id="footIndex">색인 기준: 공정거래위원회고시 제2025-14호, 시행 2025-12-18</span>
+      <span class="foot-strong">권고 기준 적용 결과이며 법률 자문이 아님</span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
