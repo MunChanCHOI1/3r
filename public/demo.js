@@ -89,9 +89,10 @@
     const r = lastResult, st = r.settlement || {};
     if (n === 'run') return buddyDone(r);
     if (n === 'evidence') return buddy('receipt', r.evidence ? '내 자료에서 찾은 줄이에요. 줄 번호까지 대조했어요.' : '지금은 mock 모드라 내 자료는 열지 않았어요.', { tag: 'AutoRAG Agent' });
-    if (n === 'rows') return buddy('search', '이 줄이 공식 기준이에요. 파일과 줄 번호를 확인해 보세요.', { tag: 'AutoRAG 검색' });
-    if (n === 'calc') return st.amount != null && !st.withheld ? buddy('calc', '계산은 모델이 아니라 코드가 했어요. 숫자마다 출처가 있어요.', { tag: '코드' }) : buddy('question', '출처 없는 숫자가 있어서 계산을 멈췄어요.');
-    if (n === 'message') return buddy('write', '검증을 통과한 값만 넣어서 썼어요. 그대로 보내면 돼요.', { tag: 'Qwen API' });
+    if (n === 'rows') return buddy('search', '어려운 말은 쉽게 풀었어요. 원문은 버튼을 누르면 보여요.', { tag: 'AutoRAG 검색' });
+    if (n === 'calc' && ((r.editionSettlements || []).length || (r.scenarios || []).length)) return buddy('compare', (r.editionSettlements || []).length ? '기준이 바뀌기 전과 후에 금액이 달라서 둘 다 보여 드려요.' : '조건에 따라 금액이 달라져요. 내 경우를 확인해 보세요.', { tag: '코드' });
+    if (n === 'calc') return st.amount != null && !st.withheld ? buddy('calc', '계산은 AI가 아니라 코드가 했어요. 숫자마다 어디서 왔는지 적혀 있어요.', { tag: '코드' }) : buddy('question', '출처 없는 숫자가 있어서 계산을 멈췄어요.');
+    if (n === 'message') return buddy('write', '복사해서 그대로 보내면 돼요. 거절하면 1372에 상담해 보세요.', { tag: 'Qwen API' });
   }
   const goName = (n) => go(names.indexOf(n));
   function step(dir) {
@@ -293,61 +294,204 @@
     return String(v ?? '');
   }
 
-  function renderRows(r) {
-    const rows = r.rows || [];
-    if (!rows.length && !r.status) return;
-    available.add('rows');
-    const basis = rows.find((x) => x.role === 'basis') || rows[0];
-    const body = $('rowsBody');
-    if (!basis) { body.replaceChildren(h('p', { class: 'empty-note', text: r.statusReason || '원문 대조를 통과한 행이 없습니다.' })); return; }
-    const cols = String(basis.text || '').split(' | ');
-    const quote = cols.length >= 4
-      ? h('div', { class: 'quote' }, h('span', { class: 'cell dim', text: cols[0] }), h('span', { class: 'cell', text: cols[2] }), h('span', { class: 'cell sol', text: cols[3] }))
-      : h('div', { class: 'quote', text: basis.text });
-    const en = r.editionNotice || {};
-    const edition = en.needsCheck
-      ? h('div', { class: 'edition', style: 'border-color:#f0a43a;background:#fff7e6' }, h('span', { class: 'chip chip-warn', text: '적용 판 확인 필요' }), en.label || '계약일과 해지일이 개정 전후에 걸쳐 두 판을 나란히 보입니다.')
-      : h('div', { class: 'edition' }, h('span', { class: 'chip chip-ok', text: '현행판' }), `${basis.noticeNo || ''} · 시행 ${basis.effectiveDate || ''}`, en.revisionDate ? h('span', { class: 'chip chip-line', text: `개정일 ${en.revisionDate} 이후 계약` }) : null);
-    const others = rows.filter((x) => x !== basis).slice(0, 3);
-    body.replaceChildren(
-      h('div', { class: 'row-main' },
-        h('div', { class: 'row-tags' }, h('span', { class: 'chip ' + (basis.badge === '법령' ? 'chip-err' : 'chip-accent'), text: basis.badge || '권고 고시' }), basis.verdict ? h('span', { class: 'chip chip-ok', text: basis.verdict }) : null, lineChip(basis.relPath, basis.line)),
-        quote,
-        basis.reason ? h('p', { class: 'row-why', text: '왜 이 줄인가: ' + basis.reason }) : null),
-      edition,
-      others.length ? h('div', { class: 'others' }, '함께 확인한 줄', others.map((x) => h('span', { class: 'chip chip-line', text: `${x.badge || ''} ${baseName(x.relPath)}:${x.line}` }))) : null);
+  // ---------------------------------------------------------------- plain-language helpers (scenes 4-6)
+  const PLAIN_WORDS = [
+    [/소비자의?\s*(책임\s*있는|귀책)\s*사유로?\s*인한/g, '내 사정으로 인한'], [/사업자의?\s*귀책\s*사유로?\s*인한/g, '업체 사정으로 인한'],
+    [/소비자\s*사유/g, '내 사정'], [/사업자\s*사유/g, '업체 사정'], [/귀책\s*사유/g, '책임'], [/귀책/g, '책임'],
+    [/계약\s*해제|계약\s*해지/g, '계약 취소'], [/해제|해지/g, '취소'], [/이용\s*개시일?\s*이후/g, '이용을 시작한 뒤'],
+    [/이용\s*개시\s*전|이용\s*개시일?\s*이전/g, '이용을 시작하기 전'], [/개시/g, '시작'], [/사업자/g, '업체'], [/환급/g, '돌려받음'],
+    [/경과/g, '지난'], [/통보/g, '알림'], [/행이 상황과 대응합니다/g, '줄이 내 상황과 맞습니다'], [/행이/g, '줄이'], [/조문/g, '법 조항'],
+    [/상황문/g, '적어 주신 내용'], [/현행판/g, '최신 기준'], [/직전판/g, '바뀌기 전 기준'], [/(\d+)~(\d+)일 전 (알림 )?구간/g, '$1~$2일 전에 알린 경우'], [/두 판의 해당/g, '바뀌기 전과 후 기준의 해당'],
+  ];
+  const plain = (s) => PLAIN_WORDS.reduce((t, [re, to]) => t.replace(re, to), String(s ?? ''));
+  const FRAME_PLAIN = {
+    '이용 비례 공제': '쓴 기간만큼의 이용료와 위약금을 빼고, 나머지를 돌려받는 방식이에요.',
+    '남은 날 구간표': '취소를 알린 날이 행사일까지 며칠 남았는지에 따라 위약금 비율이 정해지는 방식이에요.',
+    '교습 경과 구간': '수업이 얼마나 진행됐는지에 따라 돌려받는 금액이 정해지는 방식이에요.',
+    '청약철회 전액 환급': '정해진 기간 안에 취소하면 낸 돈을 모두 돌려받는 방식이에요.',
+    '내용연수 감가': '쓴 기간만큼 물건 값을 깎고 남은 금액으로 계산하는 방식이에요.',
+  };
+  const framePlain = (f) => FRAME_PLAIN[f] || (/1일|일일/.test(f || '') ? '하루 요금에 쓴 날수를 곱한 금액을 빼고 돌려받는 방식이에요.' : '공식 기준에 적힌 비율과 금액으로 계산했어요.');
+  const AMOUNT_PLAIN = { '기준 환급액': '기준대로 돌려받을 금액', '기준 위약금': '기준대로 낼 위약금', '기준 받을 금액': '기준대로 받을 금액' };
+  const amountPlain = (st) => AMOUNT_PLAIN[st && st.amountLabel] || (st && st.amountLabel) || '기준대로 돌려받을 금액';
+  function plainName(n) {
+    const s = String(n || '');
+    if (/이용료|결제액|납부한 총|낸 금액|납부액/.test(s) && !/총비용/.test(s)) return '처음에 낸 돈';
+    if (/총비용/.test(s)) return '총비용';
+    if (/계약금/.test(s)) return '계약금';
+    if (/계약상 이용 기간|계약 일수|계약 기간/.test(s)) return '계약 기간';
+    if (/경과|이용한|사용한|쓴/.test(s)) return '이미 쓴 기간';
+    if (/남은 날/.test(s)) return '행사일까지 남은 날';
+    if (/위약금 비율|공제 비율/.test(s)) return '위약금 비율';
+    if (/배상 비율/.test(s)) return '배상 비율';
+    if (/1일|하루/.test(s)) return '하루 요금';
+    return s.replace(/\(.*?\)/g, '').trim() || s;
+  }
+  function plainValue(name, v) {
+    const s = String(name || '');
+    if (typeof v === 'string' && /\d+\/\d+/.test(v)) { const [a, b] = v.split('/').map(Number); return b ? `${+(a / b * 100).toFixed(2)}%` : v; }
+    if (typeof v === 'string') return v;
+    if (/횟수|회차/.test(s)) return `${num(v)}회`;
+    if (/일수|기간|남은 날|일\)|경과/.test(s) && !/요금/.test(s)) return `${num(v)}일`;
+    if (/비율/.test(s)) return `${v}%`;
+    return `${won(v)}원`;
+  }
+  function plainSrc(src) {
+    if (!src) return h('span', { class: 'ps ps-none', text: '출처 확인 안 됨' });
+    if (src.type === 'user') return h('span', { class: 'ps', text: '내가 적은 내용' });
+    if (src.type === 'line') return h('span', { class: 'ps ps-law', text: '공식 기준' });
+    if (src.type === 'evidence') return h('span', { class: 'ps ps-my', text: '내 자료 · ' + baseName(src.relPath || src.docName) });
+    if (src.type === 'derived') return h('span', { class: 'ps ps-calc', text: '자동 계산' });
+    return h('span', { class: 'ps', text: '기타' });
+  }
+  const shortDate = (d) => (d ? String(d).replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, dd) => `${y}년 ${+m}월 ${+dd}일`) : '');
+  const plainIndustry = (s) => { const m = String(s || '').match(/\(([^)]+)\)/); return m ? m[1] : String(s || ''); };
+
+  // a "show the source" toggle; O key toggles the one in the visible scene
+  function sourceToggle(label, panel) {
+    const btn = h('button', { type: 'button', class: 'src-toggle', 'aria-expanded': 'false' }, h('span', { class: 'st-ic', text: '▸' }), label);
+    panel.hidden = true; panel.classList.add('src-panel');
+    btn.addEventListener('click', () => { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden)); btn.classList.toggle('open', !panel.hidden); });
+    return [btn, panel];
+  }
+  addEventListener('keydown', (e) => {
+    if ((e.key === 'o' || e.key === 'O') && e.target.tagName !== 'TEXTAREA') { const b = document.querySelector('.scene.on .src-toggle'); if (b) b.click(); }
+  });
+  function rawQuote(row) {
+    const cols = String(row.text || '').split(' | ');
+    return h('div', { class: 'raw' },
+      h('div', { class: 'raw-head' }, h('span', { class: 'chip ' + (row.badge === '법령' || row.edition === 'law' ? 'chip-err' : 'chip-accent'), text: row.badge === '법령' || row.edition === 'law' ? '법률' : '공정위 기준' }),
+        row.edition === 'previous' ? h('span', { class: 'chip chip-warn', text: '바뀌기 전 기준' }) : null, lineChip(row.relPath, row.line)),
+      cols.length >= 4 ? h('p', { class: 'raw-text' }, h('span', { class: 'dim', text: cols[2] }), h('br'), h('b', { text: cols[3] })) : h('p', { class: 'raw-text', text: row.text }));
   }
 
-  function renderCalc(r) {
-    const st = r.settlement;
-    if (!st && !(r.editionSettlements || []).length) return;
-    available.add('calc');
-    const body = $('calcBody');
-    if (!st || st.withheld || st.amount == null) {
-      body.replaceChildren(h('div', { class: 'withheld' }, h('b', { text: '금액을 내지 않았습니다' }), (st && st.withheldReason) || r.statusReason || '출처를 확인하지 못한 숫자가 있어 계산하지 않습니다.'));
+  // ---------------------------------------------------------------- scene 4: the official standard, in plain words
+  function renderRows(r) {
+    if (!r.status) return;
+    available.add('rows');
+    const rows = r.rows || [];
+    const basis = rows.filter((x) => x.role === 'basis');
+    const main = basis[0] || rows.find((x) => x.role === 'law') || rows[0];
+    const body = $('rowsBody');
+    const st = r.settlement || (r.editionSettlements || [])[0]?.settlement || (r.scenarios || [])[0]?.settlement || {};
+    if (!main) {
+      body.replaceChildren(h('div', { class: 'plain-card big' }, h('p', { class: 'pc-k', text: r.status === '적용 대상 아님' ? '이 경우는 공식 기준을 적용할 수 없어요' : '맞는 기준을 찾지 못했어요' }), h('p', { class: 'pc-v', text: plain(r.statusReason) })));
       return;
     }
-    const isPenalty = st.amountLabel === '기준 위약금';
-    const rows = (st.inputs || []).map((i, k) => h('tr', { style: `transition-delay:${0.15 + k * 0.12}s` }, h('td', { text: i.name }), h('td', { class: 'v', text: num(i.value) }), h('td', {}, srcChip(i.source))));
-    const diff = st.difference;
-    body.replaceChildren(h('div', { class: 'calc-grid' },
-      h('div', { style: 'display:grid;gap:16px' },
-        st.formulaText ? h('div', { class: 'formula', text: st.formulaText }) : null,
-        h('table', { class: 'inputs' }, h('tbody', {}, rows)),
-        st.altNote ? h('p', { style: 'font-size:17px;color:#6b6b75', text: st.altNote }) : null),
-      h('div', { class: 'totals' },
-        h('div', { class: 'total big' }, h('div', { class: 'l', text: st.amountLabel || '기준 환급액' }), h('div', { class: 'v', text: won(st.amount) + '원' })),
-        st.vendorOffer != null ? h('div', { class: 'total' }, h('div', { class: 'l', text: isPenalty ? '업체가 청구한 금액' : '업체가 제시한 금액' }), h('div', { class: 'v', text: won(st.vendorOffer) + '원' })) : null,
-        diff != null ? h('div', { class: 'total diff' + (diff < 0 ? ' neg' : '') }, h('div', { class: 'l', text: diff >= 0 ? (isPenalty ? '기준보다 더 청구한 금액' : '기준보다 덜 준 금액') : '기준보다 많이 준 금액' }), h('div', { class: 'v', text: (diff >= 0 ? '+' : '−') + won(Math.abs(diff)) + '원' })) : null)));
+    const s = r.structured || {};
+    const en = r.editionNotice || {};
+    const myCase = h('div', { class: 'plain-card' }, h('p', { class: 'pc-k', text: '내 경우' }),
+      h('p', { class: 'pc-v' }, s.industryCandidates && s.industryCandidates[0] ? h('b', { text: plainIndustry(s.industryCandidates[0]) + ' · ' }) : null, plain(main.reason || r.statusReason)));
+    const how = h('div', { class: 'plain-card' }, h('p', { class: 'pc-k', text: '기준이 정한 계산 방법' }), h('p', { class: 'pc-v', text: framePlain(st.frame) }));
+    const which = en.needsCheck
+      ? h('div', { class: 'plain-card warn' }, h('p', { class: 'pc-k', text: '어느 기준인가요?' }), h('p', { class: 'pc-v', text: `계약은 기준이 바뀌기 전에, 취소는 ${shortDate(en.revisionDate)} 기준이 바뀐 뒤에 했어요. 그래서 바뀌기 전과 후의 기준을 함께 보여 드려요.` }))
+      : h('div', { class: 'plain-card' }, h('p', { class: 'pc-k', text: '어느 기준인가요?' }), h('p', { class: 'pc-v' }, main.edition === 'law' ? '관련 법률 조항' : `공정거래위원회 「소비자분쟁해결기준」 · ${shortDate(main.effectiveDate || en.revisionDate)}부터 적용 중인 최신 기준`));
+    const shown = (basis.length ? basis : [main]).concat(rows.filter((x) => x.role === 'law' && x !== main).slice(0, 2));
+    const [btn, panel] = sourceToggle('기준 원문 보기', h('div', {}, shown.map(rawQuote), h('p', { class: 'raw-note', text: '원문 그대로입니다. 파일 이름과 줄 번호로 직접 확인할 수 있어요.' })));
+    body.replaceChildren(h('div', { class: 'plain-grid' }, myCase, how, which), btn, panel);
   }
 
+  // ---------------------------------------------------------------- scene 5: the amount
+  function steps(st) {
+    const inputs = st.inputs || [];
+    const out = inputs.filter((i) => !/^위약금$/.test(i.name)).map((i) => ({ k: plainName(i.name), v: plainValue(i.name, i.value), src: i.source }));
+    // 이용 비례: spell out "쓴 만큼 빼는 돈" and the penalty so a reader can follow the subtraction
+    if (st.frame === '이용 비례 공제') {
+      const base = inputs.find((i) => /이용료|결제|납부/.test(i.name))?.value;
+      const total = inputs.find((i) => /계약상|계약 일수|계약 기간|계약 횟수/.test(i.name))?.value;
+      const used = inputs.find((i) => /경과|이용한|사용한/.test(i.name))?.value;
+      const pen = inputs.find((i) => /^위약금$/.test(i.name));
+      if ([base, total, used].every((x) => typeof x === 'number') && total > 0) {
+        // the code rounds once at the end; show the deduction that makes the listed lines add up to the amount
+        const exact = base * used / total;
+        const fit = typeof st.amount === 'number' ? base - (pen ? pen.value : 0) - st.amount : null;
+        const shown = fit != null && Math.abs(fit - exact) < 1 ? fit : Math.round(exact);
+        out.push({ k: '쓴 만큼 빼는 돈', v: `− ${won(shown)}원`, src: { type: 'derived' }, calc: true });
+      }
+      if (pen) out.push({ k: '위약금', v: `− ${won(pen.value)}원`, src: pen.source, calc: true });
+    }
+    return out;
+  }
+  function stepList(st) {
+    return h('ol', { class: 'steps-plain' }, steps(st).map((x, k) => h('li', { class: x.calc ? 'calc' : '', style: `transition-delay:${0.1 + k * 0.1}s` },
+      h('span', { class: 'sp-k', text: x.k }), h('span', { class: 'sp-v', text: x.v }), plainSrc(x.src))),
+      h('li', { class: 'total-line' }, h('span', { class: 'sp-k', text: amountPlain(st) }), h('span', { class: 'sp-v', text: won(st.amount) + '원' }), h('span')));
+  }
+  function detailPanel(sts) {
+    return h('div', {}, sts.map(({ title, st }) => h('div', { class: 'raw' },
+      title ? h('div', { class: 'raw-head' }, h('b', { text: title })) : null,
+      st.formulaText ? h('p', { class: 'formula-sm', text: st.formulaText }) : null,
+      h('ul', { class: 'src-list' }, (st.inputs || []).map((i) => h('li', {}, h('span', { text: i.name }), h('b', { text: num(i.value) }), srcChip(i.source)))))),
+      h('p', { class: 'raw-note', text: '계산은 AI가 아니라 프로그램 코드가 했어요. 출처를 확인하지 못한 숫자가 하나라도 있으면 금액을 내지 않아요.' }));
+  }
+  function verdictLine(st) {
+    const d = st.difference;
+    if (st.vendorOffer == null || d == null) return null;
+    const pen = st.amountLabel === '기준 위약금';
+    if (d === 0) return h('p', { class: 'verdict same', text: '업체 제시액이 기준과 같아요.' });
+    if (pen) return h('p', { class: 'verdict ' + (d > 0 ? 'bad' : 'ok') }, d > 0 ? ['업체가 기준보다 ', h('b', { text: won(d) + '원' }), ' 더 청구했어요'] : ['업체 청구액이 기준보다 ', h('b', { text: won(-d) + '원' }), ' 적어요']);
+    return h('p', { class: 'verdict ' + (d > 0 ? 'bad' : 'ok') }, d > 0 ? ['업체가 기준보다 ', h('b', { text: won(d) + '원' }), ' 적게 제시했어요'] : ['업체 제시액이 기준보다 ', h('b', { text: won(-d) + '원' }), ' 많아요']);
+  }
+  function renderCalc(r) {
+    if (!r.status) return;
+    const body = $('calcBody');
+    const st = r.settlement;
+    const eds = (r.editionSettlements || []).filter((e) => e.settlement && !e.settlement.withheld && e.settlement.amount != null);
+    const scs = (r.scenarios || []).filter((e) => e.settlement); // withheld branches stay visible as "확인 필요"
+    available.add('calc');
+    if (r.status === '적용 대상 아님') {
+      body.replaceChildren(h('div', { class: 'plain-card big' }, h('p', { class: 'pc-k', text: '이 경우는 계산하지 않아요' }), h('p', { class: 'pc-v', text: plain(r.statusReason) })));
+      return;
+    }
+    if (st && !st.withheld && st.amount != null) {
+      const pen = st.amountLabel === '기준 위약금';
+      const [btn, panel] = sourceToggle('계산식과 출처 자세히 보기', detailPanel([{ st }]));
+      body.replaceChildren(
+        h('div', { class: 'compare' },
+          st.vendorOffer != null ? h('div', { class: 'cmp vendor' }, h('p', { class: 'l', text: pen ? '업체가 청구한 금액' : '업체가 주겠다는 금액' }), h('p', { class: 'v', text: won(st.vendorOffer) + '원' })) : null,
+          st.vendorOffer != null ? h('div', { class: 'cmp-arrow', text: '→' }) : null,
+          h('div', { class: 'cmp std' }, h('p', { class: 'l', text: amountPlain(st) }), h('p', { class: 'v', text: won(st.amount) + '원' }))),
+        verdictLine(st),
+        h('div', { class: 'calc-lower' }, h('div', {}, h('p', { class: 'sub-h', text: '이렇게 계산했어요' }), stepList(st)), h('div', { class: 'calc-side' }, btn, panel)));
+      return;
+    }
+    if (eds.length || scs.length) {
+      const items = eds.length
+        ? eds.map((e) => ({ title: e.edition === 'previous' ? '바뀌기 전 기준이면' : '최신 기준이면', sub: `${shortDate(e.effectiveDate)}부터 적용`, st: e.settlement }))
+        : scs.map((e) => ({ title: e.label, sub: e.condition, st: e.settlement }));
+      const [btn, panel] = sourceToggle('계산식과 출처 자세히 보기', detailPanel(items.map((x) => ({ title: x.title, st: x.st }))));
+      body.replaceChildren(
+        h('div', { class: 'split' }, items.map((x) => { const ok = !x.st.withheld && x.st.amount != null; return h('div', { class: 'cmp std' + (x === items[0] ? '' : ' alt') }, h('p', { class: 'l', text: x.title }), h('p', { class: 'v' + (ok ? '' : ' v-tbd'), text: ok ? won(x.st.amount) + '원' : '확인 필요' }), h('p', { class: 'cmp-sub', text: ok ? `${amountPlain(x.st)} · ${x.sub || ''}` : plain(x.st.withheldReason || x.sub || '') })); })),
+        h('div', { class: 'split' }, items.map((x) => (!x.st.withheld && x.st.amount != null ? stepList(x.st) : h('div', { class: 'plain-card' }, h('p', { class: 'pc-k', text: '이 경우' }), h('p', { class: 'pc-v', style: 'font-size:20px', text: plain(x.sub || '') }))))),
+        h('p', { class: 'verdict same', text: eds.length ? '어느 기준을 적용할지는 계약 내용과 날짜를 함께 봐야 해서, 하나로 정하지 않고 둘 다 보여 드려요.' : '조건에 따라 금액이 달라져요. 내 경우에 맞는 쪽을 확인해 보세요.' }),
+        h('div', { class: 'calc-side' }, btn, panel));
+      return;
+    }
+    const miss = (st && st.missingInputs) || (r.structured && r.structured.missing) || [];
+    body.replaceChildren(h('div', { class: 'plain-card big warn' }, h('p', { class: 'pc-k', text: '아직 금액을 말씀드리기 어려워요' }), h('p', { class: 'pc-v', text: plain((st && st.withheldReason) || r.statusReason || '확인되지 않은 숫자가 있어서 계산하지 않았어요.') }),
+      miss.length ? h('p', { class: 'pc-miss' }, '이것만 알려 주시면 계산할 수 있어요: ', miss.map((m) => h('span', { class: 'chip chip-line', text: m }))) : null));
+  }
+
+  // ---------------------------------------------------------------- scene 6: what to send, what to do next
   function renderMessage(r) {
     if (r.partial || !r.message) return;
     available.add('message');
-    const list = (r.checklist || []).map((c) => h('li', {}, h('span', {}, c.item, c.official === false ? h('span', { class: 'to', text: ' (참고 자료)' }) : null)));
+    const copy = h('button', { type: 'button', class: 'copy-btn', text: '메시지 복사하기' });
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(r.message); copy.textContent = '복사했어요'; } catch { copy.textContent = '복사하지 못했어요'; }
+      setTimeout(() => { copy.textContent = '메시지 복사하기'; }, 1800);
+    });
+    const list = (r.checklist || []).map((c) => h('li', { text: c.item.replace(/\(참고 자료\)/, '') }));
     $('messageBody').replaceChildren(h('div', { class: 'msg-grid' },
-      h('div', { class: 'msg', text: r.message }),
-      h('div', { class: 'check' }, h('h4', { text: '1372 · 소비자24 접수 준비표' }), h('ul', { style: 'display:grid;gap:8px' }, list))));
+      h('div', { class: 'msg-col' }, h('div', { class: 'msg', text: r.message }), h('div', { class: 'msg-actions' }, copy, h('span', { class: 'msg-note', text: '확인된 숫자와 기준만 넣었어요. 그대로 보내도 돼요.' }))),
+      h('div', { class: 'next' },
+        h('h4', { text: '업체가 답이 없거나 거절하면' }),
+        h('ol', { class: 'next-steps' },
+          h('li', {}, h('b', { text: '답장을 저장해 두세요' }), h('span', { text: '문자·메신저·메일 모두 증거가 돼요.' })),
+          h('li', {}, h('b', { text: '1372 소비자상담센터에 상담' }), h('span', { text: '전화 1372 또는 온라인으로 상담받을 수 있어요.' })),
+          h('li', {}, h('b', { text: '소비자24에서 피해구제 신청' }), h('span', { text: '한국소비자원이 업체와의 합의를 도와줘요.' }))),
+        list.length ? h('div', { class: 'check' }, h('h5', { text: '접수할 때 챙길 것' }), h('ul', {}, list)) : null)),
+      h('p', { class: 'disclaimer', text: '공식 권고 기준을 적용한 결과예요. 법률 자문은 아니며, 개별 계약 내용에 따라 달라질 수 있어요.' }));
   }
 
   $('runBtn').addEventListener('click', run);
