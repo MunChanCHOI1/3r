@@ -3,7 +3,7 @@
 import * as corpusApi from './corpus.js';
 import { parseRatio, ratioInText } from './settle.js';
 
-/** deps are injectable for tests: { getLine, locateQuote, findQuote, numbersInLine } */
+/** deps are injectable for tests: { getLine, locateQuote, findQuote, findQuoteUnique, numbersInLine } */
 export function makeVerifier(deps = corpusApi) {
   const discarded = { quotes: 0, numbers: 0, notes: [] };
   const note = (s) => {
@@ -23,9 +23,17 @@ export function makeVerifier(deps = corpusApi) {
     if (!relPath || !Number.isInteger(n)) return fail('파일·줄 번호 없음');
     if (deps.getLine(relPath, n) == null) return fail('그 줄이 파일에 없음');
     if (!q || String(q).trim().length < 2) return fail('인용 문장 없음');
-    const at = deps.locateQuote(relPath, String(q), n, 1);
-    if (at == null) return fail('인용 문장이 그 줄 ±1줄에 없음');
-    return { ok: true, relPath, line: at, text: deps.getLine(relPath, at) };
+    let at = deps.locateQuote(relPath, String(q), n, 1);
+    if (at == null) {
+      // wrong line number, right text: accepted only when the quote is in exactly one line of that file.
+      // The line is then the one the text is in (the model's number is dropped and the change is noted).
+      const moved = deps.findQuoteUnique ? deps.findQuoteUnique(relPath, String(q)) : null;
+      if (moved == null) return fail(`인용 문장이 그 줄 ±1줄에 없고, 파일 안 한 줄로 특정되지도 않음: "${String(q).slice(0, 60)}"`);
+      discarded.relocated = (discarded.relocated || 0) + 1;
+      note(`${what} 줄 번호 고침: ${relPath}:${n} → ${moved} (인용 문장이 이 파일의 ${moved}번째 줄 한 곳에만 있음)`);
+      at = moved;
+    }
+    return { ok: true, relPath, line: at, text: deps.getLine(relPath, at), relocatedFrom: at !== n && Math.abs(at - n) > 1 ? n : null };
   }
 
   /** A line reference without a quote (e.g. a bracket row): the line must exist. */

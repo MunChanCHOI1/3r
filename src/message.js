@@ -198,7 +198,7 @@ export async function writeMessage(result) {
     user: `[검증된 자료 — 이 안의 내용만 사용]\n${facts}\n\n위 자료만으로 업체에 보낼 메시지 본문을 쓰세요.`,
     temperature: 0,
     maxTokens: 3000,
-    thinking: false, // honored once qwen.js supports it; ignored otherwise
+    thinking: false,
   });
   return sanitizeMessage(text);
 }

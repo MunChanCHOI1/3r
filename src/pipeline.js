@@ -1,7 +1,7 @@
 // Main path: structure (Qwen) -> retrieve (AutoRAG Lite) -> edition (code) -> lawcheck (code) ∥ judge (Qwen)
 // -> verify (code) -> settle (code) -> message (Qwen) -> report (AutoRAG recordReport).
 import { getCalls } from './calllog.js';
-import { loadCorpus, getFile, getLine, counterpartOf, findQuote, locateQuote, numbersInLine } from './corpus.js';
+import { loadCorpus, getFile, getLine, counterpartOf, findQuote, findQuoteUnique, locateQuote, numbersInLine } from './corpus.js';
 import { retrieve, buildBlocks, initRetriever } from './retrieve.js';
 import { structureCase, fallbackStructured } from './structure.js';
 import { judgeCase } from './judge.js';
@@ -35,6 +35,10 @@ const STEP_LABELS = {
 
 const badgeOf = (f) => (f?.edition === 'law' ? '법령' : '권고 고시');
 const squash = (t) => String(t ?? '').normalize('NFKC').replace(/[^\p{L}\p{N}/%]/gu, '');
+
+// A chosen table is read whole when it has fewer lines than this: a day-bracket table cut at the hit range
+// loses the far brackets (a case 23 days out saw only the rows from 19 days in). Longer tables keep hit ranges ±6.
+const GOSI_WHOLE_UNDER = Number(process.env.REFUND_WHOLE_TABLE_UNDER || 130);
 
 /** Merge hits of several queries and choose which files the judge reads. Pure given the corpus. */
 export function selectBlocks(hitLists, structured, { maxTables = 2, maxLawFiles = 2 } = {}) {
@@ -86,7 +90,7 @@ export function selectBlocks(hitLists, structured, { maxTables = 2, maxLawFiles 
   }
   const laws = [...lawFiles.values()].sort((a, b) => b.best + 0.25 * b.queries.size - (a.best + 0.25 * a.queries.size)).slice(0, maxLawFiles);
   const lawHits = laws.flatMap((g) => g.hits);
-  const blocks = [...buildBlocks(gosiHits, { pad: 6, wholeFileIfLinesUnder: 45 }), ...buildBlocks(lawHits, { pad: 1, wholeFileIfLinesUnder: 22 })];
+  const blocks = [...buildBlocks(gosiHits, { pad: 6, wholeFileIfLinesUnder: GOSI_WHOLE_UNDER }), ...buildBlocks(lawHits, { pad: 1, wholeFileIfLinesUnder: 22 })];
   return { blocks, tables: chosen.map((g) => ({ current: g.cur, previous: g.prev, score: Number(g.best.toFixed(3)) })) };
 }
 
@@ -610,7 +614,7 @@ export async function runCase(situationText, { onStep, onPartial, useMyData = fa
 
   // ---- 6. verify (code)
   const endVerify = begin('verify');
-  const v = makeVerifier({ getLine, locateQuote, findQuote, numbersInLine });
+  const v = makeVerifier({ getLine, locateQuote, findQuote, findQuoteUnique, numbersInLine });
   result.discarded = v.discarded;
   const ctx = { st, v, situation, judgeFrame: judged?.frame ?? null };
   const verifiedRows = [];
@@ -677,7 +681,7 @@ export async function runCase(situationText, { onStep, onPartial, useMyData = fa
         const idx = pf.lines.findIndex((l, i) => i >= 2 && squash(mainColumns(l)) === want);
         if (idx >= 0) {
           const row = { relPath: pf.relPath, line: idx + 1, text: pf.lines[idx] };
-          prev = { edition: 'previous', hasRow: true, file: pf, row, brackets: [], calc: cur.calc, settlement: computeCalc(cur.calc, row, { ...ctx, v: makeVerifier({ getLine, locateQuote, findQuote, numbersInLine }) }), pickedBy: 'code-text' };
+          prev = { edition: 'previous', hasRow: true, file: pf, row, brackets: [], calc: cur.calc, settlement: computeCalc(cur.calc, row, { ...ctx, v: makeVerifier({ getLine, locateQuote, findQuote, findQuoteUnique, numbersInLine }) }), pickedBy: 'code-text' };
         } else {
           prev = { edition: 'previous', hasRow: false, why: prev?.why || '직전판 파일에서 같은 문구의 줄을 찾지 못함', row: null, brackets: [], settlement: null, calc: null, file: pf };
         }

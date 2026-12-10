@@ -186,7 +186,7 @@ export async function structureCase(situation) {
     user: `상황문:\n"""\n${situation}\n"""\n\n위 상황문에서 변수를 뽑아 JSON 객체로만 답하세요.`,
     temperature: 0,
     maxTokens: 4000,
-    thinking: false, // honored once qwen.js supports it; ignored otherwise
+    thinking: false,
   });
   return normalizeStructured(raw, situation);
 }

@@ -1,0 +1,259 @@
+{
+  "id": "dev-08",
+  "set": "questions_dev",
+  "row": "4",
+  "runId": "4-dev-6c",
+  "at": "2026-12-10T07:03:21.674Z",
+  "questionSha256": "f0671ab1c15fe25dc39706641bdf73648d2481dc71042964383ceee0c1ca3c88",
+  "attempt": 1,
+  "ms": 93744,
+  "usage": {
+    "calls": 39,
+    "qwenCalls": 12,
+    "prompt_tokens": 54333,
+    "completion_tokens": 5833,
+    "total_tokens": 60166,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7lee2-d6om",
+    "startedAt": "2026-12-10T07:01:47.930Z",
+    "ms": 93744,
+    "situation": "웨딩플래너 업체랑 2026년 4월 5일에 스드메 패키지 2,750,000원 계약했어요. 계약금 550,000원은 온라인으로 계좌이체했고요. 스튜디오 촬영, 드레스 피팅, 메이크업 날짜는 아직 하나도 안 잡았어요. 근데 마음이 바뀌어서 2026년 5월 10일에 해지하겠다고 했더니 계약금은 환불 불가래요. 이런 경우엔 어떤 기준 적용돼요?",
+    "structured": {
+      "industryCandidates": [
+        "예식업",
+        "웨딩플래너업",
+        "혼수·예식서비스업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 550000,
+      "totalCost": 2750000,
+      "deposit": 550000,
+      "vendorOffer": 0,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2026-04-05",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-05-10",
+      "eventDate": null,
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": null,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": false,
+      "installmentMonths": null,
+      "usage": "스튜디오 촬영·드레스 피팅·메이크업 일정 미정, 이용 없음",
+      "vendorClaim": "계약금 환불 불가",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [],
+      "queries": {
+        "casual": "웨딩플래너 스드메 패키지 계약하고 마음 바뀌어서 해지했는데 계약금 55만원 환불 안 된대요",
+        "formal": "예식업 웨딩플래너 스드메 패키지 용역계약 소비자의 책임있는 사유로 인한 계약해제 시 계약금 환급 및 위약금 기준"
+      },
+      "daySources": {},
+      "droppedValues": []
+    },
+    "status": "정보·근거 부족",
+    "statusReason": "소비자 사정에 의한 스드메 패키지 계약해제로 예식업 소비자 귀책 구간표가 적용될 수 있으나, 예식예정일이 없어 해당 구간 줄을 정할 수 없습니다. 계약 15일 숙려기간(4/20)도 이미 경과했습니다.",
+    "toConfirm": [
+      "예식예정일(잔여일수 산정 기준)",
+      "서면 고지·동의한 계약추진비 유무",
+      "대체계약 발생 여부"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": true,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-028-예식업.txt",
+        "line": 9,
+        "text": "④ 예식업(1개 업종) | 예식업 | 2) 소비자의 귀책사유로 인한 계약해제 > - 예식일예정일로부터 150일전까지(∼150) 계약해제 통보 시 | ㅇ 계약금 환급. 다만 계약체결일로부터 15일 이후 계약해제시에는 ①계약체결 후 제공된 재화‧서비스에 한정해 ②사전에 서면으로 구체적 항목과 금액을 명시해 고지하고 ③소비자가 동의한 계약추진비를 공제할 수 있음 | * 예식일에 대체 계약이 발생했을 경우 계약금 환급 및 위약금 청구를 금지함 * 계약체결일로부터 15일 이내는 계약체결에 대한 숙려기간으로 보아 예식예정일로부터의 잔여일에 관계없이 언제든지 청약을 철회할 수 있음(계약금 환급 및 위약금 청구 금지)",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "예식예정일 미정으로 잔여일수 확인 필요",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-028-예식업.txt",
+        "line": 26,
+        "text": "[주] 1. 총비용이라 함은 연회비용(연회음식, 음주류 등)과 예식비용(예식장 대관료, 부대시설·부대서비스·부대물품 등 이용요금, 신부드레스, 화장, 사진·비디오 촬영 등)을 포함한 금액으로 계약 시 정한 실거래금액을 말함.",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "스드메 비용 포함 총비용 정의 줄",
+        "role": "definition"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-028-예식업.txt",
+        "line": 10,
+        "text": "④ 예식업(1개 업종) | 예식업 | 2) 소비자의 귀책사유로 인한 계약해제 > - 예식예정일로부터 60일전까지(149~60) 계약해제 통보 시 | ㅇ 계약금 환급 및 총비용의 10% 배상 | * 예식일에 대체 계약이 발생했을 경우 계약금 환급 및 위약금 청구를 금지함 * 계약체결일로부터 15일 이내는 계약체결에 대한 숙려기간으로 보아 예식예정일로부터의 잔여일에 관계없이 언제든지 청약을 철회할 수 있음(계약금 환급 및 위약금 청구 금지)",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "조건부",
+        "reason": "예식일까지 149~60일 남은 경우: 해지통보일이 예식예정일 149~60일전 구간",
+        "role": "basis"
+      }
+    ],
+    "settlement": null,
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "온라인 결제이나 계약일부터 35일이 지나 7일 기간 밖(표시·광고와 다른 경우의 기간은 따로 확인)",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [
+      {
+        "label": "예식일까지 150일 이상 남은 경우",
+        "condition": "해지통보일이 예식예정일 150일전 이전",
+        "settlement": {
+          "frame": "남은 날 구간표",
+          "formulaText": null,
+          "inputs": [],
+          "amount": null,
+          "amountAlt": null,
+          "altNote": null,
+          "amountLabel": null,
+          "vendorOffer": 0,
+          "difference": null,
+          "withheld": true,
+          "withheldReason": "예정일까지 남은 일수(통보일·예정일)가 상황문에 없어 구간을 고르지 않음",
+          "missingInputs": [
+            "통보일과 예정일(또는 예정일까지 남은 일수)"
+          ]
+        }
+      },
+      {
+        "label": "예식일까지 149~60일 남은 경우",
+        "condition": "해지통보일이 예식예정일 149~60일전 구간",
+        "settlement": {
+          "frame": "남은 날 구간표",
+          "formulaText": null,
+          "inputs": [],
+          "amount": null,
+          "amountAlt": null,
+          "altNote": null,
+          "amountLabel": null,
+          "vendorOffer": 0,
+          "difference": null,
+          "withheld": true,
+          "withheldReason": "예정일까지 남은 일수(통보일·예정일)가 상황문에 없어 구간을 고르지 않음",
+          "missingInputs": [
+            "통보일과 예정일(또는 예정일까지 남은 일수)"
+          ]
+        }
+      }
+    ],
+    "message": null,
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      32,
+      70
+    ],
+    "timings": {
+      "structure": 4410,
+      "retrieve": 75236,
+      "edition": 0,
+      "lawcheck": 2,
+      "judge": 14052,
+      "verify": 1,
+      "settle": 0,
+      "message": 0,
+      "report": 44
+    },
+    "evidence": null,
+    "judgeMode": "after-structure"
+  }
+}

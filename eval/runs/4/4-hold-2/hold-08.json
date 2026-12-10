@@ -1,0 +1,306 @@
+{
+  "id": "hold-08",
+  "set": "questions_holdout",
+  "row": "4",
+  "runId": "4-hold-2",
+  "at": "2026-12-10T07:12:25.782Z",
+  "questionSha256": "35f031e39ef739b13a9013af1ae91ae7b9823eb2832e80e70b237eaebbb654fa",
+  "attempt": 1,
+  "ms": 51198,
+  "usage": {
+    "calls": 38,
+    "qwenCalls": 18,
+    "prompt_tokens": 76855,
+    "completion_tokens": 8017,
+    "total_tokens": 84872,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7xz21-5q0n",
+    "startedAt": "2026-12-10T07:11:34.584Z",
+    "ms": 51197,
+    "situation": "피부관리실 환불 계산 관련해서 여쭤봅니다. 2026년 5월 4일에 10회 관리권을 600,000원에 현장 카드 일시불로 결제했고, 4개월 안에 쓰는 조건이었습니다. 4회 관리를 받았고, 이직하게 되어 다니기 어려워서 2026년 6월 15일에 그만두겠다고 말씀드렸어요. 관리실에서는 1회 정가 80,000원으로 계산해서 4회 320,000원과 위약금 60,000원을 빼고 220,000원을 주겠다고 합니다. 이 계산이 맞는지, 제가 얼마를 받아야 하는지 알고 싶습니다.",
+    "structured": {
+      "industryCandidates": [
+        "피부미용업",
+        "이용업",
+        "미용서비스업"
+      ],
+      "paymentMethod": "현장",
+      "amountPaid": 600000,
+      "totalCost": 600000,
+      "deposit": null,
+      "vendorOffer": 220000,
+      "vendorPenaltyClaim": 60000,
+      "contractDate": "2026-05-04",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-06-15",
+      "eventDate": null,
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": null,
+      "totalCount": 10,
+      "usedCount": 4,
+      "serviceStarted": true,
+      "installmentMonths": null,
+      "usage": "10회 관리권 중 4회 이용, 4개월 내 사용 조건",
+      "vendorClaim": "1회 정가 80,000원 기준으로 4회분 320,000원과 위약금 60,000원을 공제하고 220,000원 환급 제시",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [],
+      "queries": {
+        "casual": "피부관리실 10회권 60만원 결제하고 4회 쓰고 그만두는데 정가로 빼고 위약금까지 떼는 게 맞나요?",
+        "formal": "피부미용업 선불식 횟수제 용역 계약의 소비자의 책임있는 사유로 인한 계약해제 시 이용분 정가 공제 및 위약금 산정 기준과 환급액"
+      },
+      "daySources": {},
+      "droppedValues": []
+    },
+    "status": "적용 가능",
+    "statusReason": "피부미용업 10회 횟수제 계약을 소비자가 이직 사유로 해지했고 이미 4회 이용을 시작했으므로, 소비자 귀책·개시일 이후 줄이 정해집니다. 공통비고에 따라 이용횟수 해당금액 공제 후 총이용금액의 10%를 부담합니다.",
+    "toConfirm": [
+      "계약서에 별도 위약금·정가공제 특약이 있는지"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": false,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-050-미용업.txt",
+        "line": 8,
+        "text": "미용업(4개 업종) | ③피부미용업, ④모발미용업, ⑤네일서비스업, ⑥왁싱업 | 4) 소비자의 귀책사유로 인한 계약 해지 > - 개시일 이후 | o 소비자는 해지일까지의 이용일수에 해당하는 금액과 총 이용금액의 10% 부담 | * 비용을 사업자가 이미 수수한 경우에 사업자는 이미 수수한 비용에서 소비자 부담액을 공제한 나머지 금액을 소비자에게 환급함.",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "소비자 사정 해지, 개시(4회 이용) 이후",
+        "role": "basis"
+      },
+      {
+        "relPath": "law/law-방문판매법.txt",
+        "line": 10,
+        "text": "제31조(계약의 해지) 계속거래업자등과 계속거래등의 계약을 체결한 소비자는 계약기간 중 언제든지 계약을 해지할 수 있다. 다만, 다른 법률에 별도의 규정이 있거나 거래의 안전 등을 위하여 대통령령으로 정하는 경우에는 그러하지 아니하다.",
+        "title": "방문판매 등에 관한 법률",
+        "noticeNo": "법률 제22044호",
+        "effectiveDate": "2026-10-02",
+        "edition": "law",
+        "badge": "법령",
+        "verdict": "조건부",
+        "reason": "방문판매법 계속거래: 중도 해지 시 대금 환급을 제한하거나 위약금을 청구하는 약정이 있는지",
+        "role": "law"
+      },
+      {
+        "relPath": "gosi-continuing/01-별표-위약금.txt",
+        "line": 9,
+        "text": "[별표] 위약금 | 미용업 | - | 총계약대금의 10%",
+        "title": "계속거래 등의 해지·해제에 따른 위약금 및 대금의 환급에 관한 산정기준 [별표] 위약금",
+        "noticeNo": "공정거래위원회고시 제2019-9호",
+        "effectiveDate": "2019-11-19",
+        "edition": "continuing",
+        "badge": "권고 고시",
+        "verdict": "조건부",
+        "reason": "계속거래 고시: 고시 별표의 위약금 기준과 약정 위약금 비교",
+        "role": "law"
+      }
+    ],
+    "settlement": {
+      "frame": "이용 비례 공제",
+      "formulaText": "600,000 − 600,000 × 4/10 − 60,000",
+      "inputs": [
+        {
+          "name": "이용료(계약 시 낸 총 금액)",
+          "value": 600000,
+          "source": {
+            "type": "user"
+          }
+        },
+        {
+          "name": "경과 횟수",
+          "value": 4,
+          "source": {
+            "type": "user"
+          }
+        },
+        {
+          "name": "계약 횟수",
+          "value": 10,
+          "source": {
+            "type": "user"
+          }
+        },
+        {
+          "name": "위약금 비율",
+          "value": "10%",
+          "source": {
+            "type": "line",
+            "relPath": "gosi-2025-14/b2-050-미용업.txt",
+            "line": 8
+          }
+        },
+        {
+          "name": "위약금",
+          "value": 60000,
+          "source": {
+            "type": "derived",
+            "from": "이용료 × 10%"
+          }
+        }
+      ],
+      "amount": 300000,
+      "amountAlt": null,
+      "altNote": null,
+      "amountLabel": "기준 환급액",
+      "rounding": {
+        "floor": 300000,
+        "round": 300000
+      },
+      "vendorOffer": 220000,
+      "difference": 80000,
+      "differenceAlt": null,
+      "withheld": false,
+      "withheldReason": null,
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "적용 조건 충족",
+        "reason": "1개월 이상 계속 공급하는 계약으로 적혀 있음",
+        "rows": [
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 10,
+            "text": "제31조(계약의 해지) 계속거래업자등과 계속거래등의 계약을 체결한 소비자는 계약기간 중 언제든지 계약을 해지할 수 있다. 다만, 다른 법률에 별도의 규정이 있거나 거래의 안전 등을 위하여 대통령령으로 정하는 경우에는 그러하지 아니하다.",
+            "title": "방문판매 등에 관한 법률"
+          },
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 11,
+            "text": "제32조(계약 해지 또는 해제의 효과와 위약금 등) ① 계속거래업자등은 자신의 책임이 없는 사유로 계속거래등의 계약이 해지 또는 해제된 경우 소비자에게 해지 또는 해제로 발생하는 손실을 현저하게 초과하는 위약금을 청구하여서는 아니 되고, 가입비나 그 밖에 명칭에 상관없이 실제 공급된 재화등의 대가를 초과하여 수령한 대금의 환급을 부당하게 거부하여서는 아니 된다.",
+            "title": "방문판매 등에 관한 법률"
+          }
+        ],
+        "toConfirm": "중도 해지 시 대금 환급을 제한하거나 위약금을 청구하는 약정이 있는지"
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "적용 조건 충족",
+        "reason": "계속거래 고시 별표의 업종 칸(미용업)에 해당할 수 있음",
+        "rows": [
+          {
+            "relPath": "gosi-continuing/01-별표-위약금.txt",
+            "line": 9,
+            "text": "[별표] 위약금 | 미용업 | - | 총계약대금의 10%",
+            "title": "계속거래 등의 해지·해제에 따른 위약금 및 대금의 환급에 관한 산정기준 [별표] 위약금"
+          },
+          {
+            "relPath": "gosi-continuing/00-본문.txt",
+            "line": 7,
+            "text": "제4조(위약금 청구 기준) ① 계약이 사업자의 귀책사유 없이 해지 또는 해제된 경우 사업자는 소비자에게 위약금을 청구할 수 있다. 이때 위약금은 별표의 금액을 초과하지 못한다.",
+            "title": "계속거래 등의 해지·해제에 따른 위약금 및 대금의 환급에 관한 산정기준"
+          }
+        ],
+        "toConfirm": "고시 별표의 위약금 기준과 약정 위약금 비교"
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "일시불 결제로 적혀 있음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "안녕하세요, 계약 해지에 따른 환급 금액과 관련하여 확인을 요청드립니다.\n\n저는 2026년 5월 4일 계약을 체결하고 2026년 6월 15일 해지를 통보하였으며, 귀사에서 1회 정가 80,000원 기준으로 4회분 320,000원과 위약금 60,000원을 공제한 220,000원 환급을 제시해 주셨습니다. 소비자분쟁해결기준 별표 2 품목별 해결기준(공정거래위원회고시 제2025-14호, 시행 2025-12-18)에는 \"미용업(4개 업종) | ③피부미용업, ④모발미용업, ⑤네일서비스업, ⑥왁싱업 | 4) 소비자의 귀책사유로 인한 계약 해지 > - 개시일 이후 | o 소비자는 해지일까지의 이용일수에 해당하는 금액과 총 이용금액의 10% 부담\"이라고 명시되어 있습니다. 해당 기준에 따라 산출한 기준 환급액(공정위 고시 기준)은 300,000원이며, 귀사 제시액 220,000원과의 차이는 80,000원입니다. 아울러 본 계약이 방문판매법상 계속거래에 해당하는 경우 중도 해지 시 대금 환급을 제한하거나 위약금을 청구하는 약정이 있는지 함께 확인 부탁드립니다. 귀사에서 적용하신 공제 기준과 산출 근거를 안내해 주시면 감사하겠습니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      31,
+      68
+    ],
+    "timings": {
+      "structure": 9222,
+      "retrieve": 27176,
+      "edition": 0,
+      "judge": 0,
+      "verify": 1,
+      "settle": 0,
+      "lawcheck": 10625,
+      "message": 4131,
+      "report": 43
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-050-미용업.txt",
+      "line": 8,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

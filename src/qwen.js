@@ -17,6 +17,20 @@ export function modelFor(purpose) {
   return (hit && process.env[hit[1]]) || QWEN_MODEL;
 }
 
+// Thinking per step. A call passes thinking:false for steps that only copy values out of the text
+// (structuring, the vendor message); the row judge keeps the model default.
+// QWEN_THINK_STRUCTURE / _JUDGE / _MESSAGE / _EVIDENCE = on | off | <token budget> overrides the call's choice.
+export function thinkingFor(purpose, thinking) {
+  const hit = STEP_ENV.find(([re]) => re.test(String(purpose || '')));
+  const env = hit ? process.env[hit[1].replace('QWEN_MODEL_', 'QWEN_THINK_')] : null;
+  const v = env != null && env !== '' ? env : thinking;
+  if (v === false || v === 'off' || v === '0') return { enable_thinking: false };
+  if (v === true || v === 'on') return { enable_thinking: true };
+  const n = Number(v);
+  if (Number.isInteger(n) && n > 0) return { enable_thinking: true, thinking_budget: n };
+  return {};
+}
+
 const TIMEOUT_MS = Number(process.env.QWEN_TIMEOUT_MS || 120000);
 const MAX_ATTEMPTS = 4;
 const BACKOFF_MS = [1000, 3000, 8000];
@@ -82,7 +96,11 @@ async function chat({ purpose, system, user, temperature = 0, maxTokens, json, t
   const model = modelFor(purpose);
   const body = { model, messages, temperature };
   if (maxTokens) body.max_tokens = maxTokens;
-  if (json) body.response_format = { type: 'json_object' };
+  Object.assign(body, thinkingFor(purpose, thinking));
+  // Measured on qwen4-max (2026-12-10): with thinking off, response_format json_object returns only the first
+  // array of the object (16 tokens) and stops. Without it the same prompt returns the whole object, so the
+  // format is left to the prompt and parseJSONLoose when thinking is off.
+  if (json && body.enable_thinking !== false) body.response_format = { type: 'json_object' };
 
   let lastError;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
@@ -91,7 +109,7 @@ async function chat({ purpose, system, user, temperature = 0, maxTokens, json, t
       const out = await postOnce(body);
       logCall({
         kind: 'qwen', model, purpose, ms: performance.now() - t0, ok: true, usage: out.usage,
-        meta: { attempt, json: !!json, finishReason: out.finishReason },
+        meta: { attempt, json: !!json, finishReason: out.finishReason, thinking: body.enable_thinking === false ? 'off' : body.thinking_budget ?? 'default' },
       });
       return out;
     } catch (e) {

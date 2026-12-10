@@ -111,7 +111,10 @@ export function normalizeText(s) {
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[\s​﻿]+/g, '')
-    .replace(/[^\p{L}\p{N}/%]/gu, '');
+    .replace(/[^\p{L}\p{N}/%]/gu, '')
+    // list marks written with lone jamo ("ㅇ 반환금액 환급", "ㆍ 계약내용이 …") are letters to Unicode but bullets in
+    // the tables; a quote that leaves the bullet out is the same text. Words use composed syllables, never lone jamo.
+    .replace(/[\u1100-\u11FF\u3130-\u318F]/g, '');
 }
 
 function normLines(f) {
@@ -178,6 +181,25 @@ export function findQuote(relPath, quote) {
     if (lineHas(nl[i], parts)) return i + 1;
   }
   return null;
+}
+
+/**
+ * Line number when the quote is found in exactly ONE line of the file, else null (absent, or in two or more lines).
+ * Used to correct a wrong line number: the text decides the line, never the other way round.
+ */
+export function findQuoteUnique(relPath, quote) {
+  const f = rec(relPath);
+  if (!f) return null;
+  const parts = quoteParts(quote);
+  if (!parts.length || Math.max(...parts.map((p) => p.length)) < MIN_QUOTE) return null;
+  const nl = normLines(f);
+  let found = null;
+  for (let i = 0; i < nl.length; i++) {
+    if (!lineHas(nl[i], parts)) continue;
+    if (found != null) return null;
+    found = i + 1;
+  }
+  return found;
 }
 
 /**

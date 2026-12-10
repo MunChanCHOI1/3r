@@ -1,0 +1,344 @@
+{
+  "id": "hold-e02",
+  "set": "questions_holdout_edition",
+  "row": "4",
+  "runId": "4-hold-2",
+  "at": "2026-12-10T07:13:23.450Z",
+  "questionSha256": "a92d247bec9c98d2c8a973b448d6f21a2a5ffe22cfe5493dc15d609c6e03c054",
+  "attempt": 1,
+  "ms": 42104,
+  "usage": {
+    "calls": 30,
+    "qwenCalls": 12,
+    "prompt_tokens": 58600,
+    "completion_tokens": 5891,
+    "total_tokens": 64491,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7zekj-3rvg",
+    "startedAt": "2026-12-10T07:12:41.347Z",
+    "ms": 42104,
+    "situation": "2025년 11월 20일에 여행사 대리점에서 스페인 9일 패키지여행을 1인 2,450,000원에 계약했고, 그 자리에서 전액 카드 일시불로 결제했습니다. 출발일은 2026년 1월 21일이었습니다. 그런데 회사 사정으로 휴가가 취소되어 2026년 1월 6일, 출발 15일 전에 여행사에 취소를 요청했습니다. 여행사에서는 취소료 15%인 367,500원을 빼고 2,082,500원을 환불해 준다고 합니다. 여행사가 말한 취소료가 맞는 건지 궁금합니다.",
+    "structured": {
+      "industryCandidates": [
+        "국외여행업",
+        "여행업",
+        "관광진흥법상 여행업"
+      ],
+      "paymentMethod": "현장",
+      "amountPaid": 2450000,
+      "totalCost": 2450000,
+      "deposit": null,
+      "vendorOffer": 2082500,
+      "vendorPenaltyClaim": 367500,
+      "contractDate": "2025-11-20",
+      "startDate": "2026-01-21",
+      "endDate": null,
+      "cancelDate": "2026-01-06",
+      "eventDate": "2026-01-21",
+      "contractDays": 9,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": 15,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": false,
+      "installmentMonths": null,
+      "usage": "스페인 9일 패키지여행 1인 계약, 출발 전 취소로 미이용",
+      "vendorClaim": "취소료 15%인 367,500원 공제 후 2,082,500원 환불 제시",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [],
+      "queries": {
+        "casual": "패키지여행 출발 15일 전에 취소하면 취소료 15% 떼는 게 맞나요?",
+        "formal": "국외여행 표준약관 국외여행계약 해제 및 손해배상액 기준 소비자의 책임있는 사유로 인한 계약해제 위약금 환급"
+      },
+      "daySources": {
+        "contractDays": {
+          "type": "user"
+        },
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-01-06~예정일 2026-01-21"
+        }
+      },
+      "droppedValues": []
+    },
+    "status": "적용 가능",
+    "statusReason": "스페인 국외 패키지여행을 소비자 사정으로 출발 15일 전에 해제 요청한 사건으로, 여행자 해제 요청의 19~10일 구간 줄이 정해집니다.",
+    "toConfirm": [
+      "계약서에 별도 취소료 특약이 있는지"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": true,
+      "straddle": true,
+      "rowsDiffer": false,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-032-여행업.txt",
+        "line": 43,
+        "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 10일전까지(19∼10) 통보 시 | ㅇ 여행요금의 15% 배상 | * 정부의 명령은 외교부가 발령하는 여행경보 3단계(철수권고)와 4단계(여행금지)를 말함",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "국외여행 여행자 해제, 출발 15일전은 19~10 구간",
+        "role": "basis"
+      }
+    ],
+    "settlement": {
+      "frame": "남은 날 구간표",
+      "formulaText": "2,450,000 − 2,450,000 × 15%",
+      "inputs": [
+        {
+          "name": "여행요금",
+          "value": 2450000,
+          "source": {
+            "type": "user"
+          }
+        },
+        {
+          "name": "공제 비율",
+          "value": "15%",
+          "source": {
+            "type": "line",
+            "relPath": "gosi-2025-14/b2-032-여행업.txt",
+            "line": 43
+          }
+        }
+      ],
+      "amount": 2082500,
+      "amountAlt": null,
+      "altNote": "낸 돈 전액에서 원문 행의 위약금 비율을 뺀 금액",
+      "amountLabel": "기준 환급액",
+      "rounding": {
+        "floor": 2082500,
+        "round": 2082500
+      },
+      "vendorOffer": 2082500,
+      "difference": 0,
+      "differenceAlt": null,
+      "withheld": false,
+      "withheldReason": null,
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": {
+      "current": {
+        "relPath": "gosi-2025-14/b2-032-여행업.txt",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "rows": [
+          {
+            "line": 41,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 30일전까지( ∼30) 통보 시 | ㅇ 계약금 환급 | * 정부의 명령은 외교부가 발령하는 여행경보 3단계(철수권고)와 4단계(여행금지)를 말함",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 30일전까지( ∼30) 통보 시 | ㅇ 계약금 환급",
+            "isMine": false,
+            "isNextBoundary": false
+          },
+          {
+            "line": 42,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 20일전까지(29∼20) 통보 시 | ㅇ 여행요금의 10% 배상 | * 정부의 명령은 외교부가 발령하는 여행경보 3단계(철수권고)와 4단계(여행금지)를 말함",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 20일전까지(29∼20) 통보 시 | ㅇ 여행요금의 10% 배상",
+            "isMine": false,
+            "isNextBoundary": false
+          },
+          {
+            "line": 43,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 10일전까지(19∼10) 통보 시 | ㅇ 여행요금의 15% 배상 | * 정부의 명령은 외교부가 발령하는 여행경보 3단계(철수권고)와 4단계(여행금지)를 말함",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 10일전까지(19∼10) 통보 시 | ㅇ 여행요금의 15% 배상",
+            "isMine": true,
+            "isNextBoundary": false
+          },
+          {
+            "line": 44,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 8일전까지( 9∼ 8) 통보 시 | ㅇ 여행요금의 20% 배상 | * 정부의 명령은 외교부가 발령하는 여행경보 3단계(철수권고)와 4단계(여행금지)를 말함",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 8일전까지( 9∼ 8) 통보 시 | ㅇ 여행요금의 20% 배상",
+            "isMine": false,
+            "isNextBoundary": true
+          },
+          {
+            "line": 45,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 1일전까지( 7∼ 1) 통보 시 | ㅇ 여행요금의 30% 배상 | * 정부의 명령은 외교부가 발령하는 여행경보 3단계(철수권고)와 4단계(여행금지)를 말함",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 1일전까지( 7∼ 1) 통보 시 | ㅇ 여행요금의 30% 배상",
+            "isMine": false,
+            "isNextBoundary": false
+          },
+          {
+            "line": 46,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행 당일 통보 시 | ㅇ 여행요금의 50% 배상 | * 정부의 명령은 외교부가 발령하는 여행경보 3단계(철수권고)와 4단계(여행금지)를 말함",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행 당일 통보 시 | ㅇ 여행요금의 50% 배상",
+            "isMine": false,
+            "isNextBoundary": false
+          }
+        ]
+      },
+      "previous": {
+        "relPath": "gosi-2024-32/b2-032-여행업.txt",
+        "noticeNo": "공정거래위원회고시 제2024-32호",
+        "effectiveDate": "2024-12-27",
+        "rows": [
+          {
+            "line": 41,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 30일전까지( ∼30) 통보 시 | ㅇ 계약금 환급 | ",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 30일전까지( ∼30) 통보 시 | ㅇ 계약금 환급",
+            "isMine": false,
+            "isNextBoundary": false
+          },
+          {
+            "line": 42,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 20일전까지(29∼20) 통보 시 | ㅇ 여행요금의 10% 배상 | ",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 20일전까지(29∼20) 통보 시 | ㅇ 여행요금의 10% 배상",
+            "isMine": false,
+            "isNextBoundary": false
+          },
+          {
+            "line": 43,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 10일전까지(19∼10) 통보 시 | ㅇ 여행요금의 15% 배상 | ",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 10일전까지(19∼10) 통보 시 | ㅇ 여행요금의 15% 배상",
+            "isMine": true,
+            "isNextBoundary": false
+          },
+          {
+            "line": 44,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 8일전까지( 9∼ 8) 통보 시 | ㅇ 여행요금의 20% 배상 | ",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 8일전까지( 9∼ 8) 통보 시 | ㅇ 여행요금의 20% 배상",
+            "isMine": false,
+            "isNextBoundary": true
+          },
+          {
+            "line": 45,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 1일전까지( 7∼ 1) 통보 시 | ㅇ 여행요금의 30% 배상 | ",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행개시 1일전까지( 7∼ 1) 통보 시 | ㅇ 여행요금의 30% 배상",
+            "isMine": false,
+            "isNextBoundary": false
+          },
+          {
+            "line": 46,
+            "text": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행 당일 통보 시 | ㅇ 여행요금의 50% 배상 | ",
+            "short": "여행업(2개 업종) | ④ 국외여행 | 1) 여행취소로 인한 피해 > - 여행자의 여행계약 해제 요청이 있는 경우 > ㆍ 여행 당일 통보 시 | ㅇ 여행요금의 50% 배상",
+            "isMine": false,
+            "isNextBoundary": false
+          }
+        ]
+      },
+      "nextBoundary": {
+        "date": "2026-01-12",
+        "daysFromNow": 6,
+        "line": 44,
+        "text": "6일 뒤(2026-01-12)부터 20%"
+      }
+    },
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "일시불 결제로 적혀 있음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": null,
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      83,
+      112
+    ],
+    "timings": {
+      "structure": 6145,
+      "retrieve": 35920,
+      "edition": 0,
+      "judge": 0,
+      "verify": 26,
+      "settle": 0,
+      "lawcheck": 27,
+      "message": 0,
+      "report": 12
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-032-여행업.txt",
+      "line": 43,
+      "type": "gosi"
+    },
+    "messageNote": "업체 제시액이 기준 환급액(공정위 고시 기준)보다 적지 않아 보낼 메시지를 만들지 않았습니다."
+  }
+}

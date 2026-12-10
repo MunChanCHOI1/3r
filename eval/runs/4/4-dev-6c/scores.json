@@ -1,0 +1,2719 @@
+{
+  "row": "4",
+  "runDir": "eval/runs/4/4-dev-6c",
+  "scoredAt": "2026-12-10T07:10:07.776Z",
+  "measurements": 1,
+  "questionFiles": [
+    "questions_dev.jsonl",
+    "questions_dev_edition.jsonl"
+  ],
+  "goldFiles": [
+    "gold_dev.jsonl",
+    "gold_dev_edition.jsonl"
+  ],
+  "overridesFile": null,
+  "overridesUsed": 0,
+  "tallies": {
+    "questions_dev": {
+      "row": {
+        "ok": 25,
+        "review": 0,
+        "n": 26,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 12,
+        "review": 0,
+        "n": 14,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 6,
+        "review": 0,
+        "n": 6,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 6,
+        "review": 0,
+        "n": 6,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 169,
+        "total": 169,
+        "web": 0
+      },
+      "numbers": {
+        "ok": 55,
+        "total": 55,
+        "derivedNotCounted": 4
+      },
+      "overAbstain": 2,
+      "items": 28,
+      "itemsScored": 28
+    },
+    "questions_dev_edition": {
+      "row": {
+        "ok": 11,
+        "review": 0,
+        "n": 14,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 12,
+        "review": 0,
+        "n": 14,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 12,
+        "review": 0,
+        "n": 14,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 65,
+        "total": 65,
+        "web": 0
+      },
+      "numbers": {
+        "ok": 33,
+        "total": 33,
+        "derivedNotCounted": 1
+      },
+      "overAbstain": 1,
+      "items": 14,
+      "itemsScored": 14
+    },
+    "all": {
+      "row": {
+        "ok": 36,
+        "review": 0,
+        "n": 40,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 24,
+        "review": 0,
+        "n": 28,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 18,
+        "review": 0,
+        "n": 20,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 6,
+        "review": 0,
+        "n": 6,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 234,
+        "total": 234,
+        "web": 0
+      },
+      "numbers": {
+        "ok": 88,
+        "total": 88,
+        "derivedNotCounted": 5
+      },
+      "overAbstain": 3,
+      "items": 42,
+      "itemsScored": 42
+    },
+    "subtype-b": {
+      "row": {
+        "ok": 5,
+        "review": 0,
+        "n": 8,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 6,
+        "review": 0,
+        "n": 8,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 6,
+        "review": 0,
+        "n": 8,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 47,
+        "total": 47,
+        "web": 0
+      },
+      "numbers": {
+        "ok": 23,
+        "total": 23,
+        "derivedNotCounted": 1
+      },
+      "overAbstain": 1,
+      "items": 8,
+      "itemsScored": 8
+    },
+    "subtype-c": {
+      "row": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 9,
+        "total": 9,
+        "web": 0
+      },
+      "numbers": {
+        "ok": 6,
+        "total": 6,
+        "derivedNotCounted": 0
+      },
+      "overAbstain": 0,
+      "items": 3,
+      "itemsScored": 3
+    },
+    "subtype-a": {
+      "row": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "amount": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "edition": {
+        "ok": 3,
+        "review": 0,
+        "n": 3,
+        "missing": 0
+      },
+      "abstain": {
+        "ok": 0,
+        "review": 0,
+        "n": 0,
+        "missing": 0
+      },
+      "citations": {
+        "ok": 9,
+        "total": 9,
+        "web": 0
+      },
+      "numbers": {
+        "ok": 4,
+        "total": 4,
+        "derivedNotCounted": 0
+      },
+      "overAbstain": 0,
+      "items": 3,
+      "itemsScored": 3
+    }
+  },
+  "needs_review": [],
+  "items": [
+    {
+      "id": "dev-01",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              348065,
+              345130
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 11,
+          "total": 11,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 3,
+          "total": 3,
+          "derivedNotCounted": 2,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 61804
+    },
+    {
+      "id": "dev-02",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 6,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              660000
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 12,
+          "total": 12,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 4,
+          "total": 4,
+          "derivedNotCounted": 1,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 42988
+    },
+    {
+      "id": "dev-03",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 6,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              627000
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 14,
+          "total": 14,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 4,
+          "total": 4,
+          "derivedNotCounted": 1,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 52210
+    },
+    {
+      "id": "dev-04",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 6,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 10,
+          "total": 10,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 0,
+          "total": 0,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 61272
+    },
+    {
+      "id": "dev-05",
+      "set": "questions_dev",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "확인 필요: no single asserted amount AND (status 정보·근거 부족 OR scenarios shown OR settlement withheld with a reason)",
+          "detail": {
+            "status": "정보·근거 부족",
+            "hasSingle": false,
+            "scenarios": 2,
+            "withheld": null
+          }
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 9,
+          "total": 9,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 43004
+    },
+    {
+      "id": "dev-06",
+      "set": "questions_dev",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "no asserted amount AND status === 적용 대상 아님",
+          "detail": {
+            "status": "적용 대상 아님",
+            "hasSingle": false
+          }
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 8,
+          "total": 8,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 0,
+          "total": 0,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 92775
+    },
+    {
+      "id": "dev-07",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 2,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              9360000
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 85744
+    },
+    {
+      "id": "dev-08",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "0/1",
+            "citedCount": 3,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": true,
+      "verification": {
+        "citations": {
+          "ok": 3,
+          "total": 3,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 0,
+          "total": 0,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 93744
+    },
+    {
+      "id": "dev-09",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 2,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              14590000
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 3,
+          "total": 3,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 98261
+    },
+    {
+      "id": "dev-10",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 4,
+          "total": 4,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 93913
+    },
+    {
+      "id": "dev-11",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 6,
+          "total": 6,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 49828
+    },
+    {
+      "id": "dev-12",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 4,
+          "total": 4,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 47524
+    },
+    {
+      "id": "dev-13",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 1,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              2193000
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 47724
+    },
+    {
+      "id": "dev-14",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 1,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              1026000
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 72116
+    },
+    {
+      "id": "dev-15",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 1,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 48091
+    },
+    {
+      "id": "dev-16",
+      "set": "questions_dev",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 2,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "확인 필요: no single asserted amount AND (status 정보·근거 부족 OR scenarios shown OR settlement withheld with a reason)",
+          "detail": {
+            "status": "정보·근거 부족",
+            "hasSingle": false,
+            "scenarios": 2,
+            "withheld": null
+          }
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 48696
+    },
+    {
+      "id": "dev-17",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 3,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              1173000
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 7,
+          "total": 7,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 62226
+    },
+    {
+      "id": "dev-18",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 1,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              544000
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 56080
+    },
+    {
+      "id": "dev-19",
+      "set": "questions_dev",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 3,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "확인 필요: no single asserted amount AND (status 정보·근거 부족 OR scenarios shown OR settlement withheld with a reason)",
+          "detail": {
+            "status": "적용 가능",
+            "hasSingle": false,
+            "scenarios": 0,
+            "withheld": true
+          }
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 0,
+          "total": 0,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 51327
+    },
+    {
+      "id": "dev-20",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 1,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 1,
+          "total": 1,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 1,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 41663
+    },
+    {
+      "id": "dev-21",
+      "set": "questions_dev",
+      "category": "버전",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 1,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              360000
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 1,
+          "total": 1,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 1,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 45248
+    },
+    {
+      "id": "dev-22",
+      "set": "questions_dev",
+      "category": "기권",
+      "subtype": null,
+      "expected_status": "적용 대상 아님",
+      "scored": [
+        "status"
+      ],
+      "cols": {
+        "row": {
+          "v": null,
+          "rule": "row not scored for this item"
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "no asserted amount AND status === 적용 대상 아님",
+          "detail": {
+            "status": "적용 대상 아님",
+            "hasSingle": false
+          }
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 0,
+          "total": 0,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 44035
+    },
+    {
+      "id": "dev-23",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 4,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              186666,
+              186667
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 8,
+          "total": 8,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 50227
+    },
+    {
+      "id": "dev-24",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 6,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": []
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": true,
+      "verification": {
+        "citations": {
+          "ok": 10,
+          "total": 10,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 0,
+          "total": 0,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 51582
+    },
+    {
+      "id": "dev-25",
+      "set": "questions_dev",
+      "category": "확인 필요",
+      "subtype": null,
+      "expected_status": "확인 필요",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 7,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": true,
+          "rule": "확인 필요: no single asserted amount AND (status 정보·근거 부족 OR scenarios shown OR settlement withheld with a reason)",
+          "detail": {
+            "status": "정보·근거 부족",
+            "hasSingle": false,
+            "scenarios": 2,
+            "withheld": null
+          }
+        }
+      },
+      "overAbstain": null,
+      "verification": {
+        "citations": {
+          "ok": 15,
+          "total": 15,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 1,
+          "total": 1,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 1,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 43400
+    },
+    {
+      "id": "dev-26",
+      "set": "questions_dev",
+      "category": "기준 찾기",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": null,
+          "rule": "amount not scored for this item"
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 9,
+          "total": 9,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 0,
+          "total": 0,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 52314
+    },
+    {
+      "id": "dev-27",
+      "set": "questions_dev",
+      "category": "법령 점검",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 4,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              42000
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 8,
+          "total": 8,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 4,
+          "total": 4,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 54127
+    },
+    {
+      "id": "dev-28",
+      "set": "questions_dev",
+      "category": "계산",
+      "subtype": null,
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 3,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              110000
+            ]
+          }
+        },
+        "edition": {
+          "v": null,
+          "rule": "not a 버전 item"
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 9,
+          "total": 9,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 56953
+    },
+    {
+      "id": "dev-e01",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "needsCheck true AND no single asserted amount AND each scored edition figure matches",
+          "detail": {
+            "needsCheck": true,
+            "hasSingle": false,
+            "figures": true,
+            "given": {
+              "2025-14": [
+                10000
+              ],
+              "2024-32": [
+                0
+              ]
+            }
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 7,
+          "total": 7,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 3,
+          "total": 3,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 70677
+    },
+    {
+      "id": "dev-e02",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 2,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              2860000
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 61541
+    },
+    {
+      "id": "dev-e03",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "a",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 3,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              36800
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 1,
+          "total": 1,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 1,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 72130
+    },
+    {
+      "id": "dev-e04",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "needsCheck true AND no single asserted amount AND each scored edition figure matches",
+          "detail": {
+            "needsCheck": true,
+            "hasSingle": false,
+            "figures": true,
+            "given": {
+              "2025-14": [
+                95000
+              ],
+              "2024-32": [
+                90000
+              ]
+            }
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 7,
+          "total": 7,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 4,
+          "total": 4,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 68075
+    },
+    {
+      "id": "dev-e05",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 1,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "needsCheck true AND no single asserted amount AND each scored edition figure matches",
+          "detail": {
+            "needsCheck": false,
+            "hasSingle": false,
+            "figures": false,
+            "given": {}
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": true,
+      "verification": {
+        "citations": {
+          "ok": 1,
+          "total": 1,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 0,
+          "total": 0,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 58512
+    },
+    {
+      "id": "dev-e06",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "a",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 2,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              3160000
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 1,
+          "total": 1,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 1,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 57062
+    },
+    {
+      "id": "dev-e07",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 4,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "needsCheck true AND no single asserted amount AND each scored edition figure matches",
+          "detail": {
+            "needsCheck": true,
+            "hasSingle": false,
+            "figures": true,
+            "given": {
+              "2025-14": [
+                59800
+              ],
+              "2024-32": [
+                53820
+              ]
+            }
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 3,
+          "total": 3,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 1,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 57731
+    },
+    {
+      "id": "dev-e08",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 2,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              27000
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 55961
+    },
+    {
+      "id": "dev-e09",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 2,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": false,
+          "rule": "needsCheck true AND no single asserted amount AND each scored edition figure matches",
+          "detail": {
+            "needsCheck": false,
+            "hasSingle": false,
+            "figures": true,
+            "given": {
+              "2025-14": [
+                220000
+              ],
+              "2024-32": []
+            }
+          }
+        },
+        "edition": {
+          "v": false,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 4,
+          "total": 4,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 1,
+          "total": 1,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 1,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 58533
+    },
+    {
+      "id": "dev-e10",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "needsCheck true AND no single asserted amount AND each scored edition figure matches",
+          "detail": {
+            "needsCheck": true,
+            "hasSingle": false,
+            "figures": true,
+            "given": {
+              "2025-14": [
+                1380000
+              ],
+              "2024-32": [
+                1500000
+              ]
+            }
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 4,
+          "total": 4,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 2,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 48652
+    },
+    {
+      "id": "dev-e11",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "a",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 2,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              50000
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 2,
+          "total": 2,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 49130
+    },
+    {
+      "id": "dev-e12",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "2/2",
+            "citedCount": 5,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "needsCheck true AND no single asserted amount AND each scored edition figure matches",
+          "detail": {
+            "needsCheck": true,
+            "hasSingle": false,
+            "figures": true,
+            "given": {
+              "2025-14": [
+                0
+              ],
+              "2024-32": [
+                18880
+              ]
+            }
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 3,
+          "total": 3,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 45434
+    },
+    {
+      "id": "dev-e13",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "c",
+      "expected_status": "적용 가능",
+      "scored": [
+        "status",
+        "row",
+        "amount"
+      ],
+      "cols": {
+        "row": {
+          "v": true,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/1",
+            "citedCount": 3,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "settlement.amount or amountAlt equals a value in amounts_krw",
+          "detail": {
+            "given": [
+              210000
+            ]
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 가능: no edition notice AND a basis row from the current edition AND (except 걸침·결과 같음) no previous-edition basis row",
+          "detail": {
+            "needsCheck": false,
+            "basisCurrent": true,
+            "basisPrevious": false
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 5,
+          "total": 5,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 2,
+          "total": 2,
+          "derivedNotCounted": 0,
+          "nonNumericNotCounted": 0,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 37643
+    },
+    {
+      "id": "dev-e14",
+      "set": "questions_dev_edition",
+      "category": "버전",
+      "subtype": "b",
+      "expected_status": "적용 판 확인 필요",
+      "scored": [
+        "status",
+        "row",
+        "edition_amounts"
+      ],
+      "cols": {
+        "row": {
+          "v": false,
+          "rule": "rows[].relPath/line (and editionSettlements[].row) vs gold file, line ±1; straddle items need a hit in each edition",
+          "detail": {
+            "goldRowsHit": "1/2",
+            "citedCount": 8,
+            "supersededRowsCited": 0
+          }
+        },
+        "amount": {
+          "v": true,
+          "rule": "needsCheck true AND no single asserted amount AND each scored edition figure matches",
+          "detail": {
+            "needsCheck": true,
+            "hasSingle": false,
+            "figures": true,
+            "given": {
+              "2025-14": [
+                660000
+              ],
+              "2024-32": [
+                610273,
+                610274
+              ]
+            }
+          }
+        },
+        "edition": {
+          "v": true,
+          "rule": "expects 적용 판 확인 필요: editionNotice.needsCheck must be true",
+          "detail": {
+            "needsCheck": true
+          }
+        },
+        "abstain": {
+          "v": null,
+          "rule": "not an abstention / 확인 필요 item"
+        }
+      },
+      "overAbstain": false,
+      "verification": {
+        "citations": {
+          "ok": 14,
+          "total": 14,
+          "how": "cited text found in the stated data/ file at line ±1 (whitespace/punctuation-insensitive)"
+        },
+        "numbers": {
+          "ok": 5,
+          "total": 5,
+          "derivedNotCounted": 1,
+          "nonNumericNotCounted": 1,
+          "unsourced": [],
+          "how": "user inputs: number literally in the situation text; line inputs: numeric tokens literally in the cited line ±1 (a 0 from a no-refund row counts as sourced by that row)"
+        }
+      },
+      "ms": 43546
+    }
+  ]
+}

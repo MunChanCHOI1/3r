@@ -1,0 +1,266 @@
+{
+  "id": "hold-02",
+  "set": "questions_holdout",
+  "row": "4",
+  "runId": "4-hold-2",
+  "at": "2026-12-10T07:11:34.541Z",
+  "questionSha256": "0073e5038c1f71af701cc4841c526107d58dd005cc8f117ce765649b92920fe0",
+  "attempt": 1,
+  "ms": 47155,
+  "usage": {
+    "calls": 28,
+    "qwenCalls": 13,
+    "prompt_tokens": 42037,
+    "completion_tokens": 7517,
+    "total_tokens": 49554,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7wymy-etrx",
+    "startedAt": "2026-12-10T07:10:47.386Z",
+    "ms": 47155,
+    "situation": "세탁소 분실 건으로 여쭤봅니다. 2025년 3월 15일에 겨울용 울 양복 한 벌(상의, 하의)을 620,000원에 샀는데, 영수증에는 한 벌 가격만 나와 있습니다. 2026년 11월 2일에 그중 상의만 세탁소에 맡겼고 요금 9,000원은 현금으로 냈어요. 그런데 세탁소가 상의를 잃어버렸습니다. 인수증에는 품명, 산 가격, 산 날짜가 다 적혀 있어요. 세탁소는 한 벌 값 기준으로 깎아서 주겠다고만 하고 금액은 아직 말하지 않았습니다. 제가 얼마를 받을 수 있을까요?",
+    "structured": {
+      "industryCandidates": [
+        "세탁업",
+        "세탁소(생활서비스업)",
+        "의류 세탁·보관 서비스업"
+      ],
+      "paymentMethod": "현장",
+      "amountPaid": 9000,
+      "totalCost": null,
+      "deposit": null,
+      "vendorOffer": null,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2026-11-02",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": null,
+      "eventDate": null,
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": null,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": true,
+      "installmentMonths": null,
+      "usage": "겨울용 울 양복 한 벌(상의·하의) 중 상의 1벌만 세탁 의뢰, 세탁요금 9,000원 현금 지급. 양복 구입가 620,000원(한 벌 가격만 영수증 기재), 인수증에 품명·구입가격·구입일 기재",
+      "vendorClaim": "세탁소가 상의를 분실함. 한 벌 값 기준으로 감액하여 배상하겠다고만 하고 구체적 금액은 제시하지 않음",
+      "faultSide": "사업자",
+      "counterpartyType": "사업자",
+      "missing": [
+        "해지·취소 통보일",
+        "업체 제시액"
+      ],
+      "queries": {
+        "casual": "세탁소가 양복 상의만 잃어버렸는데 한 벌 값에서 깎아서 준다고 하네요 얼마 받을 수 있나요",
+        "formal": "세탁업 세탁물 분실에 따른 손해배상 책임, 사업자의 책임있는 사유로 인한 이행불능, 부분 분실 시 감액 배상액 산정 및 구입가격 기준 환급"
+      },
+      "daySources": {},
+      "droppedValues": []
+    },
+    "status": "적용 가능",
+    "statusReason": "세탁소가 세탁물을 분실한 소비자-사업자 분쟁으로, 인수증에 품명·구입가격·구입일이 기재되어 있고 상의만 의뢰한 사실이 확인되어 배상 기준 줄이 정해집니다.",
+    "toConfirm": [
+      "배상에 관한 별도 특약 존재 여부",
+      "상의·하의 개별 가격 명시 여부"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": false,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-059-세탁업.txt",
+        "line": 5,
+        "text": "[주] 1. 배상액의 산정방식 ① 배상액= 물품구입가격× 배상비율(배상비율표 참조) ② 다만, 소비자와 세탁업자간의 배상에 대한 특약이 있는 경우에는 그에 따름.",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "배상액 산정방식 정의",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-059-세탁업.txt",
+        "line": 4,
+        "text": "⑯세탁업(1개 업종) |  | 2) 분실 또는 소실 | o 손해배상 | ",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "세탁물 분실에 대한 손해배상 규정",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-059-세탁업.txt",
+        "line": 11,
+        "text": "[주] 6. Set의류의 배상액 산정기준 ① 양복 상하와 같이 2점 이상이 1벌일 때는 1벌 전체를 기준으로 하여 배상액을 산정함. ② 단, 소비자가 1벌 중 일부만을 세탁업자에게 세탁의뢰 하였을 경우에는 그 일부에 대하여만 배상함.",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "상의만 의뢰했으므로 일부만 배상",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-059-세탁업.txt",
+        "line": 12,
+        "text": "[주] 7. Set의류의 배상액 배분 ① 상‧하의가 한 Set인 경우：상의 65%, 하의 35% ② 상‧중‧하의가 한 Set인 경우：상의 55%, 하의 35%, 중의 10% ③ 한복 중 치마저고리, 바지저고리는 상의50%, 하의50% ④ 세트의류라 하더라도 각각의 가격이 정해져 있는 경우는 그 가격에 따름.",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "세트 가격 미분리 시 상의 배분비율",
+        "role": "definition"
+      }
+    ],
+    "settlement": {
+      "frame": "내용연수 감가",
+      "formulaText": null,
+      "inputs": [],
+      "amount": null,
+      "amountAlt": null,
+      "altNote": null,
+      "amountLabel": null,
+      "vendorOffer": null,
+      "difference": null,
+      "withheld": true,
+      "withheldReason": "금액을 정하는 줄이 아님: 구입일~세탁의뢰일 사용일수와 동복 모 내용연수4의 배상비율표 구간 대조 및 상의 65% 배분이 필요",
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "정보 부족",
+        "reason": "계약 기간이 상황문에 없음",
+        "rows": [
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 10,
+            "text": "제31조(계약의 해지) 계속거래업자등과 계속거래등의 계약을 체결한 소비자는 계약기간 중 언제든지 계약을 해지할 수 있다. 다만, 다른 법률에 별도의 규정이 있거나 거래의 안전 등을 위하여 대통령령으로 정하는 경우에는 그러하지 아니하다.",
+            "title": "방문판매 등에 관한 법률"
+          },
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 11,
+            "text": "제32조(계약 해지 또는 해제의 효과와 위약금 등) ① 계속거래업자등은 자신의 책임이 없는 사유로 계속거래등의 계약이 해지 또는 해제된 경우 소비자에게 해지 또는 해제로 발생하는 손실을 현저하게 초과하는 위약금을 청구하여서는 아니 되고, 가입비나 그 밖에 명칭에 상관없이 실제 공급된 재화등의 대가를 초과하여 수령한 대금의 환급을 부당하게 거부하여서는 아니 된다.",
+            "title": "방문판매 등에 관한 법률"
+          }
+        ],
+        "toConfirm": "1개월 이상 계속 공급하는 계약인지"
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "안녕하세요, 2026년 11월 2일 맡긴 세탁물 중 상의가 분실된 건과 관련하여 문의드립니다. 현재 한 벌 값 기준으로 감액하여 배상하겠다는 안내만 받았고 구체적인 금액은 제시되지 않은 상태입니다. 소비자분쟁해결기준 별표 2 품목별 해결기준(공정거래위원회고시 제2025-14호, 시행 2025-12-18)에는 \"⑯세탁업(1개 업종) |  | 2) 분실 또는 소실 | o 손해배상\"이라고 기재되어 있습니다. 같은 기준의 주석에는 \"[주] 1. 배상액의 산정방식 ① 배상액= 물품구입가격× 배상비율(배상비율표 참조) ② 다만, 소비자와 세탁업자간의 배상에 대한 특약이 있는 경우에는 그에 따름.\"이라고 명시되어 있습니다. 위 기준에 따른 배상비율 적용 여부와 구체적 배상 금액 산정 근거를 서면으로 안내해 주시면 감사하겠습니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      1,
+      28
+    ],
+    "timings": {
+      "structure": 10528,
+      "retrieve": 20140,
+      "edition": 0,
+      "judge": 0,
+      "verify": 0,
+      "settle": 0,
+      "lawcheck": 9239,
+      "message": 7241,
+      "report": 7
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-059-세탁업.txt",
+      "line": 5,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

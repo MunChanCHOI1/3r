@@ -1,0 +1,241 @@
+{
+  "id": "dev-20",
+  "set": "questions_dev",
+  "row": "4",
+  "runId": "4-dev-6c",
+  "at": "2026-12-10T07:05:24.668Z",
+  "questionSha256": "0cda1dbbd3236f3f723cdf771fc935089fa38527794f4b0169140244ef7d8e29",
+  "attempt": 1,
+  "ms": 41663,
+  "usage": {
+    "calls": 31,
+    "qwenCalls": 16,
+    "prompt_tokens": 81741,
+    "completion_tokens": 7135,
+    "total_tokens": 88876,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7p5h9-falv",
+    "startedAt": "2026-12-10T07:04:43.005Z",
+    "ms": 41663,
+    "situation": "호텔 때문에 여행 기분 다 망쳤어요. 2026년 10월 30일에 부산 호텔 공식 홈페이지에서 '오션뷰 객실'을 2026년 11월 21일 1박 210,000원에 온라인 결제했어요. 근데 도착해서 보니까 창문 밖이 옆 건물 벽이라 바다가 아예 안 보이는 거예요. 호텔은 같은 가격대에 바다 보이는 다른 방은 없다고 해서 체크인 안 하고 그냥 나왔어요. 그랬더니 호텔은 당일 취소라 환불 불가래요. 오션뷰라고 해서 돈 낸 건데 너무하지 않나요? 이런 경우엔 어떤 기준이 적용되는지 알고 싶어요.",
+    "structured": {
+      "industryCandidates": [
+        "숙박업",
+        "호텔업",
+        "관광숙박업"
+      ],
+      "paymentMethod": "온라인",
+      "amountPaid": 210000,
+      "totalCost": 210000,
+      "deposit": null,
+      "vendorOffer": 0,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2026-10-30",
+      "startDate": "2026-11-21",
+      "endDate": null,
+      "cancelDate": "2026-11-21",
+      "eventDate": "2026-11-21",
+      "contractDays": null,
+      "elapsedDays": 0,
+      "elapsedDaysAlt": 1,
+      "daysUntilEvent": 0,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": false,
+      "installmentMonths": null,
+      "usage": "오션뷰 객실 1박 예약했으나 실제 객실에서 바다가 보이지 않아 체크인하지 않고 퇴실",
+      "vendorClaim": "당일 취소이므로 환불 불가",
+      "faultSide": "사업자",
+      "counterpartyType": "사업자",
+      "missing": [],
+      "queries": {
+        "casual": "호텔 오션뷰 예약했는데 바다 안 보이는 방 배정받아서 체크인 안 하고 나왔는데 당일취소라고 환불 안 해줘요",
+        "formal": "숙박업 광고와 다른 객실 제공으로 인한 계약해제 및 환급 기준"
+      },
+      "daySources": {
+        "elapsedDays": {
+          "type": "derived",
+          "from": "개시일 2026-11-21~해지 통보일 2026-11-21 (통보일 제외)"
+        },
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-11-21~예정일 2026-11-21"
+        }
+      },
+      "droppedValues": []
+    },
+    "status": "적용 가능",
+    "statusReason": "오션뷰로 광고했으나 실제 바다 전망이 없는 객실을 배정받은 것은 거짓·과장 표시·광고에 해당하여, 숙박업 제6항(거짓·과장·기만적 표시광고 시 계약금 환급)이 적용됩니다. 소비자가 전액 결제했으므로 계약금=총요금이며 전액 환급 대상입니다.",
+    "toConfirm": [
+      "호텔 홈페이지 오션뷰 광고 내용 확인"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": false,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+        "line": 37,
+        "text": "①숙박업(1개 업종) | 숙박업 | 6) 거짓, 과장 또는 기만적인 표시·광고를 한 경우 | o 계약금 환급 | * 기후변화 또는 천재지변은 ①기상청이 강풍ㆍ풍랑ㆍ호우ㆍ대설ㆍ폭풍해일ㆍ지진해일ㆍ태풍ㆍ화산주의보 또는 경보(지진포함)를 발령한 경우, ②중앙행정기관 또는 지방자치단체에 의해 주의보나 경보가 발령되었고, 그에 따라 차량 이동 등이 통제되어 해당 숙박지역으로 이동하거나 숙박업소를 이용하는 것이 사실상 불가능한 경우로 한정됨 * ‘숙박지역 이동 또는 숙박업소 이용이 불가한 경우’는 숙박지역은 물론 소비자가 출발지로부터 숙박지역까지 이동하는 경로에 기후변화 또는 천재지변이 발생한 경우를 포함함",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "오션뷰 광고와 실제 객실 불일치는 허위표시",
+        "role": "basis"
+      }
+    ],
+    "settlement": {
+      "frame": "청약철회 전액 환급",
+      "formulaText": "210,000 (전액)",
+      "inputs": [
+        {
+          "name": "계약금(전액 결제한 숙박요금)",
+          "value": 210000,
+          "source": {
+            "type": "user"
+          }
+        },
+        {
+          "name": "전액 환급(원문 행)",
+          "value": "전액",
+          "source": {
+            "type": "line",
+            "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+            "line": 37
+          }
+        }
+      ],
+      "amount": 210000,
+      "amountAlt": null,
+      "altNote": null,
+      "amountLabel": "기준 환급액",
+      "rounding": {
+        "floor": 210000,
+        "round": 210000
+      },
+      "vendorOffer": 0,
+      "difference": 210000,
+      "differenceAlt": null,
+      "withheld": false,
+      "withheldReason": null,
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "온라인 결제이나 계약일부터 22일이 지나 7일 기간 밖(표시·광고와 다른 경우의 기간은 따로 확인)",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "안녕하세요, 2026년 10월 30일에 계약하고 2026년 11월 21일에 취소 통보한 숙박 예약 건에 대해 문의드립니다.\n업체 측에서는 당일 취소이므로 환불이 불가하다고 안내해 주셨고, 제시하신 금액은 0원입니다.\n다만 소비자분쟁해결기준 별표 2 품목별 해결기준(공정거래위원회고시 제2025-14호, 시행 2025-12-18)의 숙박업 항목을 함께 확인하고 싶습니다.\n해당 자료 37번째 줄에는 \"①숙박업(1개 업종) | 숙박업 | 6) 거짓, 과장 또는 기만적인 표시·광고를 한 경우 | o 계약금 환급\"이라고 적혀 있습니다.\n저희가 확인한 기준 환급액(공정위 고시 기준)은 210,000원 전액이며, 업체 제시액 0원과의 차이는 210,000원입니다.\n귀사에서 적용하신 취소·환불 기준과 그 근거 조항, 그리고 위 고시 항목과의 관계에 대해 서면으로 설명해 주시면 감사하겠습니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      120,
+      150
+    ],
+    "timings": {
+      "structure": 4969,
+      "retrieve": 30444,
+      "edition": 0,
+      "lawcheck": 0,
+      "judge": 2,
+      "verify": 0,
+      "settle": 0,
+      "message": 6212,
+      "report": 35
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-030-숙박업.txt",
+      "line": 37,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

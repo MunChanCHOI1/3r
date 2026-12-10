@@ -1,0 +1,251 @@
+{
+  "id": "hold-06",
+  "set": "questions_holdout",
+  "row": "4",
+  "runId": "4-hold-2",
+  "at": "2026-12-10T07:12:11.017Z",
+  "questionSha256": "1f3ebf21004d0e9db087602aa60560a3f89da19a17d8c182acf832dd90b920f7",
+  "attempt": 1,
+  "ms": 39201,
+  "usage": {
+    "calls": 31,
+    "qwenCalls": 14,
+    "prompt_tokens": 62916,
+    "completion_tokens": 5399,
+    "total_tokens": 68315,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7xwx5-eau9",
+    "startedAt": "2026-12-10T07:11:31.816Z",
+    "ms": 39201,
+    "situation": "택배 늦게 온 거 보상 되나요? 2026년 2월 9일에 택배 보냈고 운임 4,500원 현장에서 냈어요. 운송장에 도착 예정일은 2월 11일이었는데 실제로는 예정일보다 5일 늦은 2월 16일에 왔어요. 특별한 날에 써야 하는 물건은 아니었고요. 택배사는 사과만 하고 보상은 없대요. 보상 받을 수 있는지, 받으면 얼마인지 알려주세요.",
+    "structured": {
+      "industryCandidates": [
+        "택배업",
+        "운수업",
+        "화물운송업"
+      ],
+      "paymentMethod": "현장",
+      "amountPaid": 4500,
+      "totalCost": 4500,
+      "deposit": null,
+      "vendorOffer": null,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2026-02-09",
+      "startDate": null,
+      "endDate": "2026-02-16",
+      "cancelDate": null,
+      "eventDate": "2026-02-11",
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": null,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": true,
+      "installmentMonths": null,
+      "usage": "2026-02-09 발송, 도착 예정일 2026-02-11이나 실제 2026-02-16 수령(예정일보다 5일 지연). 특별한 날에 쓸 물건은 아니었음",
+      "vendorClaim": "사과만 하고 보상은 없다고 함",
+      "faultSide": "사업자",
+      "counterpartyType": "사업자",
+      "missing": [
+        "해지·취소 통보일",
+        "업체 제시액"
+      ],
+      "queries": {
+        "casual": "택배가 예정일보다 5일 늦게 왔는데 운임 4500원 보상 받을 수 있나요?",
+        "formal": "택배업 운송 지연에 따른 손해배상 및 운임 환급 기준, 사업자의 책임있는 사유로 인한 계약 불이행"
+      },
+      "daySources": {},
+      "droppedValues": [
+        "업체 제시액"
+      ]
+    },
+    "status": "적용 가능",
+    "statusReason": "택배 배달지연으로 인한 피해이며 특별한 날에 쓸 물건이 아니므로 일반 경우 줄(현행판 6행)이 정해집니다. 초과일수 5일과 운임 4,500원이 상황문에 있습니다.",
+    "toConfirm": [
+      "운송장에 기재된 운임액이 4,500원인지",
+      "운송물 가액 기재·할증요금 지급 여부"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": false,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-035-택배-퀵서비스업.txt",
+        "line": 6,
+        "text": "③택배 및 퀵서비스업(1개 업종) |  | 3) 택배의 배달지연으로 인한 피해 > - 일반적인 경우 | ㅇ 인도예정일을 초과한 일수에 사업자가 운송장에 기재한 운임액(이하‘운송장기재운임액’이라함.)의 50%를 곱한 금액(초과일수×운송장기재운임액×50%)배상. 다만, 운송장기재운임액의 200%를 한도로 함. | * 소비자가 운송장에 운송물의 가액을 기재하지 않은 경우에는 사업자의 손해배상은 다음 각호에 의함. 손해배상한도액은 50만원으로 하되, 운송물의 가액에 따라 할증요금을 지급하는 경우의 손해배상한도액은 각 운송가액 구간별 운송물의 최고가액으로 함.",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "특정일시용 아닌 택배 배달지연 일반 경우",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2025-14/b2-035-택배-퀵서비스업.txt",
+        "line": 11,
+        "text": "[주] 【참고】 택배 관련 법령 ▸기타 법령 [공정거래위원회] - 택배 표준약관(제10026 20. 6. 5. 개정) - 퀵서비스 표준약관(제10058호, 07.12.28. 제정)",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "택배 관련 표준약관 근거 참고줄",
+        "role": "definition"
+      }
+    ],
+    "settlement": {
+      "frame": "남은 날 구간표",
+      "formulaText": "4,500 − 4,500 × 50%",
+      "inputs": [
+        {
+          "name": "운송장기재운임액",
+          "value": 4500,
+          "source": {
+            "type": "user"
+          }
+        },
+        {
+          "name": "공제 비율",
+          "value": "50%",
+          "source": {
+            "type": "line",
+            "relPath": "gosi-2025-14/b2-035-택배-퀵서비스업.txt",
+            "line": 6
+          }
+        }
+      ],
+      "amount": 2250,
+      "amountAlt": null,
+      "altNote": "낸 돈 전액에서 원문 행의 위약금 비율을 뺀 금액",
+      "amountLabel": "기준 환급액",
+      "rounding": {
+        "floor": 2250,
+        "round": 2250
+      },
+      "vendorOffer": null,
+      "difference": null,
+      "differenceAlt": null,
+      "withheld": false,
+      "withheldReason": null,
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "안녕하세요, 택배 배달 지연 건에 대해 문의드립니다. 계약일은 2026년 2월 9일이고 인도예정일은 2026년 2월 11일이었으나, 현재 사과만 전달받고 보상은 없다는 안내를 받았습니다. 소비자분쟁해결기준 별표 2 품목별 해결기준(공정거래위원회고시 제2025-14호, 시행 2025-12-18)에는 \"인도예정일을 초과한 일수에 사업자가 운송장에 기재한 운임액(이하'운송장기재운임액'이라함.)의 50%를 곱한 금액(초과일수×운송장기재운임액×50%)배상. 다만, 운송장기재운임액의 200%를 한도로 함.\"이라고 명시되어 있습니다. 같은 기준의 참고 사항으로 \"택배 표준약관(제10026 20. 6. 5. 개정)\"이 함께 안내되어 있어 관련 조항도 확인 부탁드립니다. 위 기준에 따라 산출된 기준 환급액(공정위 고시 기준)은 2,250원입니다. 해당 기준의 적용 여부와 처리 방향에 대해 회신 부탁드립니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      26,
+      56
+    ],
+    "timings": {
+      "structure": 5820,
+      "retrieve": 20278,
+      "edition": 0,
+      "lawcheck": 26,
+      "judge": 7101,
+      "verify": 5,
+      "settle": 0,
+      "message": 5989,
+      "report": 7
+    },
+    "evidence": null,
+    "judgeMode": "after-structure",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-035-택배-퀵서비스업.txt",
+      "line": 6,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

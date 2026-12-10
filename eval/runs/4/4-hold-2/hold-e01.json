@@ -1,0 +1,310 @@
+{
+  "id": "hold-e01",
+  "set": "questions_holdout_edition",
+  "row": "4",
+  "runId": "4-hold-2",
+  "at": "2026-12-10T07:13:14.193Z",
+  "questionSha256": "8584760767e6eb51b1bac08ddddd404e171f3796fcfbeae4bfc9ad88b9390244",
+  "attempt": 1,
+  "ms": 45380,
+  "usage": {
+    "calls": 35,
+    "qwenCalls": 16,
+    "prompt_tokens": 67165,
+    "completion_tokens": 7279,
+    "total_tokens": 74444,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7z4wd-nlc5",
+    "startedAt": "2026-12-10T07:12:28.813Z",
+    "ms": 45380,
+    "situation": "아 지금 역인데 급해서요ㅠ 2025년 12월 13일에 역 창구에서 KTX 표 1장 52,300원 주고 카드 일시불로 샀거든요. 2026년 1월 10일 토요일 오전 8시 출발 열차였는데 제가 역에 늦게 와서 놓쳐버렸어요. 그래서 그날 오전 8시 12분, 출발하고 12분 지나서 창구 가서 표 반환했는데 30%라고 15,690원 떼고 36,610원만 돌려주더라구요. 30% 떼는 거 맞아요?? 원래는 얼마 받아야 되는 거예요?",
+    "structured": {
+      "industryCandidates": [
+        "여객운송업",
+        "철도운송업"
+      ],
+      "paymentMethod": "현장",
+      "amountPaid": 52300,
+      "totalCost": 52300,
+      "deposit": null,
+      "vendorOffer": 36610,
+      "vendorPenaltyClaim": 15690,
+      "contractDate": "2025-12-13",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": "2026-01-10",
+      "eventDate": "2026-01-10",
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": 0,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": null,
+      "installmentMonths": null,
+      "usage": "KTX 승차권 1장 구매 후 역에 늦게 도착하여 열차를 놓침, 출발 12분 후 창구에서 반환 요청",
+      "vendorClaim": "출발 후 반환이므로 30%인 15,690원을 공제하고 36,610원만 환급",
+      "faultSide": "소비자",
+      "counterpartyType": "사업자",
+      "missing": [
+        "계약 횟수"
+      ],
+      "queries": {
+        "casual": "KTX 열차 놓치고 출발 후에 표 반환하면 30% 떼는 거 맞아요? 얼마 돌려받아야 해요?",
+        "formal": "여객운송업 철도 승차권 출발 후 반환 시 소비자의 책임있는 사유로 인한 계약해제 위약금 공제율 및 환급 기준"
+      },
+      "daySources": {
+        "daysUntilEvent": {
+          "type": "derived",
+          "from": "통보일 2026-01-10~예정일 2026-01-10"
+        }
+      },
+      "droppedValues": [
+        "계약 횟수"
+      ]
+    },
+    "status": "적용 가능",
+    "statusReason": "계약일(2025-12-13)이 2025-12-18 개정 전이고 해지·예정일이 그 뒤이며, 두 판의 해당 행이 다릅니다. 고시에 경과 규정이 보이지 않아 어느 판을 적용할지 단정하지 않고 두 판의 행과 금액을 나란히 보여 드립니다.",
+    "toConfirm": [
+      "최저수수료 금액(운송약관 별표)",
+      "반환청구 시각이 열차시각표 기준인지"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": true,
+      "straddle": true,
+      "rowsDiffer": true,
+      "needsCheck": true,
+      "label": "적용 판 확인 필요",
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-033-운수업.txt",
+        "line": 29,
+        "text": "①운수업(9개 업종) | 철 도 (여객) | 3) 승차권 반환 > - 출발 후 ~ 출발 20분 이내 | ㅇ 평일 15%, 주말과 공휴일은 30% 공제 후 환급 | * 최저수수료는 여객 운송약관 별표에 정한 금액으로 함. * 철도공사가 정하여 게시한 열차운행 시각표 및 반환청구 시각 기준 * 다만, 도착시각 이후에는 환불불가 * 주말은 금요일,토요일,일요일을 뜻함 * 명절은 설, 추석을 의미하며 별도 위약금 적용",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "출발 12분 후 반환, 토요일은 주말 30% 공제",
+        "role": "basis"
+      },
+      {
+        "relPath": "gosi-2024-32/b2-033-운수업.txt",
+        "line": 26,
+        "text": "①운수업(9개 업종) | 철 도 (여객) | 3) 승차권 반환 > - 역에서 반환하는 경우 > ㆍ출발시각 경과 후 20분 미만 | ㅇ 영수액에서 15% 공제 후 환금 | * 최저수수료는 여객 운송약관 별표에 정한 금액으로 함. * 철도공사가 정하여 게시한 열차운행 시각표 및 반환청구 시각 기준 * 다만, 도착시각 이후에는 환불불가",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2024-32호",
+        "effectiveDate": "2024-12-27",
+        "edition": "previous",
+        "badge": "권고 고시",
+        "verdict": "조건부",
+        "reason": "직전판은 주말 구분 없이 15% 공제",
+        "role": "basis"
+      }
+    ],
+    "settlement": null,
+    "editionSettlements": [
+      {
+        "edition": "current",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "row": {
+          "relPath": "gosi-2025-14/b2-033-운수업.txt",
+          "line": 29,
+          "text": "①운수업(9개 업종) | 철 도 (여객) | 3) 승차권 반환 > - 출발 후 ~ 출발 20분 이내 | ㅇ 평일 15%, 주말과 공휴일은 30% 공제 후 환급 | * 최저수수료는 여객 운송약관 별표에 정한 금액으로 함. * 철도공사가 정하여 게시한 열차운행 시각표 및 반환청구 시각 기준 * 다만, 도착시각 이후에는 환불불가 * 주말은 금요일,토요일,일요일을 뜻함 * 명절은 설, 추석을 의미하며 별도 위약금 적용"
+        },
+        "settlement": {
+          "frame": "남은 날 구간표",
+          "formulaText": "52,300 − 52,300 × 30%",
+          "inputs": [
+            {
+              "name": "승차권 운임(영수금액)",
+              "value": 52300,
+              "source": {
+                "type": "user"
+              }
+            },
+            {
+              "name": "공제 비율",
+              "value": "30%",
+              "source": {
+                "type": "line",
+                "relPath": "gosi-2025-14/b2-033-운수업.txt",
+                "line": 29
+              }
+            }
+          ],
+          "amount": 36610,
+          "amountAlt": null,
+          "altNote": null,
+          "amountLabel": "기준 환급액",
+          "rounding": {
+            "floor": 36610,
+            "round": 36610
+          },
+          "vendorOffer": 36610,
+          "difference": 0,
+          "differenceAlt": null,
+          "withheld": false,
+          "withheldReason": null
+        }
+      },
+      {
+        "edition": "previous",
+        "noticeNo": "공정거래위원회고시 제2024-32호",
+        "effectiveDate": "2024-12-27",
+        "row": {
+          "relPath": "gosi-2024-32/b2-033-운수업.txt",
+          "line": 26,
+          "text": "①운수업(9개 업종) | 철 도 (여객) | 3) 승차권 반환 > - 역에서 반환하는 경우 > ㆍ출발시각 경과 후 20분 미만 | ㅇ 영수액에서 15% 공제 후 환금 | * 최저수수료는 여객 운송약관 별표에 정한 금액으로 함. * 철도공사가 정하여 게시한 열차운행 시각표 및 반환청구 시각 기준 * 다만, 도착시각 이후에는 환불불가"
+        },
+        "settlement": {
+          "frame": "남은 날 구간표",
+          "formulaText": "52,300 − 52,300 × 15%",
+          "inputs": [
+            {
+              "name": "영수액",
+              "value": 52300,
+              "source": {
+                "type": "user"
+              }
+            },
+            {
+              "name": "공제 비율",
+              "value": "15%",
+              "source": {
+                "type": "line",
+                "relPath": "gosi-2024-32/b2-033-운수업.txt",
+                "line": 26
+              }
+            }
+          ],
+          "amount": 44455,
+          "amountAlt": null,
+          "altNote": null,
+          "amountLabel": "기준 환급액",
+          "rounding": {
+            "floor": 44455,
+            "round": 44455
+          },
+          "vendorOffer": 36610,
+          "difference": 7845,
+          "differenceAlt": null,
+          "withheld": false,
+          "withheldReason": null
+        }
+      }
+    ],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "해당 없음",
+        "reason": "1개월 이상 계속 공급하는 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "일시불 결제로 적혀 있음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "승차권 반환과 관련하여 확인을 요청드리고자 합니다. 계약일은 2025년 12월 13일이고 해지 통보 및 예정일은 2026년 1월 10일로, 소비자분쟁해결기준 개정 시행일 전후에 걸쳐 있어 적용 기준에 대한 확인이 필요합니다. 현행판인 공정거래위원회고시 제2025-14호(시행 2025-12-18)에는 \"①운수업(9개 업종) | 철 도 (여객) | 3) 승차권 반환 > - 출발 후 ~ 출발 20분 이내 | ㅇ 평일 15%, 주말과 공휴일은 30% 공제 후 환급\"으로 되어 있으며, 이에 따른 기준 환급액(공정위 고시 기준)은 36,610원입니다. 직전판인 공정거래위원회고시 제2024-32호(시행 2024-12-27)에는 \"①운수업(9개 업종) | 철 도 (여객) | 3) 승차권 반환 > - 역에서 반환하는 경우 > ㆍ출발시각 경과 후 20분 미만 | ㅇ 영수액에서 15% 공제 후 환금\"으로 되어 있으며, 이에 따른 기준 환급액(공정위 고시 기준)은 44,455원입니다. 귀사에서 어느 판을 적용하여 30% 공제를 산정하셨는지, 그 근거를 함께 안내해 주시면 감사하겠습니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      72,
+      106
+    ],
+    "timings": {
+      "structure": 6476,
+      "retrieve": 32047,
+      "edition": 0,
+      "lawcheck": 0,
+      "judge": 869,
+      "verify": 3,
+      "settle": 1,
+      "message": 5952,
+      "report": 32
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-033-운수업.txt",
+      "line": 29,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}

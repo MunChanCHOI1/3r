@@ -1,0 +1,226 @@
+{
+  "id": "hold-07",
+  "set": "questions_holdout",
+  "row": "4",
+  "runId": "4-hold-2",
+  "at": "2026-12-10T07:12:21.621Z",
+  "questionSha256": "caec06201430e01e91c7532704f081aa5cbccb9f6a67702607e1e4682b02f77a",
+  "attempt": 1,
+  "ms": 47077,
+  "usage": {
+    "calls": 35,
+    "qwenCalls": 16,
+    "prompt_tokens": 71793,
+    "completion_tokens": 6001,
+    "total_tokens": 77794,
+    "note": "seq range may include calls of concurrent cases; use the run total"
+  },
+  "result": {
+    "id": "case-mxh7xz0w-aef5",
+    "startedAt": "2026-12-10T07:11:34.544Z",
+    "ms": 47077,
+    "situation": "2026년 4월 6일에 편의점에서 원목 의자 택배로 보냈어요. 운임 12,000원 현금으로 냈고 운송장에 물건값 25만원 적었어요. 근데 받는 사람이 열어보니 의자 다리 하나가 부러져 있었대요. 가구 수리점에서는 고치면 다시 쓸 수 있다고 하고, 택배사는 새 의자값은 못 준대요. 어떤 기준으로 보상받는 거예요?",
+    "structured": {
+      "industryCandidates": [
+        "택배업",
+        "운송업",
+        "화물운송주선업"
+      ],
+      "paymentMethod": "현장",
+      "amountPaid": 12000,
+      "totalCost": null,
+      "deposit": null,
+      "vendorOffer": null,
+      "vendorPenaltyClaim": null,
+      "contractDate": "2026-04-06",
+      "startDate": null,
+      "endDate": null,
+      "cancelDate": null,
+      "eventDate": null,
+      "contractDays": null,
+      "elapsedDays": null,
+      "elapsedDaysAlt": null,
+      "daysUntilEvent": null,
+      "totalCount": null,
+      "usedCount": null,
+      "serviceStarted": true,
+      "installmentMonths": null,
+      "usage": "원목 의자 1개 택배 발송, 운임 12,000원 현금 결제, 운송장에 물건값 25만원 기재",
+      "vendorClaim": "새 의자값 전액은 지급 불가",
+      "faultSide": "사업자",
+      "counterpartyType": "사업자",
+      "missing": [
+        "해지·취소 통보일",
+        "업체 제시액"
+      ],
+      "queries": {
+        "casual": "택배로 보낸 의자가 파손됐는데 택배사가 새 제품값을 안 준다고 하면 보상 기준이 어떻게 되나요",
+        "formal": "택배업 운송 중 물품 파손에 대한 손해배상 기준 및 운송장 기재가액 한도 배상"
+      },
+      "daySources": {},
+      "droppedValues": []
+    },
+    "status": "적용 가능",
+    "statusReason": "택배 운송 중 의자 다리가 부러진 훼손이고 수리점에서 수선 가능하다고 확인되어, 택배업 '훼손된 때 - 수선이 가능한 경우' 줄이 정해집니다.",
+    "toConfirm": [
+      "수리비 견적액 등 실제 수리 비용 확인"
+    ],
+    "editionNotice": {
+      "revisionDate": "2025-12-18",
+      "contractBeforeRevision": false,
+      "straddle": false,
+      "rowsDiffer": false,
+      "needsCheck": false,
+      "label": null,
+      "datesUnknown": false,
+      "confirmDates": null
+    },
+    "rows": [
+      {
+        "relPath": "gosi-2025-14/b2-035-택배-퀵서비스업.txt",
+        "line": 4,
+        "text": "③택배 및 퀵서비스업(1개 업종) |  | 2) 훼손된 때 > - 수선이 가능한 경우 | ㅇ 무상수리 또는 수리비 보상 | * 소비자가 운송장에 운송물의 가액을 기재하지 아니한 경우 1. 전부 멸실된 때에 인도 예정일의 인도 예정장소에서의 운송물 가액을 기준으로 산정한 손해액 지급 2. 일부 멸실된 때는 인도일의 인도 장소에서의 운송물 가액을 기준으로 산정한 손해액 지급",
+        "title": "소비자분쟁해결기준 별표 2 품목별 해결기준",
+        "noticeNo": "공정거래위원회고시 제2025-14호",
+        "effectiveDate": "2025-12-18",
+        "edition": "current",
+        "badge": "권고 고시",
+        "verdict": "해당",
+        "reason": "훼손이고 수선 가능함이 확인됨",
+        "role": "basis"
+      }
+    ],
+    "settlement": {
+      "frame": "남은 날 구간표",
+      "formulaText": null,
+      "inputs": [],
+      "amount": null,
+      "amountAlt": null,
+      "altNote": null,
+      "amountLabel": null,
+      "vendorOffer": null,
+      "difference": null,
+      "withheld": true,
+      "withheldReason": "금액을 정하는 줄이 아님: 무상수리 또는 수리비 보상으로 비율·정액 기준 없음",
+      "basisType": "gosi"
+    },
+    "editionSettlements": [],
+    "sideBySide": null,
+    "lawChecks": [
+      {
+        "item": "전자상거래법 청약철회",
+        "result": "해당 없음",
+        "reason": "현장 결제로 적혀 있어 통신판매 계약으로 보이지 않음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "방문판매법 계속거래",
+        "result": "정보 부족",
+        "reason": "계약 기간이 상황문에 없음",
+        "rows": [
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 10,
+            "text": "제31조(계약의 해지) 계속거래업자등과 계속거래등의 계약을 체결한 소비자는 계약기간 중 언제든지 계약을 해지할 수 있다. 다만, 다른 법률에 별도의 규정이 있거나 거래의 안전 등을 위하여 대통령령으로 정하는 경우에는 그러하지 아니하다.",
+            "title": "방문판매 등에 관한 법률"
+          },
+          {
+            "relPath": "law/law-방문판매법.txt",
+            "line": 11,
+            "text": "제32조(계약 해지 또는 해제의 효과와 위약금 등) ① 계속거래업자등은 자신의 책임이 없는 사유로 계속거래등의 계약이 해지 또는 해제된 경우 소비자에게 해지 또는 해제로 발생하는 손실을 현저하게 초과하는 위약금을 청구하여서는 아니 되고, 가입비나 그 밖에 명칭에 상관없이 실제 공급된 재화등의 대가를 초과하여 수령한 대금의 환급을 부당하게 거부하여서는 아니 된다.",
+            "title": "방문판매 등에 관한 법률"
+          }
+        ],
+        "toConfirm": "1개월 이상 계속 공급하는 계약인지"
+      },
+      {
+        "item": "계속거래 고시",
+        "result": "해당 없음",
+        "reason": "고시 별표의 다섯 업종 칸에 해당하는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "할부거래법",
+        "result": "해당 없음",
+        "reason": "할부 결제라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "학원법",
+        "result": "해당 없음",
+        "reason": "학원·교습소 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      },
+      {
+        "item": "체육시설법",
+        "result": "해당 없음",
+        "reason": "체육시설 이용 계약이라는 말이 상황문에 없음",
+        "rows": [],
+        "toConfirm": null
+      }
+    ],
+    "scenarios": [],
+    "message": "안녕하세요, 2026년 4월 6일 계약 건과 관련하여 문의드립니다. 새 의자값 전액은 지급이 불가하다는 안내를 받았습니다. 소비자분쟁해결기준 별표 2 품목별 해결기준(공정거래위원회고시 제2025-14호, 시행 2025-12-18)의 택배 및 퀵서비스업 항목을 확인하였습니다. 해당 기준에는 \"③택배 및 퀵서비스업(1개 업종) |  | 2) 훼손된 때 > - 수선이 가능한 경우 | ㅇ 무상수리 또는 수리비 보상\"이라고 적혀 있습니다. 위 기준에서 수선이 가능한 경우 무상수리 또는 수리비 보상으로 안내하고 있어, 이번 건에 어떤 처리 기준을 적용하셨는지 그 근거와 함께 알려주시면 감사하겠습니다.\n\n※ 권고 기준 적용 결과이며 법률 자문이 아님",
+    "checklist": [
+      {
+        "item": "계약 관련 근거자료(계약서, 영수증 등)",
+        "official": true
+      },
+      {
+        "item": "사업자에게 이의를 제기한 자료 사본(서면, 전자문서, 게시판 글 등)",
+        "official": true
+      },
+      {
+        "item": "결제 내역(카드 전표, 이체 확인증) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "사진(시설·제품 상태, 안내문, 광고 화면) — 권장(공식 목록 외)",
+        "official": false
+      },
+      {
+        "item": "통화 녹취, 문자·메신저 대화 — 권장(공식 목록 외)",
+        "official": false
+      }
+    ],
+    "discarded": {
+      "quotes": 0,
+      "numbers": 0,
+      "notes": []
+    },
+    "indexInfo": {
+      "noticeNo": "제2025-14호",
+      "effectiveDate": "2025-12-18",
+      "collectedAt": "2026-12-08"
+    },
+    "disclaimer": "권고 기준 적용 결과이며 법률 자문이 아님",
+    "callSeqRange": [
+      29,
+      63
+    ],
+    "timings": {
+      "structure": 6185,
+      "retrieve": 23931,
+      "edition": 0,
+      "judge": 0,
+      "verify": 0,
+      "settle": 0,
+      "lawcheck": 10028,
+      "message": 6923,
+      "report": 10
+    },
+    "evidence": null,
+    "judgeMode": "speculative",
+    "basis": {
+      "relPath": "gosi-2025-14/b2-035-택배-퀵서비스업.txt",
+      "line": 4,
+      "type": "gosi"
+    },
+    "messageMode": "model",
+    "messageProblems": []
+  }
+}
