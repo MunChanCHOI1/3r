@@ -54,6 +54,12 @@ Colour never carries meaning alone: every chip has a text label.
 - 구간표 나란히 보기: line numbers in a gutter; "내 행" accent rule and chip, "다음 경계" amber rule and chip; one sentence for the next boundary date.
 - Empty, loading and error: placeholder card before the first run, "기준 행을 찾고 있습니다" while running, red box with a plain sentence on failure. "검색 실패" is shown as such and says it does not mean there is no basis.
 - Agent: honest running state with elapsed m:ss, cards titled "함께 확인할 조항", a line "원문 대조 실패 N건".
+- Partial result: the SSE event `partial` (settlement final) renders the banners, 구조화 카드, ①, ② and 구간표 at once; ③ and ④ show a dashed "작성 중" block and an amber "작성 중" strip sits on top until the final `result`. The Agent panel appears only with the final result.
+- Amount label: taken from `settlement.amountLabel` ("기준 환급액(공정위 고시 기준)" or "기준 위약금(공정위 고시 기준)"); for 위약금 the vendor figure is "업체 청구액". `amountAlt`/`differenceAlt`/`altNote` and the 버림/반올림 pair are notes under the totals.
+- Agent result: verified cards first under "함께 확인할 조항 (원문 대조 통과)"; the free model text sits below in a dashed inset titled "AutoRAG Agent 답변 (원문 대조를 거치지 않은 모델 글)".
+- Model-text guard: model-written text containing CJK ideographs gets an amber notice next to it; the text itself is never altered.
+- Step summaries are one line with ellipsis (full text in `title`) so 호출 기록 keeps its height at 1440x900.
+- SSE reads stop after 120 s (case) or 330 s (agent) without an event and say so; buttons and timers are restored in `finally`.
 - Motion: none. `prefers-reduced-motion` needs no alternative.
 
 ## Wording

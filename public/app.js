@@ -22,6 +22,13 @@
   const srcChip = (relPath, line) => h('span', { class: 'src', title: '원문 파일과 줄 번호' }, String(relPath || ''), h('span', { class: 'ln-no', text: ':' + line }));
   const gosiText = (noticeNo, effectiveDate) => [noticeNo, effectiveDate ? '시행 ' + effectiveDate : null].filter(Boolean).join(' · ');
 
+  // Display guard for model-written text: flag CJK ideographs, never alter the text.
+  const HANJA = /[\u4E00-\u9FFF]/;
+  const hanjaNote = (...texts) => (texts.some((t) => t && HANJA.test(String(t))) ? h('span', { class: 'hanja-note', role: 'note', text: '모델 출력에 한글 외 문자가 섞여 있어 그대로 보내기 전에 확인이 필요합니다' }) : null);
+  const isPenalty = (st) => !!st && st.amountLabel === '기준 위약금';
+  const amountLabelOf = (st) => (isPenalty(st) ? '기준 위약금(공정위 고시 기준)' : '기준 환급액(공정위 고시 기준)');
+  const pending = (text) => h('p', { class: 'pending', role: 'status' }, h('span', { class: 'chip chip-warn', text: '작성 중' }), text);
+
   // ---------- steps ----------
   const STEPS = [
     ['structure', '상황 구조화', 'Qwen', 'accent'],
@@ -57,7 +64,7 @@
     e.li.dataset.state = s.state;
     if (s.state === 'start') { stepStart.set(s.step, performance.now()); e.st.textContent = '진행 중'; }
     else { stepStart.delete(s.step); e.st.textContent = s.state === 'error' ? '오류' : msText(s.ms) || '완료'; }
-    if (s.summary) { let sm = e.li.querySelector('.sum'); if (!sm) { sm = h('span', { class: 'sum' }); e.li.append(sm); } sm.textContent = s.summary; }
+    if (s.summary) { let sm = e.li.querySelector('.sum'); if (!sm) { sm = h('span', { class: 'sum' }); e.li.append(sm); } sm.textContent = s.summary; sm.title = s.summary; }
   }
   function startTicker() {
     runStart = performance.now(); stopTicker();
@@ -109,8 +116,21 @@
   }
 
   // ---------- SSE over fetch ----------
-  async function postSSE(url, body, handlers) {
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  // idleMs: abort when no SSE event (keep-alive comments do not count) arrives for that long.
+  async function postSSE(url, body, handlers, idleMs = 120000) {
+    const ac = new AbortController();
+    let idle = null, timedOut = false;
+    const arm = () => { clearTimeout(idle); idle = setTimeout(() => { timedOut = true; ac.abort(); }, idleMs); };
+    arm();
+    try {
+      return await readSSE(url, body, handlers, ac.signal, arm);
+    } catch (e) {
+      if (timedOut) throw new Error(`${Math.round(idleMs / 1000)}초 동안 서버에서 새 진행 상황이 오지 않아 기다리기를 멈췄습니다. 네트워크를 확인하고 다시 실행해 주세요.`);
+      throw e;
+    } finally { clearTimeout(idle); }
+  }
+  async function readSSE(url, body, handlers, signal, arm) {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
     if (!res.ok || !(res.headers.get('content-type') || '').includes('text/event-stream')) {
       let msg = '서버가 요청을 처리하지 못했습니다.';
       try { const j = await res.json(); if (j.error) msg = j.error; } catch { /* keep default */ }
@@ -131,6 +151,7 @@
         }
         if (!data.length) continue;
         let obj = null; try { obj = JSON.parse(data.join('\n')); } catch { continue; }
+        arm();
         if (handlers[ev]) handlers[ev](obj);
       }
     }
@@ -159,8 +180,9 @@
     const tc = Array.isArray(r.toConfirm) ? r.toConfirm.filter(Boolean) : [];
     return h('div', { class: 'banner ' + cls, role: 'status' },
       h('div', { class: 'b-title' }, h('span', { class: 'muted', text: '판정' }), r.status || '상태 없음'),
-      r.statusReason ? h('div', { class: 'b-body', text: r.statusReason }) : null, extra ? h('div', { class: 'b-body', text: extra }) : null,
-      tc.length ? h('div', { class: 'b-body' }, h('strong', { text: '확인할 것: ' }), tc.map((x) => (typeof x === 'string' ? x : x.text || x.item || JSON.stringify(x))).join(' / ')) : null);
+      r.statusReason ? h('div', { class: 'b-body' }, r.statusReason, hanjaNote(r.statusReason)) : null, extra ? h('div', { class: 'b-body', text: extra }) : null,
+      tc.length ? h('div', { class: 'b-confirm' }, h('strong', { text: '확인할 것' }),
+        h('ul', {}, tc.map((x) => h('li', { text: typeof x === 'string' ? x : x.text || x.item || JSON.stringify(x) }))), hanjaNote(...tc.map((x) => (typeof x === 'string' ? x : '')))) : null);
   }
   function editionBanner(r) {
     const n = r.editionNotice; if (!n || !n.needsCheck) return null;
@@ -201,7 +223,7 @@
         h('span', { class: 'ttl', text: x.title || '' }),
         h('span', { class: 'gosi', text: gosiText(x.noticeNo, x.effectiveDate) })),
       quoteBlock(x.text),
-      h('div', { class: 'row-foot' }, srcChip(x.relPath, x.line), x.reason ? h('span', { text: x.reason }) : null)))
+      h('div', { class: 'row-foot' }, srcChip(x.relPath, x.line), x.reason ? h('span', { text: x.reason }) : null, hanjaNote(x.reason))))
       : [h('p', { class: 'empty', text: r.status === '검색 실패' ? '검색 실패로 원문 행을 가져오지 못했습니다.' : '원문 대조를 통과한 행이 없습니다.' })];
     const d = r.discarded;
     const dis = d && (d.quotes || d.numbers) ? h('p', { class: 'discard note', text: `원문 대조에서 제외: 인용 ${d.quotes || 0}건, 숫자 ${d.numbers || 0}건. ` + (d.notes || []).join(' ') }) : null;
@@ -213,7 +235,10 @@
     if (src.type === 'line') return srcChip(src.relPath, src.line);
     return h('span', { class: 'src src-derived', text: '계산: ' + (src.from || '') });
   }
-  function settlementBody(st, { label = '기준 환급액(공정위 고시 기준)', compact = false } = {}) {
+  function settlementBody(st, { prefix = '', compact = false } = {}) {
+    const label = prefix + amountLabelOf(st);
+    const pen = isPenalty(st);
+    const vendorLabel = pen ? '업체 청구액' : '업체 제시액';
     if (!st) return [h('div', { class: 'withheld' }, h('strong', { text: '금액을 내지 않았습니다' }))];
     const out = [];
     if (st.frame) out.push(h('div', { class: 'frame' }, '정산 틀: ', h('strong', { text: st.frame })));
@@ -228,11 +253,17 @@
     } else {
       out.push(h('div', { class: 'totals' },
         h('div', { class: 'total main' }, h('div', { class: 't-l', text: label }), h('div', { class: 't-v', text: won(st.amount) })),
-        h('div', { class: 'total' }, h('div', { class: 't-l', text: '업체 제시액' }), h('div', { class: 't-v', text: won(st.vendorOffer) || '미상' }), h('div', { class: 't-s', text: '사용자 입력' })),
-        h('div', { class: 'total' }, h('div', { class: 't-l', text: '차이 (기준 환급액 − 업체 제시액)' }), h('div', { class: 't-v', text: won(st.difference) || '–' }))));
+        h('div', { class: 'total' }, h('div', { class: 't-l', text: vendorLabel }), h('div', { class: 't-v', text: won(st.vendorOffer) || '미상' }), h('div', { class: 't-s', text: '사용자 입력' })),
+        h('div', { class: 'total' }, h('div', { class: 't-l', text: pen ? '차이 (업체 청구액 − 기준 위약금)' : '차이 (기준 환급액 − 업체 제시액)' }), h('div', { class: 't-v', text: won(st.difference) || '–' }))));
     }
-    if (st.amountAlt != null) out.push(h('p', { class: 'note', text: `원문이 세는 방법을 정하지 않아 다른 값도 가능합니다: ${won(st.amountAlt)}. ${st.altNote || ''}` }));
-    else if (st.altNote) out.push(h('p', { class: 'note', text: st.altNote }));
+    if (compact && !st.withheld && st.amount != null && st.vendorOffer != null) out.push(h('p', { class: 'note', text: `${vendorLabel} ${won(st.vendorOffer)}` + (st.difference != null ? ` · 차이 ${won(st.difference)}` : '') }));
+    if (!st.withheld && st.amount != null) {
+      if (st.amountAlt != null) out.push(h('p', { class: 'note alt' }, h('strong', { text: `다른 값: ${won(st.amountAlt)}` }),
+        st.differenceAlt != null ? ` (이 값이면 차이 ${won(st.differenceAlt)})` : '', st.altNote ? ' · ' + st.altNote : ''));
+      else if (st.altNote) out.push(h('p', { class: 'note', text: st.altNote }));
+      const rd = st.rounding;
+      if (rd && typeof rd.floor === 'number' && typeof rd.round === 'number') out.push(h('p', { class: 'note mono-note', text: `원 미만 처리: 버림 ${won(rd.floor)} · 반올림 ${won(rd.round)}` + (rd.floor === rd.round ? ' (같은 값)' : ' (원문에 처리 규정 없음, 버림 값을 표시)') }));
+    } else if (st.altNote) out.push(h('p', { class: 'note', text: st.altNote }));
     return out;
   }
   function calcCard(r) {
@@ -242,7 +273,7 @@
       body = [h('div', { class: 'cols2' }, r.editionSettlements.map((e) => h('div', { class: 'col' },
         h('div', { class: 'col-head' }, h('span', { class: 'chip ' + (e.edition === 'current' ? 'chip-accent' : 'chip-line'), text: EDITION[e.edition] || e.edition }), gosiText(e.noticeNo, e.effectiveDate)),
         e.row ? h('div', { style: 'margin-bottom:8px' }, srcChip(e.row.relPath, e.row.line)) : null,
-        ...settlementBody(e.settlement, { label: `${EDITION[e.edition] || ''} 행을 적용한 기준 환급액(공정위 고시 기준)`, compact: true })))),
+        ...settlementBody(e.settlement, { prefix: `${EDITION[e.edition] || ''} 행을 적용한 `, compact: true })))),
       h('p', { class: 'note', text: '적용 판이 확인되기 전에는 하나의 금액을 제시하지 않습니다. 두 값 모두 각 판의 원문 행에 적힌 숫자로 계산했습니다.' })];
     } else if ((r.scenarios || []).length) {
       body = [];
@@ -273,15 +304,17 @@
     return section(null, '구간표 나란히 보기', sb.previous ? '같은 업종 표의 현행판과 직전판' : '이 업종 표는 한 판만 있습니다',
       h('div', { class: sb.previous ? 'cols2' : null }, cols),
       sb.nextBoundary ? h('div', { class: 'boundary' }, sb.nextBoundary.text || `${sb.nextBoundary.date}부터 다음 행이 대응합니다.`,
-        sb.nextBoundary.daysFromNow != null ? ` (오늘부터 ${sb.nextBoundary.daysFromNow}일 뒤)` : '') : null);
+        sb.nextBoundary.daysFromNow != null && !/일 뒤/.test(sb.nextBoundary.text || '') ? ` (오늘부터 ${sb.nextBoundary.daysFromNow}일 뒤)` : '') : null);
   }
   function lawCard(r) {
-    const list = r.lawChecks || []; if (!list.length) return null;
+    const list = r.lawChecks || [];
+    if (r.partial) return section('③', '법령 점검표', null, pending('여섯 항목의 조문을 점검하고 있습니다. 위 금액 계산은 끝났고, 이 표는 점검이 끝나면 채워집니다.'));
+    if (!list.length) return null;
     const tone = { '적용 조건 충족': 'chip-ok', '해당 없음': '', '정보 부족': 'chip-warn' };
     return section('③', '법령 점검표', '여섯 항목을 빠짐없이 점검합니다. 조건 충족은 적용 단정이 아니라 확인할 조문 표시입니다.',
       h('ol', { class: 'law' }, list.map((c, i) => h('li', {},
         h('span', { class: 'item', text: c.item }), h('span', {}, h('span', { class: 'chip ' + (tone[c.result] || ''), text: c.result })),
-        h('span', { class: 'reason' }, c.reason || '', c.toConfirm ? h('div', { class: 'confirm', text: '확인할 것: ' + c.toConfirm }) : null),
+        h('span', { class: 'reason' }, c.reason || '', hanjaNote(c.reason, c.toConfirm), c.toConfirm ? h('div', { class: 'confirm', text: '확인할 것: ' + c.toConfirm }) : null),
         (c.rows || []).length ? h('details', { open: c.result === '적용 조건 충족' && i < 3 ? true : null }, h('summary', { text: `근거 조문 ${c.rows.length}줄` }),
           c.rows.map((x) => h('div', { class: 'cite' }, h('div', {}, srcChip(x.relPath, x.line), ' ', h('span', { class: 'muted', text: x.title || '' })), x.text))) : null))));
   }
@@ -295,9 +328,10 @@
     const old = btn.textContent; btn.textContent = ok ? '복사됨' : '복사하지 못했습니다'; setTimeout(() => { btn.textContent = old; }, 1600);
   }
   function messageCard(r) {
-    if (!r.message) return section('④', '업체에 보낼 메시지', null, h('p', { class: 'empty', text: '확인된 근거가 부족해 메시지를 만들지 않았습니다.' }));
+    if (r.partial) return section('④', '업체에 보낼 메시지', null, pending('메시지를 작성하고 있습니다. 원문 대조를 통과한 근거와 위 계산 값만 넣습니다.'));
+    if (!r.message) return section('④', '업체에 보낼 메시지', null, h('p', { class: 'empty', text: r.messageNote || '금액이나 근거를 주장하지 않는 상태라 메시지를 만들지 않았습니다.' }));
     const btn = h('button', { class: 'btn', type: 'button', text: '메시지 복사' }); btn.addEventListener('click', () => copyText(r.message, btn));
-    const sec = section('④', '업체에 보낼 메시지', '원문 대조를 통과한 근거만 넣었습니다.', h('div', { class: 'msg', text: r.message }));
+    const sec = section('④', '업체에 보낼 메시지', '원문 대조를 통과한 근거만 넣었습니다.', hanjaNote(r.message), h('div', { class: 'msg', text: r.message }));
     sec.querySelector('.sec-head').append(h('span', { class: 'right' }, btn));
     return sec;
   }
@@ -333,18 +367,21 @@
             const cards = a.cards || [];
             running.replaceWith(h('div', {},
               h('div', { class: 'sec-head', style: 'margin:0' }, h('h2', { style: 'font-size:15px', text: question ? '후속 질문 결과' : '교차 확인 결과' }), h('span', { class: 'sec-note', text: `${cards.length}건 · Agent 소요 ${msText(a.ms ?? performance.now() - t0)}` })),
-              a.answer ? h('p', { class: 'agent-ans', text: a.answer }) : null,
+              h('h3', { class: 'agent-h verified', text: `함께 확인할 조항 (원문 대조 통과) ${cards.length}건` }),
               cards.length ? h('div', { class: 'agent-cards' }, cards.map((c) => h('article', { class: 'agent-card' },
-                h('h3', { text: '함께 확인할 조항' }),
                 h('div', {}, EDITION[c.edition] ? h('span', { class: 'chip chip-line', text: EDITION[c.edition] }) : null, ' ', h('span', { class: 'muted', text: gosiText(c.noticeNo, c.effectiveDate) })),
-                h('div', { class: 'q', text: c.quote || '' }), srcChip(c.relPath, c.line), c.note ? h('div', { class: 'muted', text: c.note }) : null)))
+                h('div', { class: 'q', text: c.quote || '' }), srcChip(c.relPath, c.line), c.note ? h('div', { class: 'muted', text: c.note }) : null, hanjaNote(c.note))))
                 : h('p', { class: 'empty', text: '원문 대조를 통과한 인용이 없습니다.' }),
-              h('p', { class: 'agent-fail', text: `원문 대조 실패 ${a.failedCount || 0}건 (카드에 올리지 않음)` })));
+              h('p', { class: 'agent-fail', text: `원문 대조 실패 ${a.failedCount || 0}건 (카드에 올리지 않음)` }),
+              a.answer ? h('div', { class: 'agent-free' },
+                h('h3', { class: 'agent-h', text: 'AutoRAG Agent 답변 (원문 대조를 거치지 않은 모델 글)' }),
+                h('p', { class: 'muted', style: 'font-size:12.5px', text: '아래 글의 인용과 숫자는 원문과 대조하지 않았습니다. 근거로 쓰기 전에 위 조항 카드의 파일과 줄에서 직접 확인해 주세요.' }),
+                hanjaNote(a.answer), h('p', { class: 'agent-ans', text: a.answer })) : null));
           },
-        });
+        }, 330000);
         if (!got) fail('AutoRAG Agent 응답이 중간에 끊겼습니다. 다시 시도해 주세요.');
-      } catch (e) { fail(e.message || '서버에 연결하지 못했습니다.'); }
-      clearInterval(tick); busy = false; checkBtn.disabled = askBtn.disabled = false; pollCalls();
+      } catch (e) { fail(e.message && e.message !== 'Failed to fetch' ? e.message : '서버에 연결하지 못했습니다.'); }
+      finally { clearInterval(tick); busy = false; checkBtn.disabled = askBtn.disabled = false; pollCalls(); }
     }
     checkBtn.addEventListener('click', () => run('check'));
     const ask = () => { const v = q.value.trim(); if (!v) { q.focus(); return; } q.value = ''; run('ask', v); };
@@ -355,15 +392,16 @@
   }
 
   function render(r) {
-    const root = $('result'); root.textContent = '';
+    const root = $('result'); const y = window.scrollY; root.textContent = '';
     const info = r.indexInfo || {};
     const parts = [
-      editionBanner(r), statusBanner(r), structuredCard(r), rowsCard(r), calcCard(r), sideBySideCard(r), lawCard(r), messageCard(r), checklistCard(r), agentCard(r),
+      r.partial ? h('div', { class: 'partial-note', role: 'status' }, h('span', { class: 'chip chip-warn', text: '작성 중' }), '금액 계산까지 끝났습니다. 법령 점검표와 업체에 보낼 메시지는 아직 작성 중입니다.') : null,
+      editionBanner(r), statusBanner(r), structuredCard(r), rowsCard(r), r.status === '적용 대상 아님' ? null : calcCard(r), sideBySideCard(r), lawCard(r), messageCard(r), checklistCard(r), r.partial ? null : agentCard(r),
       h('p', { class: 'note', style: 'margin:0 4px' }, `색인 기준: 고시 ${info.noticeNo || '제2025-14호'}, 시행 ${info.effectiveDate || '2025-12-18'}` + (info.collectedAt ? `, 원문 수집 ${info.collectedAt}` : '') + '. ',
         h('strong', { text: r.disclaimer || '권고 기준 적용 결과이며 법률 자문이 아님' }), '. 개별 약정과 사실관계에 따라 달라질 수 있습니다.'),
     ];
-    if (r.status === '적용 대상 아님') { parts.splice(parts.indexOf(parts[4]), 1); } // no 계산 내역 for out-of-scope cases
     for (const p of parts) if (p) root.append(p);
+    window.scrollTo(0, y);
   }
 
   // ---------- run ----------
@@ -378,7 +416,8 @@
     buildSteps(); startTicker();
     const root = $('result'); root.textContent = '';
     root.append(h('div', { class: 'card placeholder' }, h('p', { class: 'ph-title', text: '기준 행을 찾고 있습니다' }), h('p', { text: '검색은 AutoRAG가, 해석은 Qwen이, 원문 대조와 계산은 코드가 합니다.' })));
-    let finished = false;
+    let finished = false, shown = false;
+    const show = (r) => { render(r); window.__lastResult = r; if (!shown && window.matchMedia('(max-width: 1100px)').matches) $('result').scrollIntoView({ block: 'start' }); shown = true; };
     const fail = (msg) => {
       finished = true; stopTicker(performance.now() - runStart);
       for (const [k] of stepStart) onStep({ step: k, state: 'error' });
@@ -389,15 +428,16 @@
       await postSSE('/api/case', { situation }, {
         mode: (m) => setMode(m.mode), step: onStep, call: addCall,
         error: (e) => fail(e.message || '분석을 끝내지 못했습니다.'),
-        result: (r) => { finished = true; stopTicker(r.ms ?? performance.now() - runStart); note.textContent = '완료'; render(r); window.__lastResult = r; if (window.matchMedia('(max-width: 1100px)').matches) $('result').scrollIntoView({ block: 'start' }); },
-      });
+        partial: (r) => { if (finished) return; note.textContent = `금액 계산 완료(${((performance.now() - runStart) / 1000).toFixed(1)}s). 법령 점검표와 메시지를 작성 중입니다.`; show({ ...r, partial: true }); },
+        result: (r) => { finished = true; stopTicker(r.ms ?? performance.now() - runStart); note.textContent = '완료'; show({ ...r, partial: false }); },
+      }, 120000);
       if (!finished) fail('서버 응답이 중간에 끊겼습니다. 네트워크를 확인하고 다시 실행해 주세요.');
     } catch (e) { fail(e.message && e.message !== 'Failed to fetch' ? e.message : '서버에 연결하지 못했습니다. 서버가 켜져 있는지 확인해 주세요.'); }
-    running = false; $('runBtn').disabled = false; $('runBtn').textContent = '기준 대조 실행'; pollCalls();
+    finally { stopTicker(); running = false; $('runBtn').disabled = false; $('runBtn').textContent = '기준 대조 실행'; pollCalls(); }
   }
 
   // ---------- init ----------
-  const FALLBACK_EXAMPLES = [{ id: 'gym', label: '헬스장 해지', situation: '2026년 10월 10일에 헬스장 1년권(365일)을 120만 원에 현장에서 결제하고 그날부터 다녔습니다. 12월 10일에 해지하겠다고 알렸는데, 업체는 "할인가 계약이라 정가로 빼고 위약금 20%를 떼면 56만 원"만 준다고 합니다.' }];
+  const FALLBACK_EXAMPLES = [{ id: 'gym', label: '헬스장 해지', situation: '헬스장 1년권을 2026년 10월 10일에 120만 원에 현장 결제했고(이용 기간 2026-10-10~2027-10-09, 365일) 61일 이용 후 2026년 12월 10일에 해지를 통보했습니다. 업체는 할인가 계약이라 정가로 빼고 위약금 20%를 떼면 56만 원이라고 합니다.' }];
   function buildExamples(list) {
     const box = $('examples'); box.textContent = '';
     box.append(h('span', { class: 'muted', style: 'font-size:13px;align-self:center', text: '예시' }));

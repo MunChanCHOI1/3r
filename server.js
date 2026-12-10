@@ -52,7 +52,7 @@
   // ---------- examples ----------
   const EXAMPLES = [
     { id: 'gym', label: '헬스장 해지',
-      situation: '2026년 10월 10일에 헬스장 1년권(365일)을 120만 원에 현장에서 결제하고 그날부터 다녔습니다. 12월 10일에 해지하겠다고 알렸는데, 업체는 "할인가 계약이라 정가로 빼고 위약금 20%를 떼면 56만 원"만 준다고 합니다.' },
+      situation: '헬스장 1년권을 2026년 10월 10일에 120만 원에 현장 결제했고(이용 기간 2026-10-10~2027-10-09, 365일) 61일 이용 후 2026년 12월 10일에 해지를 통보했습니다. 업체는 할인가 계약이라 정가로 빼고 위약금 20%를 떼면 56만 원이라고 합니다.' },
     { id: 'wedding', label: '개정 전후에 걸친 예식장 계약',
       situation: '2025년 11월 20일에 예식장을 계약하고 총비용 800만 원을 모두 냈습니다. 예식일은 2026년 12월 30일인데, 제 사정으로 2026년 12월 10일에 취소를 통보했습니다. 예식장은 위약금이 얼마인지 말이 계속 바뀝니다.' },
     { id: 'course', label: '온라인 강의',
@@ -255,7 +255,7 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const SPEED = Number(process.env.MOCK_SPEED || 1);
 
-  async function runMock(situation, { onStep }) {
+  async function runMock(situation, { onStep, onPartial }) {
     const t0 = Date.now();
     const from = mockSeq + 1;
     const result = pickMock(situation)(situation);
@@ -265,6 +265,7 @@
       if (!calls.length) await sleep(ms * SPEED);
       for (const [kind, purpose, usage] of calls) { await sleep(each); mockLog(kind, purpose, each, usage); }
       onStep({ step, label: STEP_LABEL[step], state: 'done', ms: Math.round(ms * SPEED), summary: null });
+      if (step === 'settle' && onPartial) onPartial({ ...result, lawChecks: [], message: null, ms: Date.now() - t0, partial: true });
     }
     result.ms = Date.now() - t0;
     result.callSeqRange = [from, mockSeq];
@@ -333,11 +334,12 @@
     const onStep = (s) => sse.send('step', { ...s, label: s.label || STEP_LABEL[s.step] || s.step });
     try {
       let result;
-      if (mode === 'mock') result = await runMock(situation, { onStep });
+      const onPartial = (r) => sse.send('partial', r);
+      if (mode === 'mock') result = await runMock(situation, { onStep, onPartial });
       else {
         const p = await loadPipeline();
         if (!p) throw new Error('분석 모듈(src/pipeline.js)을 불러오지 못했습니다: ' + plain(pipelineErr));
-        result = await p.runCase(situation, { onStep });
+        result = await p.runCase(situation, { onStep, onPartial });
       }
       remember(result);
       if (mode === 'mock') mockIds.add(result.id);
