@@ -19,9 +19,12 @@
   const msText = (ms) => (ms == null ? '' : ms >= 10000 ? (ms / 1000).toFixed(1) + 's' : Math.round(ms).toLocaleString('ko-KR') + 'ms');
   const clock = (ms) => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const EDITION = { current: '현행판', previous: '직전판', law: '법령', continuing: '계속거래 고시' };
-  const srcChip = (relPath, line) => h('span', { class: 'src', title: '고시·법령 원문 파일과 줄 번호' }, String(relPath || ''), h('span', { class: 'ln-no', text: ':' + line }));
+  // Source chips carry a kind word (원문 / 내 자료 / 사용자 입력) so the three kinds read the same everywhere, not by colour alone.
+  const lnPart = (line) => (line != null && line !== '' ? h('span', { class: 'ln-no', text: ':' + line }) : null);
+  const srcChip = (relPath, line) => h('span', { class: 'src', title: '고시·법령 원문 파일과 줄 번호' }, h('span', { class: 'k', text: '원문' }), String(relPath || ''), lnPart(line));
   const baseName = (p) => String(p || '').split('/').pop();
-  const myChip = (src) => h('span', { class: 'src src-my', title: '내 자료' + (src.kind ? ' · ' + src.kind : '') + ' · ' + (src.relPath || '') }, src.docName || baseName(src.relPath || src.doc), h('span', { class: 'ln-no', text: ':' + src.line }));
+  const myChip = (src) => h('span', { class: 'src src-my', title: '내 자료' + (src.kind ? ' · ' + src.kind : '') + (src.relPath ? ' · ' + src.relPath : '') }, h('span', { class: 'k', text: '내 자료' }), src.docName || baseName(src.relPath || src.doc) || '', lnPart(src.line));
+  const userChip = () => h('span', { class: 'src src-user', title: '내 자료에서 확인되지 않아 입력 문장의 값을 그대로 썼습니다' }, h('span', { class: 'k', text: '사용자 입력' }), '자료 없음');
   // thousands separators for display only (years, dates and file names are left alone)
   const fmtNums = (t) => String(t ?? '').replace(/(?<![\w.,\-:/#])\d{4,}(?![\w\-.:/년])/g, (m) => Number(m).toLocaleString('ko-KR'));
   const PURPOSE = { 'cross-check': '함께 확인할 조항 찾기', retrieve: '고시·법령 검색', recordReport: '결과 저장', ask: '후속 질문', 'follow-up': '후속 질문' };
@@ -33,8 +36,13 @@
   const hanjaNote = (...texts) => (texts.some((t) => t && HANJA.test(String(t))) ? h('span', { class: 'hanja-note', role: 'note', text: '모델 출력에 한글 외 문자가 섞여 있어 그대로 보내기 전에 확인이 필요합니다' }) : null);
   const isPenalty = (st) => !!st && st.amountLabel === '기준 위약금';
   const isLawBasis = (st) => !!st && st.basisType === 'law';
-  const amountLabelOf = (st) => (isLawBasis(st) ? '법령상 반환 기준' : isPenalty(st) ? '기준 위약금(공정위 고시 기준)' : '기준 환급액(공정위 고시 기준)');
-  const amountShortOf = (st) => (isLawBasis(st) ? '법령상 반환 기준' : isPenalty(st) ? '기준 위약금' : '기준 환급액');
+  // Generic label: whatever settlement.amountLabel says (기준 환급액 / 기준 위약금 / 기준 받을 금액 / future labels),
+  // followed by "(공정위 고시 기준)" unless the basis is a statute.
+  const amountShortOf = (st) => (isLawBasis(st) ? '법령상 반환 기준' : String((st && st.amountLabel) || '기준 환급액').replace(/\s*\(.*\)\s*$/, ''));
+  const amountLabelOf = (st) => (isLawBasis(st) ? '법령상 반환 기준' : amountShortOf(st) + '(공정위 고시 기준)');
+  const vendorLabelOf = (st) => (isPenalty(st) ? '업체 청구액' : '업체 제시액');
+  const diffLabelOf = (st) => (isPenalty(st) ? `차이 (업체 청구액 − ${amountShortOf(st)})` : `차이 (${amountShortOf(st)} − 업체 제시액)`);
+  const DISCLAIMER = '권고 기준 적용 결과이며 법률 자문이 아님';
   const pending = (text) => h('p', { class: 'pending', role: 'status' }, h('span', { class: 'chip chip-warn', text: '작성 중' }), text);
 
   // ---------- steps ----------
@@ -82,21 +90,43 @@
   // live line of the exploration step: the latest progress text replaces the previous one
   let myLiveText = '';
   function onMyData(m) {
+    if (m && typeof m.text === 'string' && m.text.trim()) {
+      const t = m.text.replace(/\s+/g, ' ').trim();
+      if (t !== myLiveText) feed('내 자료', t.slice(-90), 'violet');
+      myLiveText = t;
+    } else if (m) lastBeat = performance.now(); // heartbeat without text: connection alive, nothing new to show
     const lv = $('myLive'); if (!lv) return;
-    if (m && typeof m.text === 'string' && m.text.trim()) myLiveText = m.text.replace(/\s+/g, ' ').trim();
-    lv.textContent = myLiveText ? myLiveText.slice(-150) : 'AutoRAG Agent가 폴더의 파일 목록을 보고 관련 문서를 여는 중입니다. 보통 1~2분 걸립니다.';
+    lv.textContent = myLiveText ? myLiveText.slice(-150) : 'AutoRAG Agent가 폴더의 파일 목록을 보고 관련 문서를 여는 중입니다.';
+  }
+  // Event feed: only events that actually arrived over SSE (step, partial, mydata text, call). No percentages, no estimates.
+  let lastEvent = 0, lastBeat = 0;
+  function feed(kind, text, tone) {
+    const box = $('liveBox'); if (!box) return;
+    box.hidden = false; lastEvent = performance.now();
+    const t = runStart ? Math.max(0, (lastEvent - runStart) / 1000) : 0;
+    const li = h('li', {}, h('span', { class: 'ft mono', text: '+' + t.toFixed(0) + 's' }), h('span', { class: 'chip' + (tone ? ' chip-' + tone : ''), text: kind }), h('span', { class: 'fx', title: text, text }));
+    const ol = $('evFeed'); ol.prepend(li); while (ol.children.length > 4) ol.lastElementChild.remove();
+  }
+  function currentStepName() {
+    const names = [...stepStart.keys()].map((k) => { const e = stepEls.get(k); return e ? e.li.querySelector('.lb').textContent : k; });
+    return names.length ? '지금: ' + names.join(', ') : '';
   }
   function startTicker() {
-    runStart = performance.now(); stopTicker();
+    runStart = performance.now(); stopTicker(); lastEvent = 0; lastBeat = 0;
+    $('evFeed').textContent = ''; $('liveBox').hidden = false; $('liveAgo').textContent = '';
     ticker = setInterval(() => {
       const now = performance.now();
       for (const [k, t] of stepStart) stepEls.get(k).st.textContent = msText(now - t);
-      $('totalMs').textContent = '경과 ' + ((now - runStart) / 1000).toFixed(1) + 's';
-    }, 100);
+      $('totalMs').textContent = '경과 ' + Math.floor((now - runStart) / 1000) + '초';
+      $('liveStep').textContent = currentStepName() || '서버 응답 대기';
+      const ago = lastEvent ? Math.floor((now - lastEvent) / 1000) : Math.floor((now - runStart) / 1000);
+      const beat = lastBeat && lastBeat > lastEvent ? ` · 연결 확인 ${Math.floor((now - lastBeat) / 1000)}초 전` : '';
+      $('liveAgo').textContent = (lastEvent ? `마지막 이벤트 ${ago}초 전` : `첫 이벤트 기다리는 중 ${ago}초`) + beat;
+    }, 250);
   }
   function stopTicker(finalMs) {
     if (ticker) clearInterval(ticker); ticker = null;
-    if (finalMs != null) $('totalMs').textContent = '전체 ' + (finalMs / 1000).toFixed(1) + 's';
+    if (finalMs != null) { $('totalMs').textContent = '전체 ' + (finalMs / 1000).toFixed(1) + 's'; $('liveStep').textContent = '끝남'; $('liveAgo').textContent = ''; }
   }
 
   // ---------- call log ----------
@@ -211,7 +241,8 @@
     const map = { '적용 가능': ['banner-ok', 'chip-accent'], '적용 대상 아님': ['banner-none', ''], '정보·근거 부족': ['banner-lack', 'chip-warn'], '검색 실패': ['banner-fail', 'chip-err'] };
     const [cls] = map[r.status] || ['banner-none'];
     const extra = r.status === '검색 실패' ? '검색이 끝나지 않았습니다. 근거가 없다는 뜻이 아닙니다. 잠시 뒤 다시 실행해 주세요.'
-      : r.status === '적용 대상 아님' ? '금액을 내지 않습니다.' : null;
+      : r.status === '적용 대상 아님' ? '이 사례는 소비자분쟁해결기준의 적용 대상이 아니어서 금액을 내지 않습니다. 상대방이 사업자인지, 거래 방식이 맞는지 확인해 주세요.'
+      : r.status === '정보·근거 부족' ? '필요한 사실이나 근거 줄이 확인되지 않아 하나의 금액을 내지 않습니다. 아래 확인할 것과 미상 항목을 채우고 다시 실행해 주세요.' : null;
     const rd = r.status === '검색 실패' ? r.retrievalDiagnostic : null;
     const diag = rd ? `검색 ${num(rd.searches ?? 0)}회 · 찾은 줄 ${num(rd.hits ?? 0)}건 · 검색하지 못한 범위 ${num(rd.unsearched ?? 0)}개` : null;
     const tc = Array.isArray(r.toConfirm) ? r.toConfirm.filter(Boolean) : [];
@@ -272,22 +303,23 @@
   }
   function sourceCell(src) {
     if (!src) return h('span', { class: 'chip chip-err', text: '출처 없음' });
-    if (src.type === 'user') return h('span', { class: 'src src-user', title: '내 자료에서 확인되지 않아 입력 문장의 값을 그대로 썼습니다', text: '입력 문장(자료 없음)' });
+    if (src.type === 'user') return userChip();
     if (src.type === 'evidence') return myChip(src);
     if (src.type === 'line') return srcChip(src.relPath, src.line);
-    return h('span', { class: 'src src-derived', text: '계산: ' + (src.from || '') });
+    if (src.type === 'derived') return h('span', { class: 'src src-derived', title: '위 값들로 코드가 계산한 값' }, h('span', { class: 'k', text: '계산' }), String(src.from || '위 값으로 계산'));
+    return h('span', { class: 'chip chip-err', text: '출처 형식 미상' });
   }
   function settlementBody(st, { prefix = '', compact = false } = {}) {
     const label = prefix + amountLabelOf(st);
-    const pen = isPenalty(st);
-    const vendorLabel = pen ? '업체 청구액' : '업체 제시액';
+    const vendorLabel = vendorLabelOf(st);
     if (!st) return [h('div', { class: 'withheld' }, h('strong', { text: '금액을 내지 않았습니다' }))];
     const out = [];
     if (st.frame) out.push(h('div', { class: 'frame' }, '정산 틀: ', h('strong', { text: st.frame })));
     if (st.formulaText) out.push(h('div', { class: 'formula', text: st.formulaText }));
-    if ((st.inputs || []).length) out.push(h('table', { class: 'inputs' },
+    // the table scrolls inside its own wrapper on narrow screens; the page never scrolls sideways
+    if ((st.inputs || []).length) out.push(h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': '식에 쓴 값과 출처' }, h('table', { class: 'inputs' },
       h('thead', {}, h('tr', {}, h('th', { text: '식에 쓴 값' }), h('th', { class: 'val', text: '값' }), h('th', { text: '출처' }))),
-      h('tbody', {}, st.inputs.map((i) => h('tr', {}, h('td', { text: i.name }), h('td', { class: 'val', text: num(i.value) }), h('td', {}, sourceCell(i.source)))))));
+      h('tbody', {}, st.inputs.map((i) => h('tr', {}, h('td', { text: i.name }), h('td', { class: 'val', text: num(i.value) }), h('td', {}, sourceCell(i.source))))))));
     if (st.withheld || st.amount == null) {
       out.push(h('div', { class: 'withheld', style: 'margin-top:12px' }, h('strong', { text: '금액을 내지 않았습니다' }), st.withheldReason || '식의 숫자 중 출처를 확인하지 못한 값이 있습니다.',
         (st.missingInputs || []).length ? h('div', { class: 'missing-row' }, h('strong', { text: '필요한 값' }), st.missingInputs.map((m) => h('span', { class: 'chip chip-missing', text: m }))) : null));
@@ -297,7 +329,7 @@
       out.push(h('div', { class: 'totals' },
         h('div', { class: 'total main' }, h('div', { class: 't-l', text: label }), h('div', { class: 't-v', text: won(st.amount) })),
         h('div', { class: 'total' }, h('div', { class: 't-l', text: vendorLabel }), h('div', { class: 't-v', text: won(st.vendorOffer) || '미상' }), h('div', { class: 't-s', text: st.vendorOfferSource && st.vendorOfferSource.type === 'evidence' ? '내 자료' : '' })),
-        h('div', { class: 'total' }, h('div', { class: 't-l', text: pen ? `차이 (업체 청구액 − ${amountShortOf(st)})` : `차이 (${amountShortOf(st)} − 업체 제시액)` }), h('div', { class: 't-v', text: won(st.difference) || '–' }))));
+        h('div', { class: 'total' }, h('div', { class: 't-l', text: diffLabelOf(st) }), h('div', { class: 't-v', text: won(st.difference) || '–' }))));
     }
     if (compact && !st.withheld && st.amount != null && st.vendorOffer != null) out.push(h('p', { class: 'note', text: `${vendorLabel} ${won(st.vendorOffer)}` + (st.difference != null ? ` · 차이 ${won(st.difference)}` : '') }));
     if (!st.withheld && st.amount != null) {
@@ -327,9 +359,10 @@
     } else if (r.settlement) body = settlementBody(r.settlement);
     else body = [h('div', { class: 'withheld' }, h('strong', { text: '금액을 내지 않았습니다' }), r.statusReason || '')];
     const legend = h('div', { class: 'legend', role: 'note', 'aria-label': '출처 표시 안내' }, h('span', { class: 'muted', text: '출처' }),
-      h('span', { class: 'lg' }, h('span', { class: 'src src-my', text: '내 자료 파일:줄' }), 'AutoRAG Agent가 찾고 코드가 대조'),
-      h('span', { class: 'lg' }, h('span', { class: 'src', text: '고시·법령 파일:줄' }), 'AutoRAG 검색이 찾고 코드가 대조'),
-      h('span', { class: 'lg' }, h('span', { class: 'src src-user', text: '입력 문장(자료 없음)' }), '자료에서 확인되지 않은 값'));
+      h('span', { class: 'lg' }, h('span', { class: 'src src-my' }, h('span', { class: 'k', text: '내 자료' }), '파일:줄'), 'AutoRAG Agent가 찾고 코드가 대조'),
+      h('span', { class: 'lg' }, h('span', { class: 'src' }, h('span', { class: 'k', text: '원문' }), '고시·법령 파일:줄'), 'AutoRAG 검색이 찾고 코드가 대조'),
+      h('span', { class: 'lg' }, h('span', { class: 'src src-user' }, h('span', { class: 'k', text: '사용자 입력' }), '자료 없음'), '자료에서 확인되지 않은 값'),
+      h('span', { class: 'lg' }, h('span', { class: 'src src-derived' }, h('span', { class: 'k', text: '계산' })), '위 값으로 코드가 계산'));
     return section('②', '계산 내역', '계산은 코드가 합니다. 숫자마다 출처가 붙습니다.', legend, ...body);
   }
   function sideBySideCard(r) {
@@ -494,13 +527,67 @@
       h('div', {}, checkBtn), h('div', { class: 'ask' }, q, askBtn), out);
   }
 
+  // ---------- headline: the one place the outcome is read from on a recording ----------
+  // Shows a single amount only when exactly one settlement applies; otherwise two columns or a calm "not computed" state.
+  function headlineCard(r) {
+    const st = r.settlement;
+    const eds = (r.editionSettlements || []).filter((e) => e && e.settlement !== undefined);
+    const disc = h('p', { class: 'hl-disc' }, h('strong', { text: r.disclaimer || DISCLAIMER }), ' · 계산은 코드가 원문 행의 숫자로 했습니다.');
+    const kicker = (text, tone) => h('div', { class: 'hl-kicker' + (tone ? ' ' + tone : '') }, text);
+    const missing = (list) => (list || []).length ? h('div', { class: 'missing-row' }, h('strong', { text: '필요한 값' }), list.map((m) => h('span', { class: 'chip chip-missing', text: m }))) : null;
+    if (r.status === '적용 대상 아님') return null; // the status banner already says it, no amount area
+    if (eds.length) {
+      const n = r.editionNotice || {};
+      const col = (e) => {
+        const s = e.settlement;
+        const ok = s && !s.withheld && s.amount != null;
+        return h('div', { class: 'hl-col' },
+          h('div', { class: 'hl-col-head' }, h('span', { class: 'chip ' + (e.edition === 'current' ? 'chip-accent' : 'chip-line'), text: EDITION[e.edition] || e.edition }), h('span', { class: 'muted', text: gosiText(e.noticeNo, e.effectiveDate) })),
+          h('div', { class: 'hl-label', text: (EDITION[e.edition] || '') + ' 행 적용 시 ' + amountLabelOf(s) }),
+          ok ? h('div', { class: 'hl-amt hl-amt-2', text: won(s.amount) }) : h('div', { class: 'hl-held' }, h('strong', { text: '금액을 내지 않음' }), (s && s.withheldReason) || '이 판의 행으로 계산할 값이 확인되지 않았습니다.'),
+          ok && s.vendorOffer != null ? h('div', { class: 'hl-sub' }, `${vendorLabelOf(s)} ${won(s.vendorOffer)}` + (s.difference != null ? ` · ${diffLabelOf(s)} ${won(s.difference)}` : '')) : null);
+      };
+      return h('section', { class: 'card headline hl-two', 'aria-label': '결과 요약' },
+        kicker((n.datesUnknown ? '날짜 확인 전' : '적용 판 확인 전') + ' · 두 판의 금액을 나란히 표시하고 하나로 정하지 않음', 'warn'),
+        h('div', { class: 'hl-cols' }, eds.map(col)),
+        h('p', { class: 'hl-note', text: '어느 판을 적용할지는 이 도구가 정하지 않습니다. 계약일과 통보일(또는 예정일)을 확인해 주세요.' }), disc);
+    }
+    if ((r.scenarios || []).length) {
+      return h('section', { class: 'card headline hl-two', 'aria-label': '결과 요약' },
+        kicker('조건에 따라 달라짐 · 하나의 금액을 내지 않음', 'warn'),
+        h('div', { class: 'hl-cols' }, r.scenarios.map((s) => { const x = s.settlement; const ok = x && !x.withheld && x.amount != null;
+          return h('div', { class: 'hl-col' }, h('div', { class: 'hl-col-head' }, h('strong', { text: s.label || '경우' })), s.condition ? h('div', { class: 'hl-label', text: s.condition }) : null,
+            ok ? h('div', { class: 'hl-amt hl-amt-2', text: won(x.amount) }) : h('div', { class: 'hl-held' }, h('strong', { text: '금액을 내지 않음' }), (x && x.withheldReason) || '')); })),
+        disc);
+    }
+    if (st && !st.withheld && st.amount != null) {
+      return h('section', { class: 'card headline', 'aria-label': '결과 요약' },
+        h('div', { class: 'hl-main' },
+          h('div', { class: 'hl-label', text: amountLabelOf(st) }),
+          h('div', { class: 'hl-amt', text: won(st.amount) }),
+          st.formulaText ? h('div', { class: 'hl-formula mono', text: st.formulaText }) : null),
+        h('dl', { class: 'hl-side' },
+          h('div', {}, h('dt', { text: vendorLabelOf(st) }), h('dd', { text: won(st.vendorOffer) || '미상' })),
+          h('div', {}, h('dt', { text: diffLabelOf(st) }), h('dd', { class: 'hl-diff', text: won(st.difference) || '–' }))),
+        disc);
+    }
+    // withheld or no settlement: say why and what to confirm, never an empty area
+    const why = (st && st.withheldReason) || (r.status === '검색 실패' ? '기준 행 검색이 끝나지 않아 금액을 내지 않았습니다. 근거가 없다는 뜻이 아닙니다.'
+      : r.status === '정보·근거 부족' ? '필요한 사실이나 근거 줄이 확인되지 않아 금액을 내지 않았습니다.' : '식의 숫자 중 출처를 확인하지 못한 값이 있어 금액을 내지 않았습니다.');
+    return h('section', { class: 'card headline hl-held-card', 'aria-label': '결과 요약' },
+      kicker('금액을 내지 않았습니다', 'mute'),
+      h('p', { class: 'hl-why', text: why }), missing(st && st.missingInputs),
+      h('p', { class: 'hl-note', text: r.status === '검색 실패' ? '잠시 뒤 같은 질문으로 다시 실행해 주세요.' : '아래 판정의 확인할 것을 채워 다시 실행하면 코드가 같은 식으로 계산합니다.' }),
+      h('p', { class: 'hl-disc' }, h('strong', { text: r.disclaimer || DISCLAIMER })));
+  }
+
   function render(r) {
     const root = $('result'); const y = window.scrollY; root.textContent = '';
     const info = r.indexInfo || {};
     const parts = [
       r.partial ? h('div', { class: 'partial-note', role: 'status' }, h('span', { class: 'chip chip-warn', text: '작성 중' }), '금액 계산까지 끝났습니다. 법령 점검표와 업체에 보낼 메시지는 아직 작성 중입니다.') : null,
       r.streamError ? h('div', { class: 'errbox', role: 'alert', text: r.streamError + ' 아래는 끊기기 전까지 받은 결과입니다.' }) : null,
-      editionBanner(r), statusBanner(r), verifyStrip(r), evidenceCard(r), structuredCard(r), rowsCard(r), r.status === '적용 대상 아님' ? null : calcCard(r), sideBySideCard(r), lawCard(r), messageCard(r), checklistCard(r), r.partial || r.streamError ? null : agentCard(r),
+      editionBanner(r), headlineCard(r), statusBanner(r), verifyStrip(r), evidenceCard(r), structuredCard(r), rowsCard(r), r.status === '적용 대상 아님' ? null : calcCard(r), sideBySideCard(r), lawCard(r), messageCard(r), checklistCard(r), r.partial || r.streamError ? null : agentCard(r),
       h('p', { class: 'note', style: 'margin:0 4px' }, `색인 기준: 고시 ${info.noticeNo || '제2025-14호'}, 시행 ${info.effectiveDate || '2025-12-18'}` + (info.collectedAt ? `, 원문 수집 ${info.collectedAt}` : '') + '. ',
         h('strong', { text: r.disclaimer || '권고 기준 적용 결과이며 법률 자문이 아님' }), '. 개별 약정과 사실관계에 따라 달라질 수 있습니다.'),
     ];
@@ -532,14 +619,18 @@
       endAgentPending();
       // keep what already arrived: the partial result stays on screen with the error beside it
       if (last) render({ ...last, partial: false, streamError: msg, messageNote: last.message ? last.messageNote : '연결이 끊겨 메시지를 받지 못했습니다.' });
-      else { root.textContent = ''; root.append(h('div', { class: 'errbox', role: 'alert', text: msg })); }
-      note.className = 'run-note err'; note.textContent = '끝내지 못했습니다.';
+      else { root.textContent = ''; root.append(h('div', { class: 'errbox', role: 'alert' }, h('div', { text: msg }), h('div', { class: 'err-help', text: '확인할 것: 서버가 켜져 있는지, 네트워크가 연결되어 있는지 확인한 뒤 같은 질문으로 다시 실행해 주세요. 금액은 계산되지 않았습니다.' })));
+        if (window.matchMedia('(max-width: 1100px)').matches) root.scrollIntoView({ block: 'start' }); }
+      note.className = 'run-note err'; note.textContent = '끝내지 못했습니다.'; $('liveStep').textContent = '중단됨';
     };
     try {
       await postSSE('/api/case', { situation, useMyData }, {
-        mode: (m) => setMode(m.mode), step: onStep, call: addCall, mydata: onMyData,
+        mode: (m) => setMode(m.mode), mydata: onMyData,
+        step: (s) => { onStep(s); const lb = (stepEls.get(s.step) || {}).li; const name = lb ? lb.querySelector('.lb').textContent : s.label || s.step;
+          feed('단계', name + (s.state === 'start' ? ' 시작' : s.state === 'error' ? ' 오류' : ' 완료' + (s.ms != null ? ' ' + msText(s.ms) : '')), s.state === 'error' ? 'err' : ''); },
+        call: (c) => { if (c && !seen.has(c.seq)) feed('호출', ((KIND[c.kind] || [c.kind || '호출'])[0]) + ' · ' + purposeText(c.purpose) + (c.ok ? '' : ' (실패)'), (KIND[c.kind] || [])[1] || ''); addCall(c); },
         error: (e) => fail(e.message || '분석을 끝내지 못했습니다.'),
-        partial: (r) => { if (finished) return; note.textContent = `금액 계산 완료(${((performance.now() - runStart) / 1000).toFixed(1)}s). 법령 점검표와 메시지를 작성 중입니다.`; show({ ...r, partial: true }); },
+        partial: (r) => { if (finished) return; feed('결과', '금액 계산까지 도착', 'ok'); note.textContent = `금액 계산 완료(${((performance.now() - runStart) / 1000).toFixed(1)}s). 법령 점검표와 메시지를 작성 중입니다.`; show({ ...r, partial: true }); },
         result: (r) => { finished = true; stopTicker(r.ms ?? performance.now() - runStart); note.textContent = '완료'; show({ ...r, partial: false }); },
       }, 240000);
       if (!finished) fail('서버 응답이 중간에 끊겼습니다. 네트워크를 확인하고 다시 실행해 주세요.');

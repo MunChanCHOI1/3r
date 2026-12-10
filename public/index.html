@@ -48,6 +48,10 @@
           <span id="totalMs" class="mono muted"></span>
         </div>
         <ol id="steps" class="steps"></ol>
+        <div id="liveBox" class="live-box" hidden>
+          <div class="lx-head"><span id="liveStep" class="lx-step"></span><span id="liveAgo" class="lx-ago mono"></span></div>
+          <ol id="evFeed" class="ev-feed" aria-label="서버에서 받은 진행 이벤트"></ol>
+        </div>
       </section>
       <section class="card side-card calls-card" aria-labelledby="callsTitle">
         <div class="side-head">
@@ -67,7 +71,7 @@
         <ol class="ph-list">
           <li>AutoRAG Agent가 내 자료에서 찾은 것: 파일, 인용 줄과 줄 번호, 원문 대조 결과</li>
           <li>기준 대조표: AutoRAG 검색이 찾은 고시·법령 원문 행, 파일과 줄 번호</li>
-          <li>계산 내역: 식의 숫자마다 출처(내 자료 줄, 고시·법령 줄, 입력 문장)</li>
+          <li>계산 내역: 식의 숫자마다 출처(내 자료 줄, 고시·법령 원문 줄, 사용자 입력)</li>
           <li>법령 점검표, 업체에 보낼 메시지, 접수 준비표</li>
         </ol>
       </div>

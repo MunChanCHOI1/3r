@@ -83,3 +83,20 @@ The screen shows who did what. Ownership colours are fixed and used for chips, s
 - Source chips, three kinds: `.src-my` violet (내 자료 `파일:줄`), `.src` blue (고시·법령 `파일:줄`), `.src-user` dashed neutral (`입력 문장(자료 없음)`). A legend sits at the top of ② 계산 내역.
 - 호출 기록: AutoRAG Agent calls are pinned above the scrolling list; a pending row with elapsed time is shown while the exploration runs. English purposes are mapped to Korean on display only.
 - No new motion was added; `prefers-reduced-motion` behaviour is unchanged.
+
+## Recording pass (2026-12-10, 1440x900 readability)
+
+No new tokens; everything below reuses the palette, type scale and radii above. No external reference was consulted for this pass (the existing system decides it).
+
+- Headline card (`.headline`, `headlineCard()` in `app.js`) sits right after the edition banner and before the status banner, so the outcome is inside the first screen after a run at 1440x900. States:
+  - one settlement: label (15) + amount at 44 px accent + formula; right column 업체 제시액/청구액 and 차이 at 22 px; 2 px accent border.
+  - `editionSettlements`: amber-bordered card, kicker "적용 판 확인 전 · 두 판의 금액을 나란히 표시하고 하나로 정하지 않음", two neutral columns (32 px, ink), no single total.
+  - `scenarios`: same two-column layout per condition.
+  - withheld / no settlement / 검색 실패 / 정보·근거 부족: dashed neutral card, "금액을 내지 않았습니다", the reason in 17 px, `missingInputs` chips, one sentence on what to do next. 확인할 것 stays in the status banner only (no duplicate).
+  - 적용 대상 아님: no headline; the status banner states it and says what to confirm.
+  - Every headline variant carries "권고 기준 적용 결과이며 법률 자문이 아님".
+- Amount label is generic: `settlement.amountLabel` as sent (기준 환급액 / 기준 위약금 / 기준 받을 금액 / any new one) + "(공정위 고시 기준)", or "법령상 반환 기준" when `basisType === 'law'`. Only `기준 위약금` is the penalty case (업체 청구액, 차이 = 청구액 − 기준).
+- Source chips name their kind in a bold prefix, same everywhere (rows, law checks, calc table, evidence facts, legend): `원문 | file:line` blue, `내 자료 | doc:line` violet, `사용자 입력 | 자료 없음` dashed neutral, `계산 | from` outlined. Unknown source type shows a red "출처 형식 미상" chip instead of nothing.
+- Calc table sits in `.table-wrap` (own horizontal scroll, focusable region); the page never scrolls sideways at 390 px.
+- Live event feed under 진행 단계 (`#liveBox`): "지금: <running step names>", "마지막 이벤트 N초 전" (plus "연결 확인 N초 전" when only `mydata` heartbeats arrive), and the last four SSE events (`step`, `call`, `partial`, `mydata` text) with +seconds since submit. No percentages or estimates.
+- Server error with nothing received: red box plus one line on what to check; the amount is stated as not computed.
