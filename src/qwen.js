@@ -62,7 +62,7 @@ async function postOnce(body) {
   return { content, usage: json.usage ?? null, finishReason: json?.choices?.[0]?.finish_reason ?? null };
 }
 
-async function chat({ purpose, system, user, temperature = 0, maxTokens, json }) {
+async function chat({ purpose, system, user, temperature = 0, maxTokens, json, thinking }) {
   const messages = [];
   if (system) messages.push({ role: 'system', content: system });
   messages.push({ role: 'user', content: user });
@@ -108,13 +108,13 @@ function parseJSONLoose(text) {
 }
 
 /** Returns the parsed JSON object. Throws after network retries and one extra try on a parse failure. */
-export async function chatJSON({ purpose, system, user, temperature = 0, maxTokens } = {}) {
+export async function chatJSON({ purpose, system, user, temperature = 0, maxTokens, thinking } = {}) {
   // response_format json_object requires the word "JSON" in the prompt.
   const mentions = /json/i.test(`${system || ''}\n${user || ''}`);
   const sys = mentions ? system : `${system ? system + '\n\n' : ''}Respond with a single JSON object only.`;
   let lastError;
   for (let i = 0; i < 2; i++) {
-    const out = await chat({ purpose, system: sys, user, temperature, maxTokens, json: true });
+    const out = await chat({ purpose, system: sys, user, temperature, maxTokens, json: true, thinking });
     try {
       return parseJSONLoose(out.content);
     } catch (e) {
@@ -125,7 +125,7 @@ export async function chatJSON({ purpose, system, user, temperature = 0, maxToke
   throw lastError;
 }
 
-export async function chatText({ purpose, system, user, temperature = 0, maxTokens } = {}) {
-  const out = await chat({ purpose, system, user, temperature, maxTokens, json: false });
+export async function chatText({ purpose, system, user, temperature = 0, maxTokens, thinking } = {}) {
+  const out = await chat({ purpose, system, user, temperature, maxTokens, json: false, thinking });
   return out.content;
 }
